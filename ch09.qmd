@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,52 +17,775 @@ format:
 
 
 ```{=html}
-<article><small>Part III · Chapter 09</small><h1>Integral Calculus</h1><p>Where should a single force act to replace a triangular distributed load?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Resultant forces, work, impulse, centroids, moments of inertia, and beam deflections</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 09</small><h1>Integral Calculus</h1>
+<div class="jump"><a href="#s9-1">9.1 Accumulation</a><a href="#s9-2">9.2 Techniques</a><a href="#s9-3">9.3 Quantities</a><a href="#s9-4">9.4 Regions</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A light plank is 6 m long. Gravel lies on it, a little at the left end and more and more toward the right. You want to rest the whole plank on **one** support without letting it tip. The middle is clearly wrong, since most of the gravel is on the right. **Where should a single support stand to balance a load that grows along a plank?**
+
+```{=html}
+<figure><svg viewBox="0 0 560 312" role="img" aria-label="A six meter plank with gravel whose depth grows steadily from the left end to the right end. A single support with a question mark stands below. A graph of load per meter rises from zero to three.">
+<defs><marker id="o9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker></defs>
+<path d="M60 86L492 24V86Z" fill="#b9a68c" stroke="#7d6b52" stroke-width="1.5"/><rect x="60" y="86" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"/><path d="M250 98L234 124H266Z" fill="#15374c"/>
+<path d="M60 158V270H520" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M60 270L492 174V270Z" fill="#f3d9cc"/><path d="M60 270L492 174" stroke="#b9481e" stroke-width="4"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="276" y="120">Here?</text><text x="70" y="152">Load per meter w (kN/m)</text><text x="330" y="256">9 kN in all</text><g text-anchor="middle"><text x="60" y="290">0</text><text x="276" y="290">3</text><text x="492" y="290">6</text><text x="384" y="308">x (m)</text><text x="508" y="172">3</text></g></g></svg>
+<figcaption>Figure 9.1 Gravel gets deeper toward the right end of the plank. The load per meter grows steadily from 0 to 3 kN/m.</figcaption></figure>
+```
+
+You can already find the total load. It is the area of a triangle, $\tfrac12(6)(3)=9$ kilonewtons. Finding the balance point takes a new idea. Cut the load into thin slices, find what each slice contributes, and add up the contributions. That is what an integral does.
+
+::: {.note}
+**Before you begin.** This chapter introduces integrals from the beginning. You need to be able to read the area under a graph ([Section 7.3](ch07.html#s7-3)) and to differentiate simple functions ([Section 8.1](ch08.html#s8-1) and [Section 8.2](ch08.html#s8-2)). You do not need a mechanics course.
+
+**Choose your path.** Before Statics, read Sections 9.1, 9.3.3, 9.4.1, and 9.4.2. Before Dynamics, read Sections 9.1 through 9.3. Before Mechanics of Solids, read the whole chapter.
+:::
 
 ## 9.1 Accumulation and area {#s9-1}
 
-### 9.1.1 Integration as accumulation {#s9-1-1}
+### 9.1.1 Integration as accumulation {#s9-1-1}
 
-### 9.1.2 Geometric interpretation of integration {#s9-1-2}
+If the load per meter were constant, you would multiply it by the length. Here it changes along the plank. At a distance $x$ from the left end it is $w=x/2$, in kilonewtons per meter with $x$ in meters.
 
-### 9.1.3 Signed and unsigned areas {#s9-1-3}
+So cut the plank into short slices. Within a short slice the load per meter hardly changes, and multiplication is almost right. With six slices of 1 m, read the load per meter at the **left** edge of each slice.
 
-### 9.1.4 Indefinite and definite integrals {#s9-1-4}
+$$
+0+0.5+1+1.5+2+2.5=7.5
+$$
 
-### 9.1.5 Fundamental theorem of calculus {#s9-1-5}
+This is too low, because the load rises within every slice. Reading at the right edges gives 10.5, which is too high. The true total lies between them. Now use thinner slices.
 
+| Slice width (m) | From left edges (kN) | From right edges (kN) |
+|:--|--:|--:|
+| 1 | 7.5 | 10.5 |
+| 0.5 | 8.25 | 9.75 |
+| 0.1 | 8.85 | 9.15 |
+
+Both columns close in on 9.
+
+::: {.concept}
+The **definite integral** is the limit of such sums as the slices become thinner.
+
+$$
+\int_a^b f(x)\,dx=\lim_{\Delta x\to0}\sum f(x_i)\,\Delta x
+$$
+
+Read it as “add up $f(x)$ times $dx$ from $a$ to $b$.” The symbol $\int$ is a stretched S, for sum. The numbers $a$ and $b$ are the **limits** of integration.
+:::
+
+The factor $dx$ is part of the meaning. It is the width of a slice, and it carries units. In $w\,dx$, kilonewtons per meter times meters gives kilonewtons.
+
+```{=html}
+<div class="lab" id="slices">
+<b>Explore · Add up the slices</b>
+<p>Cut the load into slices and treat each one as a rectangle. Then use more slices.</p>
+<svg viewBox="0 0 540 268" role="img" aria-label="Rectangles that approximate the area under a load graph.">
+<path d="M60 14V234H520" fill="none" stroke="#7a9593" stroke-width="1.8"/><path id="bars9" fill="#f3d9cc" stroke="#b9481e" stroke-width="1.2"/><path id="curve9" fill="none" stroke="#006f69" stroke-width="4"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="26">Load per meter w (kN/m)</text><g text-anchor="middle"><text x="44" y="60">3</text><text x="44" y="240">0</text><text x="60" y="254">0</text><text x="270" y="254">3</text><text x="480" y="254">6 m</text></g></g></svg>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" data-s9="0" aria-pressed="true">Straight, w = x/2</button><button type="button" data-s9="1" aria-pressed="false">Curved, w = x²/12</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0" role="group" aria-label="Where to read the height"><button type="button" data-e9="0" aria-pressed="true">Left edge</button><button type="button" data-e9="0.5" aria-pressed="false">Middle</button><button type="button" data-e9="1" aria-pressed="false">Right edge</button></div>
+<label for="n9">Number of slices · <b id="nv9"></b></label><input id="n9" type="range" min="1" max="60" value="6">
+<output id="sum9" for="n9" aria-live="polite"></output><p id="err9"></p></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),F=[x=>x/2,x=>x*x/12],E=[9,6],X=x=>60+70*x,Y=w=>234-60*w,S=[...document.querySelectorAll('[data-s9]')],H=[...document.querySelectorAll('[data-e9]')];
+let s=0,e=0;
+const mark=(b,on)=>{b.setAttribute('aria-pressed',String(on));b.style.background=on?'#006f69':'';b.style.color=on?'white':''};
+function draw(){
+const n=+g('n9').value,h=6/n,f=F[s];let t=0,d='',c='';
+for(let i=0;i<n;i++){const w=f((i+e)*h);t+=w*h;d+='M'+X(i*h).toFixed(1)+' 234V'+Y(w).toFixed(1)+'H'+X((i+1)*h).toFixed(1)+'V234Z'}
+for(let i=0;i<=60;i++)c+=(i?'L':'M')+X(i/10).toFixed(1)+' '+Y(f(i/10)).toFixed(1);
+g('bars9').setAttribute('d',d);g('curve9').setAttribute('d',c);g('nv9').textContent=n;
+g('sum9').textContent='Sum of the slices '+t.toFixed(3)+' kN';
+const m=t-E[s];g('err9').textContent='Exact total '+E[s]+' kN. The sum is '+(Math.abs(m)<5e-4?'equal to it, to three decimals.':Math.abs(m).toFixed(3)+' kN too '+(m>0?'high.':'low.'));
+S.forEach((b,i)=>mark(b,i===s));H.forEach(b=>mark(b,+b.dataset.e9===e));
+}
+S.forEach((b,i)=>b.onclick=()=>{s=i;draw()});H.forEach(b=>b.onclick=()=>{e=+b.dataset.e9;draw()});g('n9').oninput=draw;draw();
+})();
+</script>
+```
+
+### 9.1.2 Geometric interpretation of integration {#s9-1-2}
+
+::: {.geometry}
+Each slice is a thin rectangle under the graph. Its height is $f(x)$ and its width is $dx$. For a function that is never negative, the integral is the **area under the graph**.
+:::
+
+When the area is a familiar shape, geometry gives the answer at once.
+
+- For the plank, a triangle gives $\int_0^6\tfrac x2\,dx=\tfrac12(6)(3)=9$.
+- For the constant 5 from 2 to 6, a rectangle gives $\int_2^6 5\,dx=20$.
+- The graph of $\sqrt{4-x^2}$ from 0 to 2 is a quarter of a circle of radius 2. The integral is $\tfrac14\pi(2)^2=\pi$.
+
+Areas also show three rules. You may split an interval into parts and add the results. A constant factor may be moved outside. The integral of a sum is the sum of the integrals.
+
+### 9.1.3 Signed and unsigned areas {#s9-1-3}
+
+A cart moves along a track with velocity $v=4-2t$, in meters per second, for 3 seconds.
+
+```{=html}
+<figure><svg viewBox="0 0 560 206" role="img" aria-label="Velocity falls in a straight line from four meters per second at zero to minus two at three seconds and crosses zero at two seconds. The area above the axis is four meters and the area below is one meter.">
+<path d="M70 24L350 112H70Z" fill="#cfe8df"/><path d="M350 112H490V156Z" fill="#f3d9cc"/><path d="M70 12V170M70 112H526" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M70 24L490 156" stroke="#15374c" stroke-width="4"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="82" y="20">Velocity v (m/s)</text><text x="133.0" y="92">+4 m</text><text x="445.20000000000005" y="131" >−1 m</text><g text-anchor="middle"><text x="54" y="30">4</text><text x="50" y="162">−2</text><text x="210" y="132">1</text><text x="340" y="132">2</text><text x="506" y="106">3</text><text x="294.0" y="196">Time t (s)</text></g></g></svg>
+<figcaption>Figure 9.2 The cart moves forward during the first 2 s and backward during the last second.</figcaption></figure>
+```
+
+Where the graph is **below** the axis, $v\,dt$ is negative and the integral subtracts that area. The two triangles have areas 4 and 1.
+
+$$
+\int_0^3(4-2t)\,dt=4-1=3
+$$
+
+::: {.concept}
+The integral of velocity gives the **displacement**, the net change in position. The integral of the speed $|v|$ gives the **distance traveled**. They agree only if the motion never reverses.
+:::
+
+The cart ends 3 m ahead of its starting point. It has traveled $4+1=5$ meters.
+
+::: {.mistake}
+**Taking the absolute value at the end.** To find a distance, you cannot integrate first and then drop a minus sign. Find where the velocity changes sign, treat each part separately, and add the sizes.
+:::
+
+### 9.1.4 Indefinite and definite integrals {#s9-1-4}
+
+Adding up slices is slow. There is a shortcut, and it starts from a question about derivatives. Which function has the derivative $2x$? One answer is $x^2$. Others are $x^2+5$ and $x^2-1$, because constants vanish when you differentiate.
+
+::: {.concept}
+An **antiderivative** of $f$ is a function $F$ with $F'=f$. The **indefinite integral** collects all of them.
+
+$$
+\int f(x)\,dx=F(x)+C
+$$
+
+The **constant of integration** $C$ can be any number.
+:::
+
+Read the table of derivatives in Chapter 8 from right to left.
+
+| Function | Indefinite integral |
+|:--|:--|
+| $x^n$ with $n\ne-1$ | $\dfrac{x^{n+1}}{n+1}+C$ |
+| $1/x$ | $\ln\lvert x\rvert+C$ |
+| $e^x$ | $e^x+C$ |
+| $\cos x$ | $\sin x+C$ |
+| $\sin x$ | $-\cos x+C$ |
+
+You can always check an answer by differentiating it.
+
+An indefinite integral is a family of functions. A definite integral is a number. Extra information picks one member of the family. If $v=2t$ and the position is 5 m at $t=0$, then $x=t^2+C$ with $C=5$.
+
+::: {.mistake}
+**Leaving out the constant.** Without it, you have quietly assumed that the starting value is zero. In mechanics the constant often holds a real fact, such as where an object began.
+:::
+
+### 9.1.5 Fundamental theorem of calculus {#s9-1-5}
+
+In Section 7.4.1 we called the load to the left of a cut $W(x)$. Move the cut to the right by a tiny distance $dx$. The load to the left grows by one thin slice, $dW=w\,dx$. Therefore
+
+$$
+\frac{dW}{dx}=w(x).
+$$
+
+**The rate at which an area grows is the height of the graph at its edge.** So the accumulated total is an antiderivative of the load per meter. That links the two halves of calculus.
+
+::: {.concept}
+**Fundamental theorem of calculus.** If $f$ is continuous and $F'=f$, then
+
+$$
+\int_a^b f(x)\,dx=F(b)-F(a).
+$$
+
+The total change in $F$ is the sum of all its small changes.
+:::
+
+For the plank, an antiderivative of $x/2$ is $x^2/4$.
+
+$$
+\int_0^6\frac x2\,dx=\left[\frac{x^2}{4}\right]_0^6=9-0=9
+$$
+
+The square bracket is shorthand for the value at the top minus the value at the bottom. The constant $C$ would cancel, so you may leave it out here.
+
+#### Worked example · Back and forth again
+
+In Section 8.3.1 a cart had velocity $v=3t^2-12t+9$. An antiderivative is $t^3-6t^2+9t$. Over 4 seconds,
+
+$$
+\int_0^4v\,dt=\left[t^3-6t^2+9t\right]_0^4=4.
+$$
+
+The cart ends 4 m ahead, as before. To find the distance, split at the turning points, 1 s and 3 s. The three integrals are $4$, $-4$, and $4$. Their sizes add up to 12 m.
+
+#### Worked example · The area between two graphs
+
+Between $x=0$ and $x=1$ the line $y=x$ lies above the parabola $y=x^2$. Each slice has height $x-x^2$.
+
+$$
+\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16
+$$
 
 ## 9.2 Techniques of integration {#s9-2}
 
-### 9.2.1 Integration by substitution {#s9-2-1}
+Every rule for derivatives gives a rule for integrals when you read it backward. Two of them are especially useful.
 
-### 9.2.2 Integration by parts {#s9-2-2}
+### 9.2.1 Integration by substitution {#s9-2-1}
 
-### 9.2.3 Integration of piecewise functions {#s9-2-3}
+Substitution undoes the chain rule. Look for an inside function whose derivative is also present as a factor. In $\int2x\cos(x^2)\,dx$, the inside is $u=x^2$, and its derivative $2x$ is there. Since $du=2x\,dx$,
 
+$$
+\int2x\cos(x^2)\,dx=\int\cos u\,du=\sin(x^2)+C.
+$$
+
+::: {.concept}
+**Substitution.** Let $u=g(x)$ and $du=g'(x)\,dx$. Then
+
+$$
+\int f(g(x))\,g'(x)\,dx=\int f(u)\,du.
+$$
+
+In a definite integral, change the limits to the matching values of $u$.
+:::
+
+#### Worked example · Changing the limits
+
+$$
+\int_0^4x\,\sqrt{x^2+9}\,dx
+$$
+
+Let $u=x^2+9$, so $x\,dx=\tfrac12du$. When $x=0$, $u=9$. When $x=4$, $u=25$.
+
+$$
+\frac12\int_9^{25}u^{1/2}\,du=\left[\frac{u^{3/2}}{3}\right]_9^{25}
+$$
+$$
+{}=\frac{125-27}{3}\approx32.67
+$$
+
+When the inside is simply a constant times the variable, divide by the constant. For instance, $\int\cos(\omega t)\,dt=\tfrac1\omega\sin(\omega t)+C$.
+
+::: {.mistake}
+**Keeping the old limits.** In the example, putting 0 and 4 into $u^{3/2}/3$ gives about 2.67, far from the correct 32.67. Those limits belong to $x$, not to $u$. Either change the limits, or return to $x$ before you use them.
+:::
+
+### 9.2.2 Integration by parts {#s9-2-2}
+
+Integration by parts undoes the product rule. From $(uv)'=u'v+uv'$, integrate both sides and rearrange.
+
+::: {.concept}
+**Integration by parts.**
+
+$$
+\int u\,dv=uv-\int v\,du
+$$
+
+Choose $u$ to become simpler when you differentiate it.
+:::
+
+#### Worked example · A product that does not simplify
+
+For $\int x\,e^x\,dx$, let $u=x$ and $dv=e^x\,dx$. Then $du=dx$ and $v=e^x$.
+
+$$
+\int x\,e^x\,dx=x\,e^x-\int e^x\,dx
+$$
+$$
+{}=x\,e^x-e^x+C
+$$
+
+Check by differentiating. The product rule gives $e^x+x\,e^x-e^x=x\,e^x$.
+
+The same choice works for $x\sin x$. With $u=x$ and $v=-\cos x$,
+
+$$
+\int_0^\pi x\sin x\,dx=\left[-x\cos x+\sin x\right]_0^\pi=\pi.
+$$
+
+### 9.2.3 Integration of piecewise functions {#s9-2-3}
+
+A formula that changes partway must be integrated one piece at a time. Spread gravel so that the first 2 m of a plank carry 2 kN/m and the next 2 m carry 1 kN/m. What is the load $W(x)$ to the left of a cut?
+
+- **For $0\leq x\leq2$,** $W=\int_0^x2\,ds=2x$. At 2 m it reaches 4 kN.
+- **For $2<x\leq4$,** begin with the 4 kN already collected. Then add the new part, $W=4+\int_2^x1\,ds=4+(x-2)$.
+
+We wrote $s$ inside the integral because $x$ is already in use as the upper limit. The name of the inside variable does not affect the result.
+
+$$
+W(x)=\begin{cases}2x, & 0\leq x\leq2\\ x+2, & 2<x\leq4\end{cases}
+$$
+
+At 4 m the total is 6 kN. Check it with two rectangles, $2(2)+1(2)=6$.
+
+::: {.mistake}
+**Starting over at each piece.** If you forget the first 4 kN, the second formula gives $W=0$ just past 2 m. The load to the left cannot suddenly vanish. A running total must be continuous where the pieces meet.
+:::
 
 ## 9.3 From functions to physical quantities {#s9-3}
 
-### 9.3.1 Average values of functions {#s9-3-1}
+### 9.3.1 Average values of functions {#s9-3-1}
 
-### 9.3.2 Integration of vector-valued functions {#s9-3-2}
+::: {.concept}
+The **average value** of $f$ from $a$ to $b$ is
 
-### 9.3.3 Selection of differential elements {#s9-3-3}
+$$
+\bar f=\frac{1}{b-a}\int_a^bf(x)\,dx.
+$$
 
+It is the height of the rectangle that has the same base and the same area.
+:::
+
+For the plank, the average load is $9/6=1.5$ kilonewtons per meter.
+
+Always ask **over what** you are averaging. The sled of Chapter 8 moves so that $v=2t$, which is the same as $v=2\sqrt x$. It covers 16 m in 4 s.
+
+- **Over time,** the average is $\tfrac14\int_0^{4}2t\,dt=\tfrac14(16)=4$ meters per second.
+- **Over position,** the average is $\tfrac1{16}\int_0^{16}2\sqrt x\,dx\approx5.33$ meters per second.
+
+Both are correct, and they answer different questions. The sled spends more time on the slow part of the track, so the average over time is lower. Distance divided by time gives the average over time.
+
+### 9.3.2 Integration of vector-valued functions {#s9-3-2}
+
+Integrate a vector one component at a time, as long as the axes stay fixed. Each component has its own constant.
+
+You throw a ball with velocity $(6,10)$ m/s from the origin. Its acceleration is $(0,-10)\,\mathrm{m/s^2}$.
+
+$$
+\mathbf v=(6,\;10-10t)
+$$
+$$
+\mathbf r=(6t,\;10t-5t^2)
+$$
+
+The starting velocity supplied the first pair of constants, and the starting position supplied the second. This is the ball of Section 7.4.3, now found from its acceleration.
+
+::: {.mechanics}
+**A kick.** When you kick a ball, your foot pushes hard for a very short time. The force rises and falls. What sets the ball's speed is the area under the graph of force against time, called the **impulse**. It equals the change in mass times velocity. Suppose the graph is a triangle that peaks at 1200 N and lasts 0.01 s. The impulse is $\tfrac12(0.01)(1200)=6$ in $\mathrm{N\,s}$. A 0.4 kg ball that starts at rest leaves at $6/0.4=15$ meters per second.
+:::
+
+### 9.3.3 Selection of differential elements {#s9-3-3}
+
+Many problems in mechanics follow the same four steps.
+
+::: {.concept}
+**From a slice to a total.**
+
+1. **Cut** the object into thin pieces, so simple that you know the answer for one of them.
+2. **Write** what one piece contributes. It will contain a factor such as $dx$.
+3. **Add** the contributions with an integral. The limits must cover the whole object once.
+4. **Check** the units and a simple case.
+:::
+
+```{=html}
+<figure><svg viewBox="0 0 560 226" role="img" aria-label="One thin slice of the gravel at distance x from the left end. Its width is dx and its weight is w times dx.">
+<path d="M60 126L492 56V126Z" fill="#e6dccd" stroke="#b9a68c" stroke-width="1.5"/><path d="M330 82.3L348 79.3V126H330Z" fill="#b9481e" opacity=".85"/><rect x="60" y="126" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"/>
+<path d="M339 20V70" stroke="#b9481e" stroke-width="4" marker-end="url(#o9)"/><path d="M60 146V188M339 146V188M60 178H339" stroke="#15374c" stroke-width="1.5" fill="none"/><path d="M330 142V160M348 142V160" stroke="#15374c" stroke-width="1.5"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="352" y="30" fill="#b9481e">Weight w dx</text><text x="200" y="198" text-anchor="middle">Distance x</text><text x="356" y="160">Width dx</text><text x="54" y="212" text-anchor="middle">Left end</text></g></svg>
+<figcaption>Figure 9.3 A thin slice is a small, simple piece. Within it, the load per meter hardly changes.</figcaption></figure>
+```
+
+#### Resolving the opening question
+
+The plank balances if its load has no tendency to turn it about the support. As in Chapter 2, the turning effect of a force is its size times its distance from the turning point. Measure all distances from the left end.
+
+A slice at distance $x$ has weight $w\,dx$, so its turning effect about the left end is $x\,w\,dx$. Add up all the slices.
+
+$$
+\int_0^6x\,\frac x2\,dx=\left[\frac{x^3}{6}\right]_0^6=36\,\mathrm{kN\,m}
+$$
+
+The support pushes up with 9 kN, the entire load. To cancel the turning effect of the gravel, it must stand at a distance $\bar x$ with $9\bar x=36$.
+
+$$
+\bar x=\frac{36}{9}=4\,\mathrm m
+$$
+
+**The support belongs 4 m from the left end, two thirds of the way toward the heavy side.** A single force of 9 kN at that point has the same total and the same turning effect as all the gravel together.
+
+::: {.concept}
+The **balance point** of a load $w(x)$ along a line is
+
+$$
+\bar x=\frac{\int x\,w\,dx}{\int w\,dx}.
+$$
+
+It is an average of the positions $x$, in which the heavier places count more.
+:::
+
+```{=html}
+<div class="lab" id="balance">
+<b>Explore · Find the balance point</b>
+<p>Shape the gravel with the first two sliders. Predict where the support belongs, and then move it there.</p>
+<svg viewBox="0 0 560 250" role="img" aria-label="A plank loaded with gravel resting on one movable support. It tilts unless the support is at the balance point.">
+<path d="M20 206H540" stroke="#15374c" stroke-width="2"/><g id="board9"><path id="heap9" fill="#b9a68c" stroke="#7d6b52" stroke-width="1.5"/><rect x="64" y="150" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"/></g><path id="prop9" fill="#15374c"/>
+<g font-family="Arial" font-size="16" fill="#15374c" text-anchor="middle"><text x="64" y="230">0</text><text x="280" y="230">3</text><text x="496" y="230">6 m</text></g></svg>
+<div class="grid"><div><label for="wl9">Load at the left end · <b id="wlv9"></b></label><input id="wl9" type="range" min="0" max="3" step="0.5" value="0"></div><div><label for="wr9">Load at the right end · <b id="wrv9"></b></label><input id="wr9" type="range" min="0" max="3" step="0.5" value="3"></div><div><label for="s9">Support at · <b id="sv9"></b></label><input id="s9" type="range" min="0.5" max="5.5" step="0.05" value="3"></div></div>
+<output id="tilt9" for="wl9 wr9 s9" aria-live="polite"></output><p id="tot9"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="show9">Show the balance point</button><button type="button" id="reset9">Reset</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),X=x=>64+72*x;
+function draw(show){
+const a=+g('wl9').value,b=+g('wr9').value,s=+g('s9').value,W=3*(a+b),c=W?2*(a+2*b)/(a+b):NaN,d=W?c-s:0,A=Math.abs(d)<0.03?0:Math.max(-7,Math.min(7,6*d));
+g('wlv9').textContent=a+' kN/m';g('wrv9').textContent=b+' kN/m';g('sv9').textContent=s.toFixed(2)+' m';
+g('heap9').setAttribute('d','M64 150V'+(150-34*a)+'L496 '+(150-34*b)+'V150Z');
+g('board9').setAttribute('transform','rotate('+A.toFixed(2)+' '+X(s)+' 162)');g('prop9').setAttribute('d','M'+X(s)+' 162L'+(X(s)-22)+' 205H'+(X(s)+22)+'Z');
+g('tilt9').textContent=!W?'No load':A===0?'Balanced':A>0?'Tilts down on the right':'Tilts down on the left';
+g('tot9').textContent='Total load '+W+' kN'+(show===true&&W?'. The balance point is at '+c.toFixed(2)+' m.':W&&A===0?'. The support carries all of it.':'');
+}
+for(const k of ['wl9','wr9','s9'])g(k).oninput=()=>draw();
+g('show9').onclick=()=>draw(true);g('reset9').onclick=()=>{g('wl9').value=0;g('wr9').value=3;g('s9').value=3;draw()};draw();
+})();
+</script>
+```
+
+::: {.mistake}
+**Placing the total at the middle.** Only a load that is symmetric about the middle balances there. Also, do not average the load and then multiply by the distance. The product $x\,w$ must stay inside the integral, because both factors change from slice to slice.
+:::
+
+#### Worked example · Stretching a spring
+
+A spring needs a force of $kx$ to hold it at a stretch $x$. How much energy does it take to stretch it by an amount $s$? The force changes along the way, so take a small extra stretch $dx$. It costs $kx\,dx$.
+
+$$
+\int_0^skx\,dx=\tfrac12ks^2
+$$
+
+For $k=200\,\mathrm{N/m}$ and $s=0.1\,\mathrm m$ the result is 1 J. Multiplying the final force by the full distance would give 2 J, twice as much. The force had that value only at the end.
 
 ## 9.4 Integration over regions {#s9-4}
 
-### 9.4.1 Double integrals {#s9-4-1}
+### 9.4.1 Double integrals {#s9-4-1}
 
-### 9.4.2 Integration in Cartesian and polar coordinates {#s9-4-2}
+Snow lies on a flat roof that measures 4 m by 3 m. The wind has pushed it to one side, so the load on each square meter is $q=x$, in $\mathrm{kN/m^2}$ with $x$ in meters from one edge. What is the total load?
 
-### 9.4.3 Numerical integration {#s9-4-3}
+Now cut the roof into tiny rectangles with area $dA=dx\,dy$. Each one carries $q\,dA$. Add along a strip first, and then add the strips.
 
+$$
+\int_0^3\left(\int_0^4x\,dx\right)dy=\int_0^{3}8\,dy=24\,\mathrm{kN}
+$$
 
+::: {.concept}
+A **double integral** adds contributions over a region. Work from the inside out. During the inner integral, treat the other variable as a constant.
+:::
+
+If the region is not a rectangle, the inner limits depend on the outer variable. For the triangle under $y=x/2$ from $x=0$ to $x=6$,
+
+$$
+\int_0^6\int_0^{x/2}dy\,dx=\int_0^6\frac x2\,dx=9.
+$$
+
+::: {.mechanics}
+**A ruler on edge.** Press down on a ruler that lies flat between two books, and it bends easily. Turn it on edge and it barely moves. The material is the same. What changes is how far it lies from the middle. In Mechanics of Solids you will measure this with $\int y^2\,dA$, where $y$ is the distance from the middle line. For a rectangle of width $b$ and height $h$ it equals
+
+$$
+b\int_{-h/2}^{h/2}y^2\,dy=\frac{bh^3}{12}.
+$$
+
+For a ruler 30 mm wide and 3 mm thick, this is 100 times larger on edge than flat.
+:::
+
+### 9.4.2 Integration in Cartesian and polar coordinates {#s9-4-2}
+
+A disk is awkward to describe with $x$ and $y$. Use the distance $r$ from the center and the angle $\theta$ instead.
+
+```{=html}
+<figure><svg viewBox="0 0 560 240" role="img" aria-label="A small patch between two radii and two arcs. Its side along the radius is dr and its curved side is r times d theta.">
+<path d="M110 214H440M110 214L411.5 79.8M110 214L347.4 -15.2" stroke="#7a9593" stroke-width="1.8"/>
+<path d="M320.0 214A210 210 0 0 0 245.0 53.1M386.0 214A276 276 0 0 0 294.7 8.9" fill="none" stroke="#7a9593" stroke-dasharray="5 5" stroke-width="1.6"/>
+<path d="M301.8 128.6L362.1 101.7A276 276 0 0 0 308.5 22.3L261.1 68.1A210 210 0 0 1 301.8 128.6Z" fill="#f3d9cc" stroke="#b9481e" stroke-width="3"/>
+<path d="M183.1 181.5A80 80 0 0 0 167.5 158.4" fill="none" stroke="#15374c" stroke-width="2"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="185" y="163">dθ</text><text x="247" y="177">r</text><text x="336" y="137" fill="#b9481e">dr</text><text x="352" y="57" fill="#b9481e">about r dθ</text><text x="92" y="232">O</text></g></svg>
+<figcaption>Figure 9.4 The patch is nearly a rectangle with sides dr and r dθ. Farther from the center, the same angle gives a longer side.</figcaption></figure>
+```
+
+::: {.concept}
+In Cartesian coordinates, $dA=dx\,dy$. In **polar coordinates**, with $\theta$ in radians,
+
+$$
+dA=r\,dr\,d\theta.
+$$
+:::
+
+The factor $r$ comes from the arc length in Section 3.4.3. Test it on a disk of radius $R$.
+
+$$
+\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=2\pi\,\frac{R^2}{2}=\pi R^2
+$$
+
+A round shaft resists twisting better when its material lies far from the center. The measure is $\int r^2\,dA$.
+
+$$
+\int_0^{2\pi}\int_0^Rr^2\,r\,dr\,d\theta=\frac{\pi R^4}{2}
+$$
+
+Doubling the radius makes this 16 times as large.
+
+::: {.mistake}
+**Forgetting the factor $r$.** Writing $dA=dr\,d\theta$ gives $2\pi R$ for the disk. That is a length, not an area. The units catch the error.
+:::
+
+### 9.4.3 Numerical integration {#s9-4-3}
+
+Often you have measurements in place of a formula. A cyclist's speed is recorded every 2 seconds. How far did she ride?
+
+| Time (s) | 0 | 2 | 4 | 6 | 8 |
+|:--|--:|--:|--:|--:|--:|
+| Speed (m/s) | 0 | 5 | 8 | 10 | 11 |
+
+Join neighboring points with straight lines and add the areas of the trapezoids.
+
+::: {.concept}
+For equally spaced values $f_0,f_1,\ldots,f_n$ with spacing $h$, the **trapezoidal rule** is
+
+$$
+h\left(\tfrac12f_0+f_1+\cdots+f_{n-1}+\tfrac12f_n\right).
+$$
+
+**Simpson's rule** fits parabolas and needs an even number of intervals. Its weights are $1,4,2,4,\ldots,4,1$.
+
+$$
+\frac h3\left(f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n\right)
+$$
+:::
+
+For the cyclist the trapezoidal rule gives $2(0+5+8+10+5.5)=57$ meters. Simpson's rule gives $\tfrac23(0+20+16+40+11)=58$ meters. The graph bends like a cap, so the straight lines cut below it and the first result is a little low.
+
+How good is the trapezoidal rule? Test it on an integral you know, $\int_0^2x^2\,dx=8/3\approx2.667$.
+
+| Intervals | Result | Error |
+|--:|--:|--:|
+| 2 | 3 | 0.333 |
+| 4 | 2.75 | 0.083 |
+| 8 | 2.6875 | 0.021 |
+
+Doubling the number of intervals cuts the error to about a quarter. When you do not know the exact answer, repeat the calculation with twice as many intervals and see how much the result changes.
+
+::: {.mechanics}
+**Where you will meet these ideas.** In Statics, you will replace a spread-out load by a single force at its balance point. In Dynamics, you will integrate acceleration to get velocity and force to get energy or impulse. In Mechanics of Solids, you will integrate over the cross section of a beam or shaft.
+:::
+
+## Check your readiness {#practice}
+
+Exercises 1 through 7 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Sketch the graph or the slice before you integrate.
+
+::: {.test-yourself}
+#### 1 · Slices by hand
+
+Estimate $\int_0^3x^2\,dx$ with three slices of width 1. Use left edges and then right edges. Compare with the exact value.
+
+<details>
+<summary>Show solution</summary>
+
+The left edges give $0+1+4=5$. The right edges give $1+4+9=14$. The exact value is $\left[x^3/3\right]_0^3=9$, which lies between them.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · Antiderivatives
+
+Find $\int(6x^2-4)\,dx$, $\;\int\frac3x\,dx$, and $\int\cos2x\,dx$. Check each by differentiating.
+
+<details>
+<summary>Show solution</summary>
+
+The results are $2x^3-4x+C$, $\;3\ln\lvert x\rvert+C$, and $\tfrac12\sin2x+C$. In the last one, the chain rule brings out a factor of 2 that the $\tfrac12$ cancels.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · Definite integrals
+
+Evaluate $\int_1^3(2x+1)\,dx$ and $\int_0^\pi\sin x\,dx$.
+
+<details>
+<summary>Show solution</summary>
+
+The first is $\left[x^2+x\right]_1^3=12-2=10$. The second is $\left[-\cos x\right]_0^\pi=1+1=2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Net area and total area
+
+For $f(x)=x^2-1$ from $x=0$ to $x=2$, find the integral and the total area between the graph and the axis.
+
+<details>
+<summary>Show solution</summary>
+
+The integral is $\tfrac83-2=\tfrac23$. The function is negative before $x=1$ and positive after it. The two parts are $-\tfrac23$ and $+\tfrac43$, so the total area is $\tfrac23+\tfrac43=2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · A substitution
+
+Evaluate $\int_0^{1}2x\,(x^2+1)^3\,dx$.
+
+<details>
+<summary>Show solution</summary>
+
+Let $u=x^2+1$, so $du=2x\,dx$. The limits become 1 and 2. The integral is $\left[u^4/4\right]_1^2=\tfrac{16-1}{4}=3.75$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · Integration by parts
+
+Evaluate $\int_0^1x\,e^x\,dx$.
+
+<details>
+<summary>Show solution</summary>
+
+From Section 9.2.2 an antiderivative is $x\,e^x-e^x$. At 1 it equals 0 and at 0 it equals $-1$. The integral is 1.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · A double integral
+
+Integrate $x+y$ over the rectangle $0\leq x\leq1$, $\;0\leq y\leq2$.
+
+<details>
+<summary>Show solution</summary>
+
+The inner integral over $x$ treats $y$ as a constant and gives $\tfrac12+y$. Then
+
+$$
+\int_0^2\left(\tfrac12+y\right)dy=1+2=3.
+$$
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · A slowing tap
+
+Water flows into a tank at $12-2t$ liters per minute for 6 minutes. The tank held 10 liters at the start. How much does it hold at the end? What was the average flow?
+
+<details>
+<summary>Show solution</summary>
+
+The added volume is $\left[12t-t^2\right]_0^6=36$ liters, so the tank holds 46 liters. The average flow is $36/6=6$ liters per minute.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · Out and back
+
+A cart has velocity $v=6-2t$, in meters per second, for 5 seconds. Find its displacement and the distance it travels.
+
+<details>
+<summary>Show solution</summary>
+
+The displacement is $\left[6t-t^2\right]_0^5=5$ meters. The cart turns around at 3 s. It goes 9 m forward and then 4 m back, so the distance is 13 m.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · Stretching a spring further
+
+A spring of stiffness $300\,\mathrm{N/m}$ is already stretched by 0.1 m. How much more energy does it take to stretch it to 0.2 m? The energy for a small extra stretch is the force $kx$ times $dx$.
+
+<details>
+<summary>Show solution</summary>
+
+Integrate from the starting stretch to the final one. The result is $150(0.2^2-0.1^2)=4.5$ joules. The first 0.1 m took only 1.5 J.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Another uneven load
+
+Gravel on a 4 m plank has a load per meter of $w=1+x/2$, in $\mathrm{kN/m}$. Find the total load and the balance point.
+
+<details>
+<summary>Show solution</summary>
+
+The total is $\int_0^4(1+\tfrac x2)\,dx=4+4=8$ kilonewtons. The turning effect about the left end is
+
+$$
+\int_0^4\left(x+\tfrac{x^2}2\right)dx=8+\tfrac{32}3\approx18.67.
+$$
+
+The balance point is at $18.67/8\approx2.33$ meters, a little to the right of the middle.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · A soccer kick
+
+A foot pushes a 0.45 kg ball with a force of $800\sin(\pi t/0.02)$ newtons for 0.02 s. The ball starts at rest. How fast does it leave? The area under the force graph equals the change in mass times velocity.
+
+<details>
+<summary>Show solution</summary>
+
+The area is $800\left(\tfrac{0.02}{\pi}\right)(2)\approx10.2$ in $\mathrm{N\,s}$. The speed is $10.2/0.45\approx22.6$ meters per second.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 13 · The cross section of a stream
+
+A stream is 10 m wide. Its depth, measured every 2.5 m from bank to bank, is 0, 1.2, 2.0, 1.4, and 0 meters. Estimate the area of its cross section with both rules.
+
+<details>
+<summary>Show solution</summary>
+
+The trapezoidal rule gives $2.5(1.2+2.0+1.4)=11.5$ square meters. Simpson's rule gives $\tfrac{2.5}3(4.8+4.0+5.6)=12.0$ square meters.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 14 · Challenge · Balancing a half disk
+
+A flat half disk of radius $R$ lies above the $x$ axis, with its straight edge on the axis. How high above the edge is its balance point? Use $\bar y=\int y\,dA/\int dA$ with $y=r\sin\theta$.
+
+<details>
+<summary>Show solution</summary>
+
+In polar coordinates the angle runs from 0 to $\pi$.
+
+$$
+\int_0^\pi\int_0^R(r\sin\theta)\,r\,dr\,d\theta=\frac{R^3}{3}(2)
+$$
+
+The area is $\pi R^2/2$. Dividing gives $\bar y=\dfrac{4R}{3\pi}\approx0.424R$. This is below half the height, as it should be, because the half disk is widest at the bottom.
+
+</details>
+
+:::
+
+::: {.note}
+**Before you integrate**, describe one slice in words. What is its size, and what does it contribute? Then check that the slices cover the whole object once and that the units come out right. In Chapter 10 the unknown function itself appears inside an equation for its rate of change.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch08.html">← Chapter 8</a><a href="contents.html#ch9">Contents</a><a href="ch10.html">Chapter 10 →</a></footer>
 ```
-

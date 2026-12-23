@@ -20,7 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -36,25 +35,733 @@ ul.task-list li input[type="checkbox"] {
 
 
 <nav><a href="index.html"><strong><svg viewbox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"></path><circle cx="21" cy="5" r="5" fill="#d55727"></circle></svg>MathPill</strong></a><a href="contents.html#ch9">All chapters →</a></nav><main>
-<article><small>Part III · Chapter 09</small><h1>Integral Calculus</h1><p>Where should a single force act to replace a triangular distributed load?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Resultant forces, work, impulse, centroids, moments of inertia, and beam deflections</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 09</small><h1>Integral Calculus</h1>
+<div class="jump"><a href="#s9-1">9.1 Accumulation</a><a href="#s9-2">9.2 Techniques</a><a href="#s9-3">9.3 Quantities</a><a href="#s9-4">9.4 Regions</a><a href="#practice">Practice ↓</a></div>
+<p>A light plank is 6 m long. Gravel lies on it, a little at the left end and more and more toward the right. You want to rest the whole plank on <strong>one</strong> support without letting it tip. The middle is clearly wrong, since most of the gravel is on the right. <strong>Where should a single support stand to balance a load that grows along a plank?</strong></p>
+<figure><svg viewbox="0 0 560 312" role="img" aria-label="A six meter plank with gravel whose depth grows steadily from the left end to the right end. A single support with a question mark stands below. A graph of load per meter rises from zero to three.">
+<defs><marker id="o9" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"></path></marker></defs>
+<path d="M60 86L492 24V86Z" fill="#b9a68c" stroke="#7d6b52" stroke-width="1.5"></path><rect x="60" y="86" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"></rect><path d="M250 98L234 124H266Z" fill="#15374c"></path>
+<path d="M60 158V270H520" fill="none" stroke="#7a9593" stroke-width="1.8"></path><path d="M60 270L492 174V270Z" fill="#f3d9cc"></path><path d="M60 270L492 174" stroke="#b9481e" stroke-width="4"></path>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="276" y="120">Here?</text><text x="70" y="152">Load per meter w (kN/m)</text><text x="330" y="256">9 kN in all</text><g text-anchor="middle"><text x="60" y="290">0</text><text x="276" y="290">3</text><text x="492" y="290">6</text><text x="384" y="308">x (m)</text><text x="508" y="172">3</text></g></g></svg>
+<figcaption>Figure 9.1 Gravel gets deeper toward the right end of the plank. The load per meter grows steadily from 0 to 3 kN/m.</figcaption></figure>
+<p>You can already find the total load. It is the area of a triangle, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\tfrac12(6)(3)=9</annotation></semantics></math> kilonewtons. Finding the balance point takes a new idea. Cut the load into thin slices, find what each slice contributes, and add up the contributions. That is what an integral does.</p>
+<div class="note">
+<p><strong>Before you begin.</strong> This chapter introduces integrals from the beginning. You need to be able to read the area under a graph (<a href="ch07.html#s7-3">Section 7.3</a>) and to differentiate simple functions (<a href="ch08.html#s8-1">Section 8.1</a> and <a href="ch08.html#s8-2">Section 8.2</a>). You do not need a mechanics course.</p>
+<p><strong>Choose your path.</strong> Before Statics, read Sections 9.1, 9.3.3, 9.4.1, and 9.4.2. Before Dynamics, read Sections 9.1 through 9.3. Before Mechanics of Solids, read the whole chapter.</p>
+</div>
 <h2 id="s9-1">9.1 Accumulation and area</h2>
-<h3 id="s9-1-1">9.1.1 Integration as accumulation</h3>
-<h3 id="s9-1-2">9.1.2 Geometric interpretation of integration</h3>
-<h3 id="s9-1-3">9.1.3 Signed and unsigned areas</h3>
-<h3 id="s9-1-4">9.1.4 Indefinite and definite integrals</h3>
-<h3 id="s9-1-5">9.1.5 Fundamental theorem of calculus</h3>
+<h3 id="s9-1-1">9.1.1 Integration as accumulation</h3>
+<p>If the load per meter were constant, you would multiply it by the length. Here it changes along the plank. At a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> from the left end it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w=x/2</annotation></semantics></math>, in kilonewtons per meter with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in meters.</p>
+<p>So cut the plank into short slices. Within a short slice the load per meter hardly changes, and multiplication is almost right. With six slices of 1 m, read the load per meter at the <strong>left</strong> edge of each slice.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>0.5</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1.5</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2.5</mn><mo>=</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">
+0+0.5+1+1.5+2+2.5=7.5
+</annotation></semantics></math></p>
+<p>This is too low, because the load rises within every slice. Reading at the right edges gives 10.5, which is too high. The true total lies between them. Now use thinner slices.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Slice width (m)</th>
+<th style="text-align: right;">From left edges (kN)</th>
+<th style="text-align: right;">From right edges (kN)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: right;">10.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">8.25</td>
+<td style="text-align: right;">9.75</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0.1</td>
+<td style="text-align: right;">8.85</td>
+<td style="text-align: right;">9.15</td>
+</tr>
+</tbody>
+</table>
+<p>Both columns close in on 9.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The <strong>definite integral</strong> is the limit of such sums as the slices become thinner.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>Δ</mi><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mo>∑</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">
+\int_a^b f(x)\,dx=\lim_{\Delta x\to0}\sum f(x_i)\,\Delta x
+</annotation></semantics></math></p>
+<p>Read it as “add up <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.” The symbol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∫</mo><annotation encoding="application/x-tex">\int</annotation></semantics></math> is a stretched S, for sum. The numbers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> are the <strong>limits</strong> of integration.</p>
+</div>
+<p>The factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> is part of the meaning. It is the width of a slice, and it carries units. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">w\,dx</annotation></semantics></math>, kilonewtons per meter times meters gives kilonewtons.</p>
+<div class="lab" id="slices">
+<b>Explore · Add up the slices</b>
+<p>Cut the load into slices and treat each one as a rectangle. Then use more slices.</p>
+<svg viewbox="0 0 540 268" role="img" aria-label="Rectangles that approximate the area under a load graph.">
+<path d="M60 14V234H520" fill="none" stroke="#7a9593" stroke-width="1.8"></path><path id="bars9" fill="#f3d9cc" stroke="#b9481e" stroke-width="1.2"></path><path id="curve9" fill="none" stroke="#006f69" stroke-width="4"></path>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="26">Load per meter w (kN/m)</text><g text-anchor="middle"><text x="44" y="60">3</text><text x="44" y="240">0</text><text x="60" y="254">0</text><text x="270" y="254">3</text><text x="480" y="254">6 m</text></g></g></svg>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" data-s9="0" aria-pressed="true">Straight, w = x/2</button><button type="button" data-s9="1" aria-pressed="false">Curved, w = x²/12</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0" role="group" aria-label="Where to read the height"><button type="button" data-e9="0" aria-pressed="true">Left edge</button><button type="button" data-e9="0.5" aria-pressed="false">Middle</button><button type="button" data-e9="1" aria-pressed="false">Right edge</button></div>
+<label for="n9">Number of slices · <b id="nv9"></b></label><input id="n9" type="range" min="1" max="60" value="6">
+<output id="sum9" for="n9" aria-live="polite"></output><p id="err9"></p></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),F=[x=>x/2,x=>x*x/12],E=[9,6],X=x=>60+70*x,Y=w=>234-60*w,S=[...document.querySelectorAll('[data-s9]')],H=[...document.querySelectorAll('[data-e9]')];
+let s=0,e=0;
+const mark=(b,on)=>{b.setAttribute('aria-pressed',String(on));b.style.background=on?'#006f69':'';b.style.color=on?'white':''};
+function draw(){
+const n=+g('n9').value,h=6/n,f=F[s];let t=0,d='',c='';
+for(let i=0;i<n;i++){const w=f((i+e)*h);t+=w*h;d+='M'+X(i*h).toFixed(1)+' 234V'+Y(w).toFixed(1)+'H'+X((i+1)*h).toFixed(1)+'V234Z'}
+for(let i=0;i<=60;i++)c+=(i?'L':'M')+X(i/10).toFixed(1)+' '+Y(f(i/10)).toFixed(1);
+g('bars9').setAttribute('d',d);g('curve9').setAttribute('d',c);g('nv9').textContent=n;
+g('sum9').textContent='Sum of the slices '+t.toFixed(3)+' kN';
+const m=t-E[s];g('err9').textContent='Exact total '+E[s]+' kN. The sum is '+(Math.abs(m)<5e-4?'equal to it, to three decimals.':Math.abs(m).toFixed(3)+' kN too '+(m>0?'high.':'low.'));
+S.forEach((b,i)=>mark(b,i===s));H.forEach(b=>mark(b,+b.dataset.e9===e));
+}
+S.forEach((b,i)=>b.onclick=()=>{s=i;draw()});H.forEach(b=>b.onclick=()=>{e=+b.dataset.e9;draw()});g('n9').oninput=draw;draw();
+})();
+</script>
+<h3 id="s9-1-2">9.1.2 Geometric interpretation of integration</h3>
+<div class="geometry mp-box">
+<div class="mp-label">
+<strong>Geometric interpretation</strong>
+</div>
+<p>Each slice is a thin rectangle under the graph. Its height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> and its width is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>. For a function that is never negative, the integral is the <strong>area under the graph</strong>.</p>
+</div>
+<p>When the area is a familiar shape, geometry gives the answer at once.</p>
+<ul>
+<li>For the plank, a triangle gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mfrac displaystyle="false"><mi>x</mi><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\int_0^6\tfrac x2\,dx=\tfrac12(6)(3)=9</annotation></semantics></math>.</li>
+<li>For the constant 5 from 2 to 6, a rectangle gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>6</mn></msubsup><mn>5</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\int_2^6 5\,dx=20</annotation></semantics></math>.</li>
+<li>The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{4-x^2}</annotation></semantics></math> from 0 to 2 is a quarter of a circle of radius 2. The integral is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mi>π</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\tfrac14\pi(2)^2=\pi</annotation></semantics></math>.</li>
+</ul>
+<p>Areas also show three rules. You may split an interval into parts and add the results. A constant factor may be moved outside. The integral of a sum is the sum of the integrals.</p>
+<h3 id="s9-1-3">9.1.3 Signed and unsigned areas</h3>
+<p>A cart moves along a track with velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v=4-2t</annotation></semantics></math>, in meters per second, for 3 seconds.</p>
+<figure><svg viewbox="0 0 560 206" role="img" aria-label="Velocity falls in a straight line from four meters per second at zero to minus two at three seconds and crosses zero at two seconds. The area above the axis is four meters and the area below is one meter.">
+<path d="M70 24L350 112H70Z" fill="#cfe8df"></path><path d="M350 112H490V156Z" fill="#f3d9cc"></path><path d="M70 12V170M70 112H526" fill="none" stroke="#7a9593" stroke-width="1.8"></path><path d="M70 24L490 156" stroke="#15374c" stroke-width="4"></path>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="82" y="20">Velocity v (m/s)</text><text x="133.0" y="92">+4 m</text><text x="445.20000000000005" y="131">−1 m</text><g text-anchor="middle"><text x="54" y="30">4</text><text x="50" y="162">−2</text><text x="210" y="132">1</text><text x="340" y="132">2</text><text x="506" y="106">3</text><text x="294.0" y="196">Time t (s)</text></g></g></svg>
+<figcaption>Figure 9.2 The cart moves forward during the first 2 s and backward during the last second.</figcaption></figure>
+<p>Where the graph is <strong>below</strong> the axis, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">v\,dt</annotation></semantics></math> is negative and the integral subtracts that area. The two triangles have areas 4 and 1.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">
+\int_0^3(4-2t)\,dt=4-1=3
+</annotation></semantics></math></p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The integral of velocity gives the <strong>displacement</strong>, the net change in position. The integral of the speed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|v|</annotation></semantics></math> gives the <strong>distance traveled</strong>. They agree only if the motion never reverses.</p>
+</div>
+<p>The cart ends 3 m ahead of its starting point. It has traveled <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">4+1=5</annotation></semantics></math> meters.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Taking the absolute value at the end.</strong> To find a distance, you cannot integrate first and then drop a minus sign. Find where the velocity changes sign, treat each part separately, and add the sizes.</p>
+</div>
+<h3 id="s9-1-4">9.1.4 Indefinite and definite integrals</h3>
+<p>Adding up slices is slow. There is a shortcut, and it starts from a question about derivatives. Which function has the derivative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>? One answer is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>. Others are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x^2+5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2-1</annotation></semantics></math>, because constants vanish when you differentiate.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>An <strong>antiderivative</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is a function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mo>=</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">F'=f</annotation></semantics></math>. The <strong>indefinite integral</strong> collects all of them.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">
+\int f(x)\,dx=F(x)+C
+</annotation></semantics></math></p>
+<p>The <strong>constant of integration</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> can be any number.</p>
+</div>
+<p>Read the table of derivatives in Chapter 8 from right to left.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Indefinite integral</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>n</mi></msup><annotation encoding="application/x-tex">x^n</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≠</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ne-1</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\dfrac{x^{n+1}}{n+1}+C</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1/x</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln\lvert x\rvert+C</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mi>x</mi></msup><annotation encoding="application/x-tex">e^x</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">e^x+C</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\sin x+C</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>cos</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">-\cos x+C</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>You can always check an answer by differentiating it.</p>
+<p>An indefinite integral is a family of functions. A definite integral is a number. Extra information picks one member of the family. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v=2t</annotation></semantics></math> and the position is 5 m at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x=t^2+C</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">C=5</annotation></semantics></math>.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Leaving out the constant.</strong> Without it, you have quietly assumed that the starting value is zero. In mechanics the constant often holds a real fact, such as where an object began.</p>
+</div>
+<h3 id="s9-1-5">9.1.5 Fundamental theorem of calculus</h3>
+<p>In Section 7.4.1 we called the load to the left of a cut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x)</annotation></semantics></math>. Move the cut to the right by a tiny distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>. The load to the left grows by one thin slice, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>W</mi><mo>=</mo><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dW=w\,dx</annotation></semantics></math>. Therefore</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>W</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{dW}{dx}=w(x).
+</annotation></semantics></math></p>
+<p><strong>The rate at which an area grows is the height of the graph at its edge.</strong> So the accumulated total is an antiderivative of the load per meter. That links the two halves of calculus.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Fundamental theorem of calculus.</strong> If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>′</mi><mo>=</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">F'=f</annotation></semantics></math>, then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_a^b f(x)\,dx=F(b)-F(a).
+</annotation></semantics></math></p>
+<p>The total change in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> is the sum of all its small changes.</p>
+</div>
+<p>For the plank, an antiderivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x/2</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x^2/4</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mfrac><mi>x</mi><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>4</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>6</mn></msubsup><mo>=</mo><mn>9</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">
+\int_0^6\frac x2\,dx=\left[\frac{x^2}{4}\right]_0^6=9-0=9
+</annotation></semantics></math></p>
+<p>The square bracket is shorthand for the value at the top minus the value at the bottom. The constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> would cancel, so you may leave it out here.</p>
+<h4 id="worked-example-back-and-forth-again">Worked example · Back and forth again</h4>
+<p>In Section 8.3.1 a cart had velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>t</mi><mo>+</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">v=3t^2-12t+9</annotation></semantics></math>. An antiderivative is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">t^3-6t^2+9t</annotation></semantics></math>. Over 4 seconds,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn><mi>t</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>4</mn></msubsup><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^4v\,dt=\left[t^3-6t^2+9t\right]_0^4=4.
+</annotation></semantics></math></p>
+<p>The cart ends 4 m ahead, as before. To find the distance, split at the turning points, 1 s and 3 s. The three integrals are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>. Their sizes add up to 12 m.</p>
+<h4 id="worked-example-the-area-between-two-graphs">Worked example · The area between two graphs</h4>
+<p>Between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> the line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math> lies above the parabola <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math>. Each slice has height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x-x^2</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">
+\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16
+</annotation></semantics></math></p>
 <h2 id="s9-2">9.2 Techniques of integration</h2>
-<h3 id="s9-2-1">9.2.1 Integration by substitution</h3>
-<h3 id="s9-2-2">9.2.2 Integration by parts</h3>
-<h3 id="s9-2-3">9.2.3 Integration of piecewise functions</h3>
+<p>Every rule for derivatives gives a rule for integrals when you read it backward. Two of them are especially useful.</p>
+<h3 id="s9-2-1">9.2.1 Integration by substitution</h3>
+<p>Substitution undoes the chain rule. Look for an inside function whose derivative is also present as a factor. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mn>2</mn><mi>x</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int2x\cos(x^2)\,dx</annotation></semantics></math>, the inside is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u=x^2</annotation></semantics></math>, and its derivative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math> is there. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=2x\,dx</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mn>2</mn><mi>x</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><mo>cos</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int2x\cos(x^2)\,dx=\int\cos u\,du=\sin(x^2)+C.
+</annotation></semantics></math></p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Substitution.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=g(x)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=g'(x)\,dx</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int f(g(x))\,g'(x)\,dx=\int f(u)\,du.
+</annotation></semantics></math></p>
+<p>In a definite integral, change the limits to the matching values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
+</div>
+<h4 id="worked-example-changing-the-limits">Worked example · Changing the limits</h4>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">
+\int_0^4x\,\sqrt{x^2+9}\,dx
+</annotation></semantics></math></p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">u=x^2+9</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">x\,dx=\tfrac12du</annotation></semantics></math>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">u=9</annotation></semantics></math>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">u=25</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>9</mn><mn>25</mn></msubsup><msup><mi>u</mi><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>u</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mn>3</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>9</mn><mn>25</mn></msubsup></mrow><annotation encoding="application/x-tex">
+\frac12\int_9^{25}u^{1/2}\,du=\left[\frac{u^{3/2}}{3}\right]_9^{25}
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mn>125</mn><mo>−</mo><mn>27</mn></mrow><mn>3</mn></mfrac><mo>≈</mo><mn>32.67</mn></mrow><annotation encoding="application/x-tex">
+{}=\frac{125-27}{3}\approx32.67
+</annotation></semantics></math></p>
+<p>When the inside is simply a constant times the variable, divide by the constant. For instance, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mi>ω</mi></mfrac><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int\cos(\omega t)\,dt=\tfrac1\omega\sin(\omega t)+C</annotation></semantics></math>.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Keeping the old limits.</strong> In the example, putting 0 and 4 into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">u^{3/2}/3</annotation></semantics></math> gives about 2.67, far from the correct 32.67. Those limits belong to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, not to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Either change the limits, or return to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> before you use them.</p>
+</div>
+<h3 id="s9-2-2">9.2.2 Integration by parts</h3>
+<p>Integration by parts undoes the product rule. From <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>u</mi><mi>′</mi><mi>v</mi><mo>+</mo><mi>u</mi><mi>v</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">(uv)'=u'v+uv'</annotation></semantics></math>, integrate both sides and rearrange.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Integration by parts.</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>u</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo>∫</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">
+\int u\,dv=uv-\int v\,du
+</annotation></semantics></math></p>
+<p>Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> to become simpler when you differentiate it.</p>
+</div>
+<h4 id="worked-example-a-product-that-does-not-simplify">Worked example · A product that does not simplify</h4>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x\,e^x\,dx</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv=e^x\,dx</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=dx</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">v=e^x</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mo>∫</mo><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">
+\int x\,e^x\,dx=x\,e^x-\int e^x\,dx
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">
+{}=x\,e^x-e^x+C
+</annotation></semantics></math></p>
+<p>Check by differentiating. The product rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup><mo>=</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x+x\,e^x-e^x=x\,e^x</annotation></semantics></math>.</p>
+<p>The same choice works for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\sin x</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u=x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>−</mi><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">v=-\cos x</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>x</mi><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>x</mi><mo>cos</mo><mi>x</mi><mo>+</mo><mo>sin</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>=</mo><mi>π</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^\pi x\sin x\,dx=\left[-x\cos x+\sin x\right]_0^\pi=\pi.
+</annotation></semantics></math></p>
+<h3 id="s9-2-3">9.2.3 Integration of piecewise functions</h3>
+<p>A formula that changes partway must be integrated one piece at a time. Spread gravel so that the first 2 m of a plank carry 2 kN/m and the next 2 m carry 1 kN/m. What is the load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x)</annotation></semantics></math> to the left of a cut?</p>
+<ul>
+<li><strong>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\leq x\leq2</annotation></semantics></math>,</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mn>2</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">W=\int_0^x2\,ds=2x</annotation></semantics></math>. At 2 m it reaches 4 kN.</li>
+<li><strong>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2&lt;x\leq4</annotation></semantics></math>,</strong> begin with the 4 kN already collected. Then add the new part, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>4</mn><mo>+</mo><msubsup><mo>∫</mo><mn>2</mn><mi>x</mi></msubsup><mn>1</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mo>=</mo><mn>4</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W=4+\int_2^x1\,ds=4+(x-2)</annotation></semantics></math>.</li>
+</ul>
+<p>We wrote <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> inside the integral because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is already in use as the upper limit. The name of the inside variable does not affect the result.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn><mi>x</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>+</mo><mn>2</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>2</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>4</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+W(x)=\begin{cases}2x, &amp; 0\leq x\leq2\\ x+2, &amp; 2&lt;x\leq4\end{cases}
+</annotation></semantics></math></p>
+<p>At 4 m the total is 6 kN. Check it with two rectangles, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2(2)+1(2)=6</annotation></semantics></math>.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Starting over at each piece.</strong> If you forget the first 4 kN, the second formula gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W=0</annotation></semantics></math> just past 2 m. The load to the left cannot suddenly vanish. A running total must be continuous where the pieces meet.</p>
+</div>
 <h2 id="s9-3">9.3 From functions to physical quantities</h2>
-<h3 id="s9-3-1">9.3.1 Average values of functions</h3>
-<h3 id="s9-3-2">9.3.2 Integration of vector-valued functions</h3>
-<h3 id="s9-3-3">9.3.3 Selection of differential elements</h3>
+<h3 id="s9-3-1">9.3.1 Average values of functions</h3>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The <strong>average value</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>f</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bar f=\frac{1}{b-a}\int_a^bf(x)\,dx.
+</annotation></semantics></math></p>
+<p>It is the height of the rectangle that has the same base and the same area.</p>
+</div>
+<p>For the plank, the average load is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">9/6=1.5</annotation></semantics></math> kilonewtons per meter.</p>
+<p>Always ask <strong>over what</strong> you are averaging. The sled of Chapter 8 moves so that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v=2t</annotation></semantics></math>, which is the same as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">v=2\sqrt x</annotation></semantics></math>. It covers 16 m in 4 s.</p>
+<ul>
+<li><strong>Over time,</strong> the average is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mn>2</mn><mi>t</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\tfrac14\int_0^{4}2t\,dt=\tfrac14(16)=4</annotation></semantics></math> meters per second.</li>
+<li><strong>Over position,</strong> the average is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>16</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>16</mn></msubsup><mn>2</mn><msqrt><mi>x</mi></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≈</mo><mn>5.33</mn></mrow><annotation encoding="application/x-tex">\tfrac1{16}\int_0^{16}2\sqrt x\,dx\approx5.33</annotation></semantics></math> meters per second.</li>
+</ul>
+<p>Both are correct, and they answer different questions. The sled spends more time on the slow part of the track, so the average over time is lower. Distance divided by time gives the average over time.</p>
+<h3 id="s9-3-2">9.3.2 Integration of vector-valued functions</h3>
+<p>Integrate a vector one component at a time, as long as the axes stay fixed. Each component has its own constant.</p>
+<p>You throw a ball with velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,10)</annotation></semantics></math> m/s from the origin. Its acceleration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">(0,-10)\,\mathrm{m/s^2}</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐯</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>10</mn><mo>−</mo><mn>10</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf v=(6,\;10-10t)
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐫</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>t</mi><mo>,</mo><mspace width="0.278em"></mspace><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf r=(6t,\;10t-5t^2)
+</annotation></semantics></math></p>
+<p>The starting velocity supplied the first pair of constants, and the starting position supplied the second. This is the ball of Section 7.4.3, now found from its acceleration.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A kick.</strong> When you kick a ball, your foot pushes hard for a very short time. The force rises and falls. What sets the ball’s speed is the area under the graph of force against time, called the <strong>impulse</strong>. It equals the change in mass times velocity. Suppose the graph is a triangle that peaks at 1200 N and lasts 0.01 s. The impulse is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1200</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\tfrac12(0.01)(1200)=6</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\mathrm{N\,s}</annotation></semantics></math>. A 0.4 kg ball that starts at rest leaves at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>0.4</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">6/0.4=15</annotation></semantics></math> meters per second.</p>
+</div>
+<h3 id="s9-3-3">9.3.3 Selection of differential elements</h3>
+<p>Many problems in mechanics follow the same four steps.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>From a slice to a total.</strong></p>
+<ol type="1">
+<li><strong>Cut</strong> the object into thin pieces, so simple that you know the answer for one of them.</li>
+<li><strong>Write</strong> what one piece contributes. It will contain a factor such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</li>
+<li><strong>Add</strong> the contributions with an integral. The limits must cover the whole object once.</li>
+<li><strong>Check</strong> the units and a simple case.</li>
+</ol>
+</div>
+<figure><svg viewbox="0 0 560 226" role="img" aria-label="One thin slice of the gravel at distance x from the left end. Its width is dx and its weight is w times dx.">
+<path d="M60 126L492 56V126Z" fill="#e6dccd" stroke="#b9a68c" stroke-width="1.5"></path><path d="M330 82.3L348 79.3V126H330Z" fill="#b9481e" opacity=".85"></path><rect x="60" y="126" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"></rect>
+<path d="M339 20V70" stroke="#b9481e" stroke-width="4" marker-end="url(#o9)"></path><path d="M60 146V188M339 146V188M60 178H339" stroke="#15374c" stroke-width="1.5" fill="none"></path><path d="M330 142V160M348 142V160" stroke="#15374c" stroke-width="1.5"></path>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="352" y="30" fill="#b9481e">Weight w dx</text><text x="200" y="198" text-anchor="middle">Distance x</text><text x="356" y="160">Width dx</text><text x="54" y="212" text-anchor="middle">Left end</text></g></svg>
+<figcaption>Figure 9.3 A thin slice is a small, simple piece. Within it, the load per meter hardly changes.</figcaption></figure>
+<h4 id="resolving-the-opening-question">Resolving the opening question</h4>
+<p>The plank balances if its load has no tendency to turn it about the support. As in Chapter 2, the turning effect of a force is its size times its distance from the turning point. Measure all distances from the left end.</p>
+<p>A slice at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> has weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">w\,dx</annotation></semantics></math>, so its turning effect about the left end is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,w\,dx</annotation></semantics></math>. Add up all the slices.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><mfrac><mi>x</mi><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>6</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>6</mn></msubsup><mo>=</mo><mn>36</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">
+\int_0^6x\,\frac x2\,dx=\left[\frac{x^3}{6}\right]_0^6=36\,\mathrm{kN\,m}
+</annotation></semantics></math></p>
+<p>The support pushes up with 9 kN, the entire load. To cancel the turning effect of the gravel, it must stand at a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover><annotation encoding="application/x-tex">\bar x</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">9\bar x=36</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>36</mn><mn>9</mn></mfrac><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">
+\bar x=\frac{36}{9}=4\,\mathrm m
+</annotation></semantics></math></p>
+<p><strong>The support belongs 4 m from the left end, two thirds of the way toward the heavy side.</strong> A single force of 9 kN at that point has the same total and the same turning effect as all the gravel together.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The <strong>balance point</strong> of a load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(x)</annotation></semantics></math> along a line is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mo>∫</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><mrow><mo>∫</mo><mi>w</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\bar x=\frac{\int x\,w\,dx}{\int w\,dx}.
+</annotation></semantics></math></p>
+<p>It is an average of the positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, in which the heavier places count more.</p>
+</div>
+<div class="lab" id="balance">
+<b>Explore · Find the balance point</b>
+<p>Shape the gravel with the first two sliders. Predict where the support belongs, and then move it there.</p>
+<svg viewbox="0 0 560 250" role="img" aria-label="A plank loaded with gravel resting on one movable support. It tilts unless the support is at the balance point.">
+<path d="M20 206H540" stroke="#15374c" stroke-width="2"></path><g id="board9"><path id="heap9" fill="#b9a68c" stroke="#7d6b52" stroke-width="1.5"></path><rect x="64" y="150" width="432" height="12" fill="#c3e3db" stroke="#15374c" stroke-width="2"></rect></g><path id="prop9" fill="#15374c"></path>
+<g font-family="Arial" font-size="16" fill="#15374c" text-anchor="middle"><text x="64" y="230">0</text><text x="280" y="230">3</text><text x="496" y="230">6 m</text></g></svg>
+<div class="grid"><div><label for="wl9">Load at the left end · <b id="wlv9"></b></label><input id="wl9" type="range" min="0" max="3" step="0.5" value="0"></div><div><label for="wr9">Load at the right end · <b id="wrv9"></b></label><input id="wr9" type="range" min="0" max="3" step="0.5" value="3"></div><div><label for="s9">Support at · <b id="sv9"></b></label><input id="s9" type="range" min="0.5" max="5.5" step="0.05" value="3"></div></div>
+<output id="tilt9" for="wl9 wr9 s9" aria-live="polite"></output><p id="tot9"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="show9">Show the balance point</button><button type="button" id="reset9">Reset</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),X=x=>64+72*x;
+function draw(show){
+const a=+g('wl9').value,b=+g('wr9').value,s=+g('s9').value,W=3*(a+b),c=W?2*(a+2*b)/(a+b):NaN,d=W?c-s:0,A=Math.abs(d)<0.03?0:Math.max(-7,Math.min(7,6*d));
+g('wlv9').textContent=a+' kN/m';g('wrv9').textContent=b+' kN/m';g('sv9').textContent=s.toFixed(2)+' m';
+g('heap9').setAttribute('d','M64 150V'+(150-34*a)+'L496 '+(150-34*b)+'V150Z');
+g('board9').setAttribute('transform','rotate('+A.toFixed(2)+' '+X(s)+' 162)');g('prop9').setAttribute('d','M'+X(s)+' 162L'+(X(s)-22)+' 205H'+(X(s)+22)+'Z');
+g('tilt9').textContent=!W?'No load':A===0?'Balanced':A>0?'Tilts down on the right':'Tilts down on the left';
+g('tot9').textContent='Total load '+W+' kN'+(show===true&&W?'. The balance point is at '+c.toFixed(2)+' m.':W&&A===0?'. The support carries all of it.':'');
+}
+for(const k of ['wl9','wr9','s9'])g(k).oninput=()=>draw();
+g('show9').onclick=()=>draw(true);g('reset9').onclick=()=>{g('wl9').value=0;g('wr9').value=3;g('s9').value=3;draw()};draw();
+})();
+</script>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Placing the total at the middle.</strong> Only a load that is symmetric about the middle balances there. Also, do not average the load and then multiply by the distance. The product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><mi>w</mi></mrow><annotation encoding="application/x-tex">x\,w</annotation></semantics></math> must stay inside the integral, because both factors change from slice to slice.</p>
+</div>
+<h4 id="worked-example-stretching-a-spring">Worked example · Stretching a spring</h4>
+<p>A spring needs a force of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">kx</annotation></semantics></math> to hold it at a stretch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. How much energy does it take to stretch it by an amount <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>? The force changes along the way, so take a small extra stretch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>. It costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">kx\,dx</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>s</mi></msubsup><mi>k</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>k</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+\int_0^skx\,dx=\tfrac12ks^2
+</annotation></semantics></math></p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>200</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">k=200\,\mathrm{N/m}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0.1</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">s=0.1\,\mathrm m</annotation></semantics></math> the result is 1 J. Multiplying the final force by the full distance would give 2 J, twice as much. The force had that value only at the end.</p>
 <h2 id="s9-4">9.4 Integration over regions</h2>
-<h3 id="s9-4-1">9.4.1 Double integrals</h3>
-<h3 id="s9-4-2">9.4.2 Integration in Cartesian and polar coordinates</h3>
-<h3 id="s9-4-3">9.4.3 Numerical integration</h3>
+<h3 id="s9-4-1">9.4.1 Double integrals</h3>
+<p>Snow lies on a flat roof that measures 4 m by 3 m. The wind has pushed it to one side, so the load on each square meter is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">q=x</annotation></semantics></math>, in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{kN/m^2}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in meters from one edge. What is the total load?</p>
+<p>Now cut the roof into tiny rectangles with area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>d</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dA=dx\,dy</annotation></semantics></math>. Each one carries <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">q\,dA</annotation></semantics></math>. Add along a strip first, and then add the strips.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>y</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mn>8</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mn>24</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">
+\int_0^3\left(\int_0^4x\,dx\right)dy=\int_0^{3}8\,dy=24\,\mathrm{kN}
+</annotation></semantics></math></p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>double integral</strong> adds contributions over a region. Work from the inside out. During the inner integral, treat the other variable as a constant.</p>
+</div>
+<p>If the region is not a rectangle, the inner limits depend on the outer variable. For the triangle under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">y=x/2</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">x=6</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>x</mi><mi>/</mi><mn>2</mn></mrow></msubsup><mi>d</mi><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mfrac><mi>x</mi><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>9</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^6\int_0^{x/2}dy\,dx=\int_0^6\frac x2\,dx=9.
+</annotation></semantics></math></p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A ruler on edge.</strong> Press down on a ruler that lies flat between two books, and it bends easily. Turn it on edge and it barely moves. The material is the same. What changes is how far it lies from the middle. In Mechanics of Solids you will measure this with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>y</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\int y^2\,dA</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is the distance from the middle line. For a rectangle of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> it equals</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><msubsup><mo>∫</mo><mrow><mi>−</mi><mi>h</mi><mi>/</mi><mn>2</mn></mrow><mrow><mi>h</mi><mi>/</mi><mn>2</mn></mrow></msubsup><msup><mi>y</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+b\int_{-h/2}^{h/2}y^2\,dy=\frac{bh^3}{12}.
+</annotation></semantics></math></p>
+<p>For a ruler 30 mm wide and 3 mm thick, this is 100 times larger on edge than flat.</p>
+</div>
+<h3 id="s9-4-2">9.4.2 Integration in Cartesian and polar coordinates</h3>
+<p>A disk is awkward to describe with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Use the distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> from the center and the angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> instead.</p>
+<figure><svg viewbox="0 0 560 240" role="img" aria-label="A small patch between two radii and two arcs. Its side along the radius is dr and its curved side is r times d theta.">
+<path d="M110 214H440M110 214L411.5 79.8M110 214L347.4 -15.2" stroke="#7a9593" stroke-width="1.8"></path>
+<path d="M320.0 214A210 210 0 0 0 245.0 53.1M386.0 214A276 276 0 0 0 294.7 8.9" fill="none" stroke="#7a9593" stroke-dasharray="5 5" stroke-width="1.6"></path>
+<path d="M301.8 128.6L362.1 101.7A276 276 0 0 0 308.5 22.3L261.1 68.1A210 210 0 0 1 301.8 128.6Z" fill="#f3d9cc" stroke="#b9481e" stroke-width="3"></path>
+<path d="M183.1 181.5A80 80 0 0 0 167.5 158.4" fill="none" stroke="#15374c" stroke-width="2"></path>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="185" y="163">dθ</text><text x="247" y="177">r</text><text x="336" y="137" fill="#b9481e">dr</text><text x="352" y="57" fill="#b9481e">about r dθ</text><text x="92" y="232">O</text></g></svg>
+<figcaption>Figure 9.4 The patch is nearly a rectangle with sides dr and r dθ. Farther from the center, the same angle gives a longer side.</figcaption></figure>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>In Cartesian coordinates, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>d</mi><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">dA=dx\,dy</annotation></semantics></math>. In <strong>polar coordinates</strong>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> in radians,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+dA=r\,dr\,d\theta.
+</annotation></semantics></math></p>
+</div>
+<p>The factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> comes from the arc length in Section 3.4.3. Test it on a disk of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>R</mi></msubsup><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mspace width="0.167em"></mspace><mfrac><msup><mi>R</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>=</mo><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=2\pi\,\frac{R^2}{2}=\pi R^2
+</annotation></semantics></math></p>
+<p>A round shaft resists twisting better when its material lies far from the center. The measure is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mi>r</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\int r^2\,dA</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>R</mi></msubsup><msup><mi>r</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>R</mi><mn>4</mn></msup></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">
+\int_0^{2\pi}\int_0^Rr^2\,r\,dr\,d\theta=\frac{\pi R^4}{2}
+</annotation></semantics></math></p>
+<p>Doubling the radius makes this 16 times as large.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Forgetting the factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</strong> Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>A</mi><mo>=</mo><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">dA=dr\,d\theta</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">2\pi R</annotation></semantics></math> for the disk. That is a length, not an area. The units catch the error.</p>
+</div>
+<h3 id="s9-4-3">9.4.3 Numerical integration</h3>
+<p>Often you have measurements in place of a formula. A cyclist’s speed is recorded every 2 seconds. How far did she ride?</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time (s)</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Speed (m/s)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+<p>Join neighboring points with straight lines and add the areas of the trapezoids.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>For equally spaced values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>,</mo><msub><mi>f</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>f</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f_0,f_1,\ldots,f_n</annotation></semantics></math> with spacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, the <strong>trapezoidal rule</strong> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mi>f</mi><mn>0</mn></msub><mo>+</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>f</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h\left(\tfrac12f_0+f_1+\cdots+f_{n-1}+\tfrac12f_n\right).
+</annotation></semantics></math></p>
+<p><strong>Simpson’s rule</strong> fits parabolas and needs an even number of intervals. Its weights are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>4</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,4,2,4,\ldots,4,1</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>h</mi><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mn>0</mn></msub><mo>+</mo><mn>4</mn><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><msub><mi>f</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><mn>4</mn><msub><mi>f</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>f</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\frac h3\left(f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n\right)
+</annotation></semantics></math></p>
+</div>
+<p>For the cyclist the trapezoidal rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>5.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>57</mn></mrow><annotation encoding="application/x-tex">2(0+5+8+10+5.5)=57</annotation></semantics></math> meters. Simpson’s rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>+</mo><mn>20</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>11</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>58</mn></mrow><annotation encoding="application/x-tex">\tfrac23(0+20+16+40+11)=58</annotation></semantics></math> meters. The graph bends like a cap, so the straight lines cut below it and the first result is a little low.</p>
+<p>How good is the trapezoidal rule? Test it on an integral you know, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>8</mn><mi>/</mi><mn>3</mn><mo>≈</mo><mn>2.667</mn></mrow><annotation encoding="application/x-tex">\int_0^2x^2\,dx=8/3\approx2.667</annotation></semantics></math>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Intervals</th>
+<th style="text-align: right;">Result</th>
+<th style="text-align: right;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: right;">0.083</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2.6875</td>
+<td style="text-align: right;">0.021</td>
+</tr>
+</tbody>
+</table>
+<p>Doubling the number of intervals cuts the error to about a quarter. When you do not know the exact answer, repeat the calculation with twice as many intervals and see how much the result changes.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Where you will meet these ideas.</strong> In Statics, you will replace a spread-out load by a single force at its balance point. In Dynamics, you will integrate acceleration to get velocity and force to get energy or impulse. In Mechanics of Solids, you will integrate over the cross section of a beam or shaft.</p>
+</div>
+<h2 id="practice">Check your readiness</h2>
+<p>Exercises 1 through 7 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Sketch the graph or the slice before you integrate.</p>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="slices-by-hand">1 · Slices by hand</h4>
+<p>Estimate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^3x^2\,dx</annotation></semantics></math> with three slices of width 1. Use left edges and then right edges. Compare with the exact value.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The left edges give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0+1+4=5</annotation></semantics></math>. The right edges give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">1+4+9=14</annotation></semantics></math>. The exact value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>3</mn></msup><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\left[x^3/3\right]_0^3=9</annotation></semantics></math>, which lies between them.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="antiderivatives">2 · Antiderivatives</h4>
+<p>Find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int(6x^2-4)\,dx</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.278em"></mspace><mo>∫</mo><mfrac><mn>3</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\;\int\frac3x\,dx</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mo>cos</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int\cos2x\,dx</annotation></semantics></math>. Check each by differentiating.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The results are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">2x^3-4x+C</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.278em"></mspace><mn>3</mn><mo>ln</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\;3\ln\lvert x\rvert+C</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>sin</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\tfrac12\sin2x+C</annotation></semantics></math>. In the last one, the chain rule brings out a factor of 2 that the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> cancels.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="definite-integrals">3 · Definite integrals</h4>
+<p>Evaluate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^3(2x+1)\,dx</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mo>sin</mo><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^\pi\sin x\,dx</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The first is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>1</mn><mn>3</mn></msubsup><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\left[x^2+x\right]_1^3=12-2=10</annotation></semantics></math>. The second is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mo>cos</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mi>π</mi></msubsup><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\left[-\cos x\right]_0^\pi=1+1=2</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="net-area-and-total-area">4 · Net area and total area</h4>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x)=x^2-1</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math>, find the integral and the total area between the graph and the axis.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The integral is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>8</mn><mn>3</mn></mfrac><mo>−</mo><mn>2</mn><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac83-2=\tfrac23</annotation></semantics></math>. The function is negative before <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> and positive after it. The two parts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">-\tfrac23</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mfrac displaystyle="false"><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">+\tfrac43</annotation></semantics></math>, so the total area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>4</mn><mn>3</mn></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\tfrac23+\tfrac43=2</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-substitution">5 · A substitution</h4>
+<p>Evaluate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^{1}2x\,(x^2+1)^3\,dx</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u=x^2+1</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du=2x\,dx</annotation></semantics></math>. The limits become 1 and 2. The integral is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>u</mi><mn>4</mn></msup><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow><mn>1</mn><mn>2</mn></msubsup><mo>=</mo><mfrac displaystyle="false"><mrow><mn>16</mn><mo>−</mo><mn>1</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mn>3.75</mn></mrow><annotation encoding="application/x-tex">\left[u^4/4\right]_1^2=\tfrac{16-1}{4}=3.75</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="integration-by-parts">6 · Integration by parts</h4>
+<p>Evaluate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1x\,e^x\,dx</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>From Section 9.2.2 an antiderivative is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">x\,e^x-e^x</annotation></semantics></math>. At 1 it equals 0 and at 0 it equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>. The integral is 1.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-double-integral">7 · A double integral</h4>
+<p>Integrate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+y</annotation></semantics></math> over the rectangle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq x\leq1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.278em"></mspace><mn>0</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\;0\leq y\leq2</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The inner integral over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> treats <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> as a constant and gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\tfrac12+y</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>y</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^2\left(\tfrac12+y\right)dy=1+2=3.
+</annotation></semantics></math></p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-slowing-tap">8 · A slowing tap</h4>
+<p>Water flows into a tank at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">12-2t</annotation></semantics></math> liters per minute for 6 minutes. The tank held 10 liters at the start. How much does it hold at the end? What was the average flow?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The added volume is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mn>12</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>6</mn></msubsup><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">\left[12t-t^2\right]_0^6=36</annotation></semantics></math> liters, so the tank holds 46 liters. The average flow is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">36/6=6</annotation></semantics></math> liters per minute.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="out-and-back">9 · Out and back</h4>
+<p>A cart has velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v=6-2t</annotation></semantics></math>, in meters per second, for 5 seconds. Find its displacement and the distance it travels.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The displacement is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mn>6</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>5</mn></msubsup><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\left[6t-t^2\right]_0^5=5</annotation></semantics></math> meters. The cart turns around at 3 s. It goes 9 m forward and then 4 m back, so the distance is 13 m.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="stretching-a-spring-further">10 · Stretching a spring further</h4>
+<p>A spring of stiffness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>300</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">300\,\mathrm{N/m}</annotation></semantics></math> is already stretched by 0.1 m. How much more energy does it take to stretch it to 0.2 m? The energy for a small extra stretch is the force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">kx</annotation></semantics></math> times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Integrate from the starting stretch to the final one. The result is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>0.2</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0.1</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">150(0.2^2-0.1^2)=4.5</annotation></semantics></math> joules. The first 0.1 m took only 1.5 J.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="another-uneven-load">11 · Another uneven load</h4>
+<p>Gravel on a 4 m plank has a load per meter of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w=1+x/2</annotation></semantics></math>, in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\mathrm{kN/m}</annotation></semantics></math>. Find the total load and the balance point.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The total is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac displaystyle="false"><mi>x</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\int_0^4(1+\tfrac x2)\,dx=4+4=8</annotation></semantics></math> kilonewtons. The turning effect about the left end is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mfrac displaystyle="false"><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mn>8</mn><mo>+</mo><mfrac displaystyle="false"><mn>32</mn><mn>3</mn></mfrac><mo>≈</mo><mn>18.67</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\int_0^4\left(x+\tfrac{x^2}2\right)dx=8+\tfrac{32}3\approx18.67.
+</annotation></semantics></math></p>
+<p>The balance point is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18.67</mn><mi>/</mi><mn>8</mn><mo>≈</mo><mn>2.33</mn></mrow><annotation encoding="application/x-tex">18.67/8\approx2.33</annotation></semantics></math> meters, a little to the right of the middle.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-soccer-kick">12 · A soccer kick</h4>
+<p>A foot pushes a 0.45 kg ball with a force of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>800</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mi>/</mi><mn>0.02</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">800\sin(\pi t/0.02)</annotation></semantics></math> newtons for 0.02 s. The ball starts at rest. How fast does it leave? The area under the force graph equals the change in mass times velocity.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>800</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>0.02</mn><mi>π</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>10.2</mn></mrow><annotation encoding="application/x-tex">800\left(\tfrac{0.02}{\pi}\right)(2)\approx10.2</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\mathrm{N\,s}</annotation></semantics></math>. The speed is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10.2</mn><mi>/</mi><mn>0.45</mn><mo>≈</mo><mn>22.6</mn></mrow><annotation encoding="application/x-tex">10.2/0.45\approx22.6</annotation></semantics></math> meters per second.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="the-cross-section-of-a-stream">13 · The cross section of a stream</h4>
+<p>A stream is 10 m wide. Its depth, measured every 2.5 m from bank to bank, is 0, 1.2, 2.0, 1.4, and 0 meters. Estimate the area of its cross section with both rules.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The trapezoidal rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.2</mn><mo>+</mo><mn>2.0</mn><mo>+</mo><mn>1.4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>11.5</mn></mrow><annotation encoding="application/x-tex">2.5(1.2+2.0+1.4)=11.5</annotation></semantics></math> square meters. Simpson’s rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>2.5</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4.8</mn><mo>+</mo><mn>4.0</mn><mo>+</mo><mn>5.6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>12.0</mn></mrow><annotation encoding="application/x-tex">\tfrac{2.5}3(4.8+4.0+5.6)=12.0</annotation></semantics></math> square meters.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="challenge-balancing-a-half-disk">14 · Challenge · Balancing a half disk</h4>
+<p>A flat half disk of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> lies above the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> axis, with its straight edge on the axis. How high above the edge is its balance point? Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mo>∫</mo><mi>y</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>A</mi><mi>/</mi><mo>∫</mo><mi>d</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\bar y=\int y\,dA/\int dA</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>r</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">y=r\sin\theta</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>In polar coordinates the angle runs from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><msubsup><mo>∫</mo><mn>0</mn><mi>R</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>r</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mo>=</mo><mfrac><msup><mi>R</mi><mn>3</mn></msup><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\int_0^\pi\int_0^R(r\sin\theta)\,r\,dr\,d\theta=\frac{R^3}{3}(2)
+</annotation></semantics></math></p>
+<p>The area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi R^2/2</annotation></semantics></math>. Dividing gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac displaystyle="true"><mrow><mn>4</mn><mi>R</mi></mrow><mrow><mn>3</mn><mi>π</mi></mrow></mfrac><mo>≈</mo><mn>0.424</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">\bar y=\dfrac{4R}{3\pi}\approx0.424R</annotation></semantics></math>. This is below half the height, as it should be, because the half disk is widest at the bottom.</p>
+</details>
+</div>
+<div class="note">
+<p><strong>Before you integrate</strong>, describe one slice in words. What is its size, and what does it contribute? Then check that the slices cover the whole object once and that the units come out right. In Chapter 10 the unknown function itself appears inside an equation for its rate of change.</p>
+</div>
 </article></main><footer><a href="ch08.html">← Chapter 8</a><a href="contents.html#ch9">Contents</a><a href="ch10.html">Chapter 10 →</a></footer>
 
 
