@@ -414,6 +414,8 @@ $$
 It is an average of the positions $x$, in which the heavier places count more.
 :::
 
+For a flat shape with the same thickness everywhere, the balance point depends on the shape alone. Mechanics courses call it the **centroid**.
+
 ```{=html}
 <div class="lab" id="balance">
 <b>Explore · Find the balance point</b>
@@ -483,7 +485,7 @@ $$
 b\int_{-h/2}^{h/2}y^2\,dy=\frac{bh^3}{12}.
 $$
 
-For a ruler 30 mm wide and 3 mm thick, this is 100 times larger on edge than flat.
+For a ruler 30 mm wide and 3 mm thick, this is 100 times larger on edge than flat. Your courses will call this integral the **second moment of area**, or the **moment of inertia** of the area.
 :::
 
 ### 9.4.2 Integration in Cartesian and polar coordinates {#s9-4-2}
