@@ -12,7 +12,7 @@ This educational tool is dedicated to the students of mechanics. It was develope
 |:--|:--|:--|
 | Homepage | `index.qmd` | Published |
 | Searchable contents | `contents.qmd` | Published |
-| Philosophy and readiness map | `philosophy.qmd`, `readiness.qmd` | Published |
+| Philosophy and What to review | `philosophy.qmd`, `readiness.qmd` | Published |
 | Course guides for ENGR 2301, MECE 3336, and CIVE 2332 | `statics.qmd`, `dynamics.qmd`, `solids.qmd` | Published |
 | Chapters 1–11 | `ch01.qmd` to `ch11.qmd` | Published |
 
@@ -28,7 +28,7 @@ The pages are written to `docs`. Open `docs/index.html` in a browser to view the
 
 ## Write or edit a chapter
 
-`authoring.md` describes the teaching boxes and shows examples to copy. `reader.css` holds the shared chapter styling, `guides.css` styles the course guides and readiness map, and `mathpill-boxes.lua` adds the box labels.
+`authoring.md` describes the teaching boxes and shows examples to copy. `reader.css` holds the shared chapter styling, `guides.css` styles the course guides and the What to review page, and `mathpill-boxes.lua` adds the box labels.
 
 When you add or rename a section, also update its links in `contents.qmd` and the three course guides.
 
