@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,52 +17,746 @@ format:
 
 
 ```{=html}
-<article><small>Part III · Chapter 07</small><h1>Functions, Graphs, and Mathematical Models</h1><p>How would you describe a load that changes abruptly halfway along a beam?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Distributed loads, stress–strain curves, motion histories, and shear force and bending moment diagrams</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 07</small><h1>Functions, Graphs, and Mathematical Models</h1>
+<div class="jump"><a href="#s7-1">7.1 Inputs and outputs</a><a href="#s7-2">7.2 Families</a><a href="#s7-3">7.3 Graphs</a><a href="#s7-4">7.4 Modeling</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A plank is 4 m long. Someone spreads gravel evenly over the left half and leaves the right half bare. Walk along the plank and ask how much load sits on each meter. For the first two meters the answer never changes. Then, in a single step, it drops to zero. **How would you describe a load that changes abruptly halfway along a plank?**
+
+```{=html}
+<figure><svg viewBox="0 0 560 290" role="img" aria-label="A four meter plank with gravel on its left half. Below it, a graph of load per meter is two from zero to two meters, then drops to zero.">
+<defs><marker id="o7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker><marker id="t7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<g fill="#b9a68c" stroke="#7d6b52"><circle cx="68.9" cy="64.8" r="5.8"/><circle cx="82.0" cy="64.7" r="5.8"/><circle cx="98.5" cy="66.9" r="6.5"/><circle cx="109.1" cy="66.1" r="5.6"/><circle cx="122.3" cy="64.8" r="5.4"/><circle cx="138.7" cy="67.0" r="6.6"/><circle cx="151.6" cy="65.1" r="5.6"/><circle cx="164.3" cy="66.7" r="6.7"/><circle cx="178.7" cy="64.8" r="6.2"/><circle cx="191.3" cy="66.0" r="5.4"/><circle cx="203.9" cy="64.8" r="6.9"/><circle cx="218.9" cy="66.1" r="5.6"/><circle cx="232.4" cy="66.2" r="6.8"/><circle cx="245.6" cy="66.0" r="5.8"/><circle cx="258.0" cy="65.8" r="5.3"/><circle cx="270.2" cy="66.9" r="5.1"/><circle cx="68.2" cy="56.4" r="5.6"/><circle cx="83.5" cy="55.9" r="5.7"/><circle cx="98.8" cy="55.1" r="5.8"/><circle cx="109.0" cy="56.4" r="5.6"/><circle cx="123.0" cy="56.7" r="5.6"/><circle cx="137.2" cy="57.2" r="5.2"/><circle cx="148.6" cy="55.2" r="6.5"/><circle cx="164.3" cy="55.2" r="5.7"/><circle cx="175.9" cy="55.9" r="5.1"/><circle cx="191.4" cy="57.2" r="6.9"/><circle cx="204.9" cy="57.4" r="5.0"/><circle cx="216.6" cy="57.4" r="6.6"/><circle cx="230.4" cy="57.3" r="6.2"/><circle cx="245.5" cy="55.4" r="5.4"/><circle cx="257.4" cy="54.9" r="5.8"/><circle cx="272.8" cy="55.5" r="5.0"/><circle cx="68.2" cy="45.0" r="6.6"/><circle cx="82.9" cy="45.4" r="5.2"/><circle cx="98.7" cy="45.8" r="5.4"/><circle cx="108.4" cy="44.7" r="5.3"/><circle cx="124.3" cy="44.9" r="5.1"/><circle cx="137.0" cy="45.2" r="7.0"/><circle cx="148.9" cy="46.1" r="6.5"/><circle cx="163.4" cy="47.5" r="6.0"/><circle cx="176.2" cy="45.7" r="5.1"/><circle cx="190.3" cy="45.2" r="6.8"/><circle cx="205.3" cy="46.0" r="5.1"/><circle cx="216.4" cy="45.2" r="5.4"/><circle cx="229.7" cy="47.1" r="5.3"/><circle cx="242.4" cy="47.3" r="6.1"/><circle cx="259.6" cy="45.7" r="6.8"/><circle cx="271.6" cy="46.9" r="6.5"/></g>
+<rect x="60" y="73" width="440" height="13" rx="2" fill="#c3e3db" stroke="#15374c" stroke-width="2"/><path d="M60 86L48 106H72ZM500 86L488 106H512Z" fill="#15374c"/>
+<path d="M280 40V262" stroke="#78928b" stroke-dasharray="5 5" stroke-width="1.5"/>
+<path d="M60 150V256H518" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<path d="M60 176H280V256H60Z" fill="#f3d9cc"/><g stroke="#b9481e" stroke-width="4"><path d="M60 176H275M286 256H500"/></g><circle cx="280" cy="176" r="5" fill="#b9481e"/><circle cx="280" cy="256" r="5" fill="white" stroke="#b9481e" stroke-width="2.5"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="44" y="182" text-anchor="middle">2</text><text x="44" y="262" text-anchor="middle">0</text><text x="60" y="280" text-anchor="middle">0</text><text x="280" y="280" text-anchor="middle">2</text><text x="500" y="280" text-anchor="middle">4</text><text x="390" y="280" text-anchor="middle">x (m)</text><text x="70" y="146">Load per meter w (kN/m)</text><text x="390" y="62" text-anchor="middle">Bare plank</text></g></svg>
+<figcaption>Figure 7.1 The plank and a graph of its load. The filled circle belongs to the graph and the open circle does not, so the load at exactly 2 m is counted as 2 kN/m.</figcaption></figure>
+```
+
+A single formula such as $y=mx+b$ cannot make that step. By the end of the chapter you will be able to write the load as a function, find how much of it lies to the left of any point, and explain why one of those graphs jumps while the other does not.
+
+::: {.note}
+**Before you begin.** You do not need a mechanics course or calculus to read this chapter. You need to be able to solve linear and quadratic equations ([Section 2.2](ch02.html#s2-2)), find the slope of a line ([Section 3.1](ch03.html#s3-1)), and use sines, cosines, and radians ([Section 3.3](ch03.html#s3-3)). Each engineering example explains the physical idea it uses.
+
+**Choose your path.** Before Statics, read Sections 7.1, 7.3, and 7.4.1. Before Dynamics, read the whole chapter, since motion is described by functions of time. Before Mechanics of Solids, read everything except Section 7.4.3.
+:::
 
 ## 7.1 Inputs and outputs {#s7-1}
 
-### 7.1.1 Independent and dependent variables {#s7-1-1}
+### 7.1.1 Independent and dependent variables {#s7-1-1}
 
-### 7.1.2 Domain and range {#s7-1-2}
+Water already stands 20 cm deep in a tank when you open a tap. The level then rises 5 cm every minute. After $t$ minutes the depth in centimeters is
 
-### 7.1.3 Composite and inverse functions {#s7-1-3}
+$$
+h(t)=20+5t.
+$$
 
+Choose a time, and the formula returns one depth. After 6 minutes, $h(6)=20+5(6)=50$, so the water is 50 cm deep.
+
+::: {.concept}
+A **function** is a rule that assigns exactly one output to each allowed input. The input is the **independent variable**. The output is the **dependent variable**. Read $h(t)$ as “$h$ of $t$.”
+:::
+
+On a graph, the input usually runs along the horizontal axis and the output along the vertical axis.
+
+::: {.geometry}
+**One output for each input.** Slide a vertical line across a graph. If it ever meets the graph more than once, some input has two outputs, and the graph does not show a function. A circle fails this test.
+:::
+
+The choice of input depends on the question. If you ask how deep the water is at a given time, then time is the input. If you ask how long it takes to reach a given depth, then depth becomes the input. We return to this reversal in Section 7.1.3.
+
+::: {.mistake}
+**Treating the parentheses as multiplication.** The symbol $h(t)$ does not mean $h$ times $t$. For the tank, $h(2+3)=h(5)=45$. Adding the separate outputs gives $h(2)+h(3)=30+35=65$, which is something else.
+:::
+
+### 7.1.2 Domain and range {#s7-1-2}
+
+The tank is 60 cm deep. The formula predicts $h(20)=120$, but the water would have spilled long before that.
+
+::: {.concept}
+The **domain** is the set of allowed inputs. The **range** is the set of outputs that result from them.
+:::
+
+Two kinds of limits restrict a domain.
+
+- **Mathematics.** You cannot divide by zero or take the square root of a negative number and get a real result. For $1/(x-2)$, exclude $x=2$. For $\sqrt{x}$, require $x\geq0$.
+- **The physical situation.** A length cannot be negative, and a formula stops applying when the situation changes.
+
+#### Worked example · When is the tank formula valid?
+
+The tap opens at $t=0$. The tank is full when $20+5t=60$, or $t=8$. The domain is $0\leq t\leq8$ in minutes. The range is $20\leq h\leq60$ in centimeters.
+
+State the domain whenever you write a formula for something real. It tells the reader where the formula can be trusted.
+
+### 7.1.3 Composite and inverse functions {#s7-1-3}
+
+The bottom of the tank has an area of $3000\,\mathrm{cm^2}$. Each centimeter of depth holds $3000\,\mathrm{cm^3}$, which is 3 liters. The volume in liters is therefore $V(h)=3h$. How much water is in the tank after 6 minutes?
+
+Work in two steps. The time gives the depth, $h(6)=50$. The depth gives the volume, $V(50)=150$ liters. You can also combine the steps once and for all.
+
+$$
+V(h(t))=3(20+5t)=60+15t.
+$$
+
+::: {.concept}
+Using the output of one function as the input of another gives a **composite function**. In $f(g(x))$, the inner function $g$ acts first.
+:::
+
+Now reverse the question. When will the water be 45 cm deep? Solve $h=20+5t$ for $t$.
+
+$$
+t=\frac{h-20}{5}.
+$$
+
+At $h=45$ this gives $t=5$ minutes. It is the **inverse function**. It undoes the original rule.
+
+::: {.geometry}
+Reversing the question swaps the two axes. The graph of an inverse function is the mirror image of the original graph across the line $y=x$.
+:::
+
+An inverse exists only when each output comes from a single input. In Section 2.2 a ball had height $y=20t-5t^2$ and reached 15 m twice, at 1 s and 3 s. The question “when is it at 15 m?” has two answers. If you look only at the way up, $0\leq t\leq2$, there is one.
+
+::: {.mistake}
+**Confusing an inverse with a reciprocal.** The notation $f^{-1}(x)$ means the inverse function. It does not mean $1/f(x)$. For $f(x)=2x$, the inverse is $x/2$ and the reciprocal is $1/(2x)$.
+:::
 
 ## 7.2 Families of functions {#s7-2}
 
-### 7.2.1 Linear and affine functions {#s7-2-1}
+Most formulas you will meet are built from a few families. Learn how each family behaves, and you can often guess the right formula from a description or a graph.
 
-### 7.2.2 Polynomial functions {#s7-2-2}
+```{=html}
+<figure><svg viewBox="0 0 580 176" role="img" aria-label="Four small graphs. A straight rising line, a parabola that rises and falls, a curve that decays toward zero, and a repeating wave.">
+<g font-family="Arial" font-size="16" fill="#15374c"><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M16 26V130H132" /></g><path d="M16.0 112.0L17.1 111.3L18.2 110.6L19.3 109.9L20.4 109.2L21.5 108.5L22.6 107.8L23.7 107.1L24.8 106.4L25.9 105.7L27.0 105.0L28.1 104.3L29.2 103.6L30.3 102.9L31.4 102.2L32.5 101.5L33.6 100.8L34.7 100.1L35.8 99.4L36.9 98.7L38.0 98.0L39.1 97.3L40.2 96.6L41.3 95.9L42.4 95.2L43.5 94.5L44.6 93.8L45.7 93.1L46.8 92.4L47.9 91.7L49.0 91.0L50.1 90.3L51.2 89.6L52.3 88.9L53.4 88.2L54.5 87.5L55.6 86.8L56.7 86.1L57.8 85.4L58.9 84.7L60.0 84.0L61.1 83.3L62.2 82.6L63.3 81.9L64.4 81.2L65.5 80.5L66.6 79.8L67.7 79.1L68.8 78.4L69.9 77.7L71.0 77.0L72.1 76.3L73.2 75.6L74.3 74.9L75.4 74.2L76.5 73.5L77.6 72.8L78.7 72.1L79.8 71.4L80.9 70.7L82.0 70.0L83.1 69.3L84.2 68.6L85.3 67.9L86.4 67.2L87.5 66.5L88.6 65.8L89.7 65.1L90.8 64.4L91.9 63.7L93.0 63.0L94.1 62.3L95.2 61.6L96.3 60.9L97.4 60.2L98.5 59.5L99.6 58.8L100.7 58.1L101.8 57.4L102.9 56.7L104.0 56.0L105.1 55.3L106.2 54.6L107.3 53.9L108.4 53.2L109.5 52.5L110.6 51.8L111.7 51.1L112.8 50.4L113.9 49.7L115.0 49.0L116.1 48.3L117.2 47.6L118.3 46.9L119.4 46.2L120.5 45.5L121.6 44.8L122.7 44.1L123.8 43.4L124.9 42.7L126.0 42.0" fill="none" stroke="#006f69" stroke-width="4"/><text x="72" y="162" text-anchor="middle">Straight line</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M160 26V130H276" /></g><path d="M160.0 130.0L161.1 126.4L162.2 122.9L163.3 119.5L164.4 116.2L165.5 112.9L166.6 109.7L167.7 106.6L168.8 103.5L169.9 100.5L171.0 97.6L172.1 94.8L173.2 92.0L174.3 89.3L175.4 86.7L176.5 84.1L177.6 81.6L178.7 79.2L179.8 76.9L180.9 74.6L182.0 72.4L183.1 70.3L184.2 68.2L185.3 66.2L186.4 64.3L187.5 62.5L188.6 60.7L189.7 59.0L190.8 57.4L191.9 55.9L193.0 54.4L194.1 53.0L195.2 51.7L196.3 50.4L197.4 49.2L198.5 48.1L199.6 47.1L200.7 46.1L201.8 45.2L202.9 44.4L204.0 43.6L205.1 42.9L206.2 42.3L207.3 41.8L208.4 41.3L209.5 40.9L210.6 40.6L211.7 40.3L212.8 40.1L213.9 40.0L215.0 40.0L216.1 40.0L217.2 40.1L218.3 40.3L219.4 40.6L220.5 40.9L221.6 41.3L222.7 41.8L223.8 42.3L224.9 42.9L226.0 43.6L227.1 44.4L228.2 45.2L229.3 46.1L230.4 47.1L231.5 48.1L232.6 49.2L233.7 50.4L234.8 51.7L235.9 53.0L237.0 54.4L238.1 55.9L239.2 57.4L240.3 59.0L241.4 60.7L242.5 62.5L243.6 64.3L244.7 66.2L245.8 68.2L246.9 70.3L248.0 72.4L249.1 74.6L250.2 76.9L251.3 79.2L252.4 81.6L253.5 84.1L254.6 86.7L255.7 89.3L256.8 92.0L257.9 94.8L259.0 97.6L260.1 100.5L261.2 103.5L262.3 106.6L263.4 109.7L264.5 112.9L265.6 116.2L266.7 119.5L267.8 122.9L268.9 126.4L270.0 130.0" fill="none" stroke="#006f69" stroke-width="4"/><text x="216" y="162" text-anchor="middle">Parabola</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M304 26V130H420" /></g><path d="M304.0 35.0L305.1 38.0L306.2 40.9L307.3 43.7L308.4 46.4L309.5 49.0L310.6 51.6L311.7 54.1L312.8 56.5L313.9 58.8L315.0 61.0L316.1 63.2L317.2 65.3L318.3 67.3L319.4 69.3L320.5 71.2L321.6 73.1L322.7 74.9L323.8 76.6L324.9 78.3L326.0 79.9L327.1 81.5L328.2 83.0L329.3 84.5L330.4 85.9L331.5 87.3L332.6 88.7L333.7 90.0L334.8 91.2L335.9 92.4L337.0 93.6L338.1 94.8L339.2 95.9L340.3 97.0L341.4 98.0L342.5 99.0L343.6 100.0L344.7 100.9L345.8 101.8L346.9 102.7L348.0 103.6L349.1 104.4L350.2 105.2L351.3 106.0L352.4 106.8L353.5 107.5L354.6 108.2L355.7 108.9L356.8 109.6L357.9 110.2L359.0 110.8L360.1 111.4L361.2 112.0L362.3 112.6L363.4 113.1L364.5 113.7L365.6 114.2L366.7 114.7L367.8 115.2L368.9 115.6L370.0 116.1L371.1 116.5L372.2 116.9L373.3 117.3L374.4 117.7L375.5 118.1L376.6 118.5L377.7 118.9L378.8 119.2L379.9 119.6L381.0 119.9L382.1 120.2L383.2 120.5L384.3 120.8L385.4 121.1L386.5 121.4L387.6 121.7L388.7 121.9L389.8 122.2L390.9 122.4L392.0 122.7L393.1 122.9L394.2 123.1L395.3 123.3L396.4 123.5L397.5 123.7L398.6 123.9L399.7 124.1L400.8 124.3L401.9 124.5L403.0 124.7L404.1 124.8L405.2 125.0L406.3 125.2L407.4 125.3L408.5 125.5L409.6 125.6L410.7 125.7L411.8 125.9L412.9 126.0L414.0 126.1" fill="none" stroke="#006f69" stroke-width="4"/><text x="360" y="162" text-anchor="middle">Exponential</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M448 26V134M448 80H564"/></g><path d="M448.0 36.0L449.1 36.3L450.2 37.4L451.3 39.1L452.4 41.4L453.5 44.4L454.6 47.9L455.7 52.0L456.8 56.4L457.9 61.3L459.0 66.4L460.1 71.8L461.2 77.2L462.3 82.8L463.4 88.2L464.5 93.6L465.6 98.7L466.7 103.6L467.8 108.0L468.9 112.1L470.0 115.6L471.1 118.6L472.2 120.9L473.3 122.6L474.4 123.7L475.5 124.0L476.6 123.7L477.7 122.6L478.8 120.9L479.9 118.6L481.0 115.6L482.1 112.1L483.2 108.0L484.3 103.6L485.4 98.7L486.5 93.6L487.6 88.2L488.7 82.8L489.8 77.2L490.9 71.8L492.0 66.4L493.1 61.3L494.2 56.4L495.3 52.0L496.4 47.9L497.5 44.4L498.6 41.4L499.7 39.1L500.8 37.4L501.9 36.3L503.0 36.0L504.1 36.3L505.2 37.4L506.3 39.1L507.4 41.4L508.5 44.4L509.6 47.9L510.7 52.0L511.8 56.4L512.9 61.3L514.0 66.4L515.1 71.8L516.2 77.2L517.3 82.8L518.4 88.2L519.5 93.6L520.6 98.7L521.7 103.6L522.8 108.0L523.9 112.1L525.0 115.6L526.1 118.6L527.2 120.9L528.3 122.6L529.4 123.7L530.5 124.0L531.6 123.7L532.7 122.6L533.8 120.9L534.9 118.6L536.0 115.6L537.1 112.1L538.2 108.0L539.3 103.6L540.4 98.7L541.5 93.6L542.6 88.2L543.7 82.8L544.8 77.2L545.9 71.8L547.0 66.4L548.1 61.3L549.2 56.4L550.3 52.0L551.4 47.9L552.5 44.4L553.6 41.4L554.7 39.1L555.8 37.4L556.9 36.3L558.0 36.0" fill="none" stroke="#006f69" stroke-width="4"/><text x="504" y="162" text-anchor="middle">Cosine</text></g></svg>
+<figcaption>Figure 7.2 Four families of functions. Each one describes a different kind of change.</figcaption></figure>
+```
 
-### 7.2.3 Exponential and logarithmic functions {#s7-2-3}
+### 7.2.1 Linear and affine functions {#s7-2-1}
 
-### 7.2.4 Trigonometric functions {#s7-2-4}
+Hang a weight on a spring and it stretches. Double the weight and the stretch doubles. In Section 1.1.3 we wrote this as $F=k\delta$, where $\delta$ is the stretch and $k$ is the stiffness.
 
+::: {.concept}
+A **linear function** has the form $y=mx$. Its graph is a straight line through the origin, and doubling the input doubles the output. An **affine function** has the form $y=mx+b$. Its graph is a straight line that crosses the vertical axis at $b$. In both, equal steps in the input give equal **changes** in the output.
+:::
+
+The tank depth $h=20+5t$ is affine. After 2 minutes the depth is 30 cm and after 4 minutes it is 40 cm. Doubling the time did not double the depth, because the water did not start from zero. In everyday speech both kinds are called linear.
+
+#### Worked example · Finding the line from two readings
+
+A thermometer in a machine reads $30^\circ\mathrm C$ after 4 minutes and $42^\circ\mathrm C$ after 10 minutes. If the temperature rises steadily, the slope is $(42-30)/(10-4)=2$ degrees per minute. Working back 4 minutes from the first reading, the starting value is $30-2(4)=22$. The temperature is $T=22+2t$. Check the second reading, $22+2(10)=42$.
+
+::: {.mechanics}
+**A bent eraser.** Bend a rubber eraser into an arch. The top surface stretches, the bottom surface is squeezed, and a layer in the middle keeps its length. If $y$ is the height above that middle layer, the stretch is proportional to $y$. It is positive above and negative below. Mechanics of Solids builds the theory of bending on this straight line.
+:::
+
+### 7.2.2 Polynomial functions {#s7-2-2}
+
+A **polynomial** adds up whole-number powers of the input, each multiplied by a constant. The highest power is the **degree**. A straight line has degree 1, a parabola has degree 2, and a cubic has degree 3.
+
+#### Worked example · Reading a parabola
+
+The ball from Chapter 2 has height $y=20t-5t^2$ in meters. How high does it go? Rewrite the formula so that $t$ appears only inside a square.
+
+$$
+y=-5(t^2-4t)=-5\left[(t-2)^2-4\right]
+$$
+$$
+y=20-5(t-2)^2
+$$
+
+This is called **completing the square**. The subtracted term is never negative, and it is zero when $t=2$. So the greatest height is 20 m, reached at 2 s. The original form shows when the ball is on the ground. Factoring gives $5t(4-t)=0$, so $t=0$ and $t=4$.
+
+The degree also tells you how strongly the output reacts to the input.
+
+| Rule | Double the input | Triple the input |
+|:--|:--|:--|
+| $y=cx$ | 2 times | 3 times |
+| $y=cx^2$ | 4 times | 9 times |
+| $y=cx^3$ | 8 times | 27 times |
+
+::: {.mechanics}
+**A ruler over the edge of a desk.** Clamp a thin ruler so that part of it sticks out, and hang a small weight from the tip. The sag of the tip grows with the **cube** of the length that sticks out. Let twice as much stick out, with the same weight, and it sags about eight times as much. Try it. You will derive the rule in Mechanics of Solids.
+:::
+
+### 7.2.3 Exponential and logarithmic functions {#s7-2-3}
+
+Pull a swing back 100 cm and let it go. On each full swing it returns only 80% as far. After one swing it reaches 80 cm, after two 64 cm, and after three 51.2 cm. The change gets smaller every time, but the **ratio** stays at 0.8. After $n$ swings,
+
+$$
+A(n)=100(0.8)^n.
+$$
+
+::: {.concept}
+In an **exponential function** $y=Cb^x$ with $b>0$, equal steps in the input **multiply** the output by the same factor. It grows if $b>1$ and decays if $b<1$. Compare a straight line, where equal steps **add** the same amount.
+:::
+
+Engineers usually write exponentials with the number $e\approx2.718$ as the base. For something that dies away over time,
+
+$$
+y=C\,e^{-t/\tau}.
+$$
+
+The **time constant** $\tau$ has units of time, so the exponent has no units. After one time constant about 37% remains, and after three about 5%. The curve gets close to zero but never reaches it.
+
+#### Undoing an exponential
+
+How many swings until the distance falls to 10 cm? We must solve $100(0.8)^n=10$, or $(0.8)^n=0.1$. The unknown is in the exponent. The **natural logarithm** $\ln$ is the inverse of the exponential, so $\ln(e^x)=x$. It turns products into sums and powers into products.
+
+$$
+\ln(ab)=\ln a+\ln b,\qquad \ln(a^n)=n\ln a.
+$$
+
+Both rules require $a$ and $b$ to be positive.
+
+Take the logarithm of both sides.
+
+$$
+n=\frac{\ln 0.1}{\ln 0.8}\approx10.3.
+$$
+
+After 10 swings it still goes slightly beyond 10 cm. After 11 it does not.
+
+::: {.mistake}
+**Splitting the logarithm of a sum.** There is no simple rule for $\ln(a+b)$. For instance, $\ln(1+1)\approx0.693$, while $\ln1+\ln1=0$. Also, the input of a logarithm must be positive and must have no units.
+:::
+
+### 7.2.4 Trigonometric functions {#s7-2-4}
+
+A weight on a spring bobs up and down. It rises 3 cm above its resting position and falls 3 cm below it, and it repeats every 2 seconds. Sines and cosines describe motion that repeats.
+
+::: {.concept}
+The function
+
+$$
+x(t)=A\cos\left(\frac{2\pi t}{T}\right)
+$$
+
+swings between $A$ and $-A$ and repeats after every time $T$. The positive number $A$ is the **amplitude** and $T$ is the **period**. The **frequency** $1/T$ counts the cycles per second, measured in hertz. The combination $\omega=2\pi/T$ is the **angular frequency** in radians per second.
+:::
+
+Why does $2\pi$ appear? The cosine repeats when its input grows by $2\pi$ radians. As $t$ runs from 0 to $T$, the input runs from 0 to $2\pi$.
+
+#### Worked example · A bobbing weight
+
+Start the clock when the weight is at the top. With $A=3\,\mathrm{cm}$ and $T=2\,\mathrm s$, the position is $x=3\cos(\pi t)$ in centimeters.
+
+| Time (s) | 0 | 0.5 | 1 | 1.5 | 2 |
+|:--|--:|--:|--:|--:|--:|
+| Position (cm) | 3 | 0 | −3 | 0 | 3 |
+
+If the clock had started as the weight passed upward through the middle, the sine would be the natural choice, $x=3\sin(\pi t)$. The motion is the same. Only the starting point differs.
+
+::: {.mistake}
+**Using degree mode.** In $\cos(\pi t)$ the input is in radians. In degree mode, a calculator gives $\cos(\pi)\approx0.998$ in place of $-1$. Check your calculator with $\cos\pi=-1$ first.
+:::
 
 ## 7.3 Reading and modifying graphs {#s7-3}
 
-### 7.3.1 Reading and interpreting graphs {#s7-3-1}
+### 7.3.1 Reading and interpreting graphs {#s7-3-1}
 
-### 7.3.2 Graph transformations {#s7-3-2}
+A cart starts from rest, speeds up steadily for 3 s, rolls at a constant 6 m/s for 4 s, and slows steadily to a stop in another 3 s. Its velocity is shown below.
 
-### 7.3.3 Symmetry of functions {#s7-3-3}
+```{=html}
+<figure><svg viewBox="0 0 560 236" role="img" aria-label="Velocity against time. It rises from zero to six meters per second in three seconds, stays at six until seven seconds, and falls to zero at ten seconds.">
+<path d="M60 190L192 58H368L500 190Z" fill="#dcefe8"/><path d="M60 34V190H530" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<path d="M192 58V190M368 58V190M60 58H192" stroke="#78928b" stroke-dasharray="5 5"/><path d="M60 190L192 58H368L500 190" fill="none" stroke="#006f69" stroke-width="4"/>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="44" y="64">6</text><text x="44" y="196">0</text><text x="192" y="212">3</text><text x="368" y="212">7</text><text x="500" y="212">10</text><text x="280" y="230">Time t (s)</text><text x="66" y="22" text-anchor="start">Velocity v (m/s)</text><text x="154" y="165">9 m</text><text x="280" y="135">24 m</text><text x="406" y="165">9 m</text></g></svg>
+<figcaption>Figure 7.3 A cart speeds up, travels at a steady 6 m/s, and slows to a stop. The areas under the three pieces give the distances.</figcaption></figure>
+```
 
-### 7.3.4 Continuity and discontinuities {#s7-3-4}
+Ask three questions of any graph.
 
+1. **What is the height?** It gives the value. At 5 s the velocity is 6 m/s.
+2. **What is the slope?** It gives how fast the value changes. During the first 3 s the velocity rises by 6 m/s, so the slope is $6/3=2$. During the last 3 s the slope is $-2$.
+3. **What is the area underneath?** It gives an accumulated total. In the middle part the cart travels at 6 m/s for 4 s, so it covers $6(4)=24$ meters. That is the area of the rectangle.
+
+::: {.concept}
+**Let the units guide you.** A slope has the units of the vertical axis **divided** by those of the horizontal axis. An area has the units of the vertical axis **multiplied** by those of the horizontal axis.
+:::
+
+Here the slope has units of $(\mathrm{m/s})/\mathrm s=\mathrm{m/s^2}$. It is the acceleration. The area has units of $(\mathrm{m/s})\,\mathrm s=\mathrm m$. It is the distance traveled.
+
+The area works for the slanted parts too. While the velocity rises steadily from 0 to 6 m/s, its average is 3 m/s. In 3 s the cart covers 9 m, which matches the triangle area $\tfrac12(3)(6)=9$. The whole trip covers $9+24+9=42$ meters.
+
+::: {.mistake}
+**Reading a graph as a picture.** After 7 s the graph slopes down, but the cart is not rolling downhill or backward. Its velocity is still positive, so it is still moving forward, only more slowly. It would move backward if the graph went **below** the axis.
+:::
+
+### 7.3.2 Graph transformations {#s7-3-2}
+
+Once you know one graph, you can get many others without plotting points. Start from the graph of $y=f(x)$.
+
+| New function | What happens to the graph |
+|:--|:--|
+| $f(x)+c$ | Moves up by $c$ |
+| $f(x-a)$ | Moves **right** by $a$ |
+| $A\,f(x)$ with $A>0$ | Heights are multiplied by $A$ |
+| $f(x/b)$ with $b>0$ | Widths are multiplied by $b$ |
+| $-f(x)$ | Flips upside down |
+| $f(-x)$ | Flips left to right |
+
+The second row surprises many people. Suppose $f$ has its peak at $x=0$. The new function $f(x-4)$ has its peak where $x-4=0$, which is $x=4$. In time, $f(t-4)$ is the same event starting 4 seconds **later**.
+
+```{=html}
+<div class="lab" id="transform">
+<b>Explore · Move, stretch, and flip a graph</b>
+<p>Change the four numbers until the green graph lies on the dashed orange target. The original function f stays behind in gray, hidden under the green graph at the start.</p>
+<svg viewBox="0 0 460 300" role="img" aria-label="A triangular bump that can be shifted, stretched, and flipped to match a dashed target.">
+<defs><clipPath id="clip7"><rect x="10" y="14" width="440" height="256"/></clipPath><pattern id="grid7" x="10" y="14" width="44" height="32" patternUnits="userSpaceOnUse"><path d="M44 0H0V32" fill="none" stroke="#c9ddd6"/></pattern></defs>
+<rect x="10" y="14" width="440" height="256" fill="url(#grid7)" stroke="#c9ddd6"/><path d="M10 174H450M54 14V270" stroke="#7a9593" stroke-width="2"/>
+<g clip-path="url(#clip7)" fill="none"><path id="orig7" stroke="#8b9c9c" stroke-width="3"/><path id="goal7" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"/><path id="cur7" stroke="#006f69" stroke-width="4.5"/></g>
+<g font-family="Arial" font-size="15" fill="#15374c" text-anchor="middle"><text x="54" y="290">0</text><text x="142" y="290">2</text><text x="230" y="290">4</text><text x="318" y="290">6</text><text x="406" y="290">8</text></g></svg>
+<div class="grid"><div><label for="a7">Shift right a · <b id="av7"></b></label><input id="a7" type="range" min="0" max="6" step="0.5" value="0"></div><div><label for="b7">Stretch sideways b · <b id="bv7"></b></label><input id="b7" type="range" min="0.5" max="3" step="0.5" value="1"></div><div><label for="m7">Multiply height A · <b id="mv7"></b></label><input id="m7" type="range" min="-2" max="3" step="0.5" value="1"></div><div><label for="c7">Shift up c · <b id="cv7"></b></label><input id="c7" type="range" min="-1" max="2" step="0.5" value="0"></div></div>
+<output id="form7" for="a7 b7 m7 c7" aria-live="polite"></output><p id="info7"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="hint7">Hint</button><button type="button" id="reset7">Reset</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'7'),s=v=>String(v).replace('-','−');
+const path=(a,b,m,c)=>'M'+[[-9,c],[a-b,c],[a,m+c],[a+b,c],[19,c]].map(([x,y])=>(54+44*x)+' '+(174-32*y)).join('L');
+g('orig').setAttribute('d',path(0,1,1,0));g('goal').setAttribute('d',path(4,2,3,1));
+function draw(){
+const [a,b,m,c]=['a','b','m','c'].map(k=>+g(k).value);
+g('cur').setAttribute('d',path(a,b,m,c));
+for(const [k,v] of [['a',a],['b',b],['m',m],['c',c]])g(k+'v').textContent=s(v);
+g('form').textContent='y = '+s(m)+' f((x − '+a+')/'+b+') '+(c<0?'− '+-c:'+ '+c);
+g('info').textContent=a===4&&b===2&&m===3&&c===1?'Matched. The tip moved to (4, 4) and the base runs from 2 to 6.':m===0?'Multiplying by zero flattens the bump.':(m>0?'Highest':'Lowest')+' point ('+a+', '+s(m+c)+') · Base from '+s(a-b)+' to '+s(a+b);
+}
+for(const k of ['a','b','m','c'])g(k).oninput=draw;
+g('hint').onclick=()=>{g('info').textContent='Start with c, which sets the level of the flat part. Then use a to line up the tips, b for the width, and A for the height.'};
+g('reset').onclick=()=>{g('a').value=0;g('b').value=1;g('m').value=1;g('c').value=0;draw()};draw();
+})();
+</script>
+```
+
+The ball's height in Section 7.2.2 uses the same idea. The graph of $20-5(t-2)^2$ is the parabola $t^2$ moved right by 2, flipped and stretched by the factor 5, and raised by 20.
+
+### 7.3.3 Symmetry of functions {#s7-3-3}
+
+::: {.concept}
+A function is **even** if $f(-x)=f(x)$. Its graph is a mirror image across the vertical axis. A function is **odd** if $f(-x)=-f(x)$. Its graph looks the same after a half turn about the origin.
+:::
+
+The functions $x^2$ and $\cos x$ are even. The functions $x^3$ and $\sin x$ are odd. Many functions are neither. For $f(x)=x^2+x$, $f(1)=2$ and $f(-1)=0$.
+
+To test a formula, replace $x$ by $-x$ and simplify. For $f(x)=x^3-4x$,
+
+$$
+f(-x)=(-x)^3-4(-x)
+$$
+$$
+=-x^3+4x=-f(x),
+$$
+
+so the function is odd.
+
+Symmetry saves work. For an even function, the area from $-a$ to $a$ is twice the area from 0 to $a$. For an odd function, the part below the axis cancels the part above it.
+
+::: {.mechanics}
+**Half the work.** Spread gravel evenly over a whole plank that rests on a support at each end. The load looks the same from either side, so the two supports must carry equal shares. With gravel on the left half only, the symmetry is gone and the left support carries more. In the bent eraser of Section 7.2.1 the stretch is an odd function of $y$. The pulls above the middle layer cancel the pushes below it.
+:::
+
+### 7.3.4 Continuity and discontinuities {#s7-3-4}
+
+The depth of water in a tank cannot leap from 20 cm to 30 cm. It passes through every value in between. The load on the plank has no such restriction. It is 2 kN/m on one side of the edge of the gravel and zero on the other.
+
+::: {.concept}
+A function is **continuous** at a point if its values approach the value at that point from both sides. Informally, you can draw the graph through the point without lifting your pen. Where this fails, the function has a **discontinuity**.
+:::
+
+Three kinds appear often.
+
+- **Jump.** The two sides approach different values, as for the load at the edge of the gravel.
+- **Blow-up.** The values grow without limit, as for $1/x$ near $x=0$.
+- **Hole.** A single point is missing. The function $(x^2-4)/(x-2)$ equals $x+2$ everywhere except at $x=2$, where it is undefined.
+
+A **corner** is different. In Figure 7.3 the velocity has a corner at 3 s. The graph is continuous there, but its slope changes abruptly from 2 to 0.
+
+Continuity guarantees something useful. If a continuous function is below a target at one input and above it at another, it must equal the target somewhere in between. The cart's velocity is 0 at the start and 6 m/s at 3 s, so at some moment it was exactly 5 m/s.
 
 ## 7.4 Modeling engineering data {#s7-4}
 
-### 7.4.1 Piecewise-defined functions {#s7-4-1}
+### 7.4.1 Piecewise-defined functions {#s7-4-1}
 
-### 7.4.2 Interpolation and extrapolation {#s7-4-2}
+We can now describe the gravel. Use one formula for each part, and say where each one applies.
 
-### 7.4.3 Parametric curves {#s7-4-3}
+$$
+w(x)=\begin{cases}2, & 0\leq x\leq2\\ 0, & 2<x\leq4\end{cases}
+$$
 
+Here $x$ is in meters and $w$ is in kilonewtons per meter.
 
+::: {.concept}
+A **piecewise-defined function** uses different formulas on different parts of its domain. The parts must cover the domain without overlapping, so that every input has exactly one output.
+:::
+
+#### Resolving the opening question
+
+The load jumps, and the two-line formula above records the jump exactly. Now ask how much load lies to the **left** of a cut at $x$. Call it $W(x)$. It is the area under the graph of $w$ from 0 to $x$, with units of $(\mathrm{kN/m})\,\mathrm m=\mathrm{kN}$.
+
+- **Cut in the gravel.** The area is a rectangle of height 2 and width $x$, so $W=2x$.
+- **Cut past the gravel.** All of the gravel lies to the left. Its weight is $2(2)=4$ kilonewtons, wherever the cut is.
+
+$$
+W(x)=\begin{cases}2x, & 0\leq x\leq2\\ 4, & 2<x\leq4\end{cases}
+$$
+
+Check the point where the pieces meet. The first formula gives $2(2)=4$ and so does the second. **The load per meter jumps, but the total load does not.** Moving the cut a tiny distance can add only a tiny amount of gravel. The jump in $w$ shows up as a corner in $W$, where the slope changes from 2 to 0.
+
+```{=html}
+<div class="lab" id="gravel">
+<b>Explore · How much load lies to the left?</b>
+<p>Move the cut along the plank. Watch the upper graph for a jump and the lower graph for a corner.</p>
+<svg viewBox="0 0 560 338" role="img" aria-label="A plank partly covered with gravel, a graph of load per meter, and a graph of the total load to the left of a movable cut.">
+<rect id="pile7" x="60" y="26" height="30" fill="#b9a68c" stroke="#7d6b52"/><rect x="60" y="56" width="440" height="11" fill="#c3e3db" stroke="#15374c" stroke-width="2"/>
+<path d="M60 104V170H518M60 200V310H518" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<path id="area7" fill="#f3d9cc"/><path id="wg7" stroke="#b9481e" stroke-width="4" fill="none"/><path id="Wg7" stroke="#006f69" stroke-width="4" fill="none"/>
+<path id="cut7" stroke="#15374c" stroke-width="2" stroke-dasharray="6 4"/><circle id="dot7" r="7" fill="#006f69"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="98" fill="#b9481e" stroke="#e3f0eb" stroke-width="6" paint-order="stroke">Load per meter w (kN/m)</text><text x="70" y="196" fill="#006f69" stroke="#e3f0eb" stroke-width="6" paint-order="stroke">Load to the left W (kN)</text><g text-anchor="middle"><text x="44" y="126">2</text><text x="44" y="176">0</text><text x="44" y="220">8</text><text x="44" y="268">4</text><text x="44" y="316">0</text><text x="60" y="332">0</text><text x="280" y="332">2</text><text x="500" y="332">4 m</text></g></g></svg>
+<div class="grid"><div><label for="x7">Cut at x · <b id="xv7"></b></label><input id="x7" type="range" min="0" max="4" step="0.1" value="1"></div><div><label for="l7">Gravel ends at · <b id="lv7"></b></label><input id="l7" type="range" min="1" max="4" step="0.5" value="2"></div></div>
+<output id="W7" for="x7 l7" aria-live="polite"></output><p id="say7"></p><button type="button" id="again7">Reset</button></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'7'),X=x=>60+110*x;
+function draw(){
+const x=+g('x').value,L=+g('l').value,W=2*Math.min(x,L),on=x<=L;
+g('xv').textContent=x.toFixed(1)+' m';g('lv').textContent=L.toFixed(1)+' m';
+g('pile').setAttribute('width',110*L);
+g('area').setAttribute('d','M60 170V120H'+X(Math.min(x,L))+'V170Z');
+g('wg').setAttribute('d','M60 120H'+X(L)+(L<4?'M'+X(L)+' 170H500':''));
+g('Wg').setAttribute('d','M60 310L'+X(L)+' '+(310-24*L)+'H500');
+g('cut').setAttribute('d','M'+X(x)+' 14V310');g('dot').setAttribute('cx',X(x));g('dot').setAttribute('cy',310-12*W);
+g('W').textContent='Load to the left W = '+W.toFixed(1)+' kN';
+g('say').textContent=on?'The cut is in the gravel. W = 2x, so each extra meter adds 2 kN.':'The cut is past the gravel. Moving it farther adds nothing, so W stays at '+W.toFixed(1)+' kN.';
+}
+g('x').oninput=g('l').oninput=draw;g('again').onclick=()=>{g('x').value=1;g('l').value=2;draw()};draw();
+})();
+</script>
+```
+
+::: {.mechanics}
+**A preview of beams.** In Statics and Mechanics of Solids you will imagine cutting a beam at a point $x$ and ask what force must act at the cut to hold the left part in place. The load to the left, $W(x)$, is one ingredient of the answer. A load that changes abruptly gives you a graph with corners.
+:::
+
+#### Worked example · Writing the cart's velocity
+
+Read each piece of Figure 7.3 as a line. The first rises from 0 with slope 2. The second is constant. The third falls with slope $-2$ and reaches zero at 10 s, so it is $-2(t-10)=20-2t$.
+
+$$
+v(t)=\begin{cases}2t, & 0\leq t\leq3\\ 6, & 3<t\leq7\\ 20-2t, & 7<t\leq10\end{cases}
+$$
+
+Check the joints. At 3 s, $2(3)=6$. At 7 s, $20-2(7)=6$. The pieces meet, as the graph shows.
+
+::: {.mistake}
+**Using a formula outside its interval.** To find the velocity at 8 s, first find the interval that contains 8. The third formula gives $20-16=4$ meters per second. The first formula would give 16, which the cart never reaches.
+:::
+
+### 7.4.2 Interpolation and extrapolation {#s7-4-2}
+
+Measurements give you points, not formulas. Suppose you pull on a thin metal strip and record the force at each millimeter of stretch. These illustrative numbers show a typical pattern.
+
+| Stretch (mm) | 0 | 1 | 2 | 3 | 4 | 5 |
+|:--|--:|--:|--:|--:|--:|--:|
+| Force (N) | 0 | 20 | 40 | 60 | 72 | 78 |
+
+What is the force at 3.5 mm? No one measured it. Join the neighboring points with a straight line and read off the value.
+
+::: {.concept}
+**Linear interpolation** estimates a value between two data points $(x_1,y_1)$ and $(x_2,y_2)$ by following the straight line that joins them.
+
+$$
+y=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1).
+$$
+
+**Extrapolation** uses a pattern to estimate a value **outside** the measured data.
+:::
+
+Between 3 and 4 mm the force rises by 12 N. Halfway across it has risen by about 6 N, so the estimate is 66 N.
+
+```{=html}
+<figure><svg viewBox="0 0 560 268" role="img" aria-label="Force against stretch. Six measured points rise in a straight line to three millimeters and sixty newtons, then flatten to seventy-eight newtons at five millimeters. A dashed line continues straight to one hundred newtons.">
+<path d="M60 20V226H520" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M312 112.0L480 36.0" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"/><path d="M60.0 226.0L144.0 188.0L228.0 150.0L312.0 112.0L396.0 89.2L480.0 77.8" fill="none" stroke="#006f69" stroke-width="3.5"/>
+<g fill="#15374c"><circle cx="60" cy="226.0" r="5"/><circle cx="144" cy="188.0" r="5"/><circle cx="228" cy="150.0" r="5"/><circle cx="312" cy="112.0" r="5"/><circle cx="396" cy="89.2" r="5"/><circle cx="480" cy="77.8" r="5"/></g><circle cx="480" cy="36.0" r="5" fill="white" stroke="#b9481e" stroke-width="2.5"/>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="60" y="246">0</text><text x="144" y="246">1</text><text x="228" y="246">2</text><text x="312" y="246">3</text><text x="396" y="246">4</text><text x="480" y="246">5</text><text x="42" y="118.0">60</text><text x="42" y="194.0">20</text><text x="42" y="42.0">100</text><text x="270.0" y="264">Stretch (mm)</text><text x="70" y="22" text-anchor="start">Force (N)</text><text x="382" y="46" fill="#b9481e" text-anchor="end">Extended line</text><text x="476" y="105.80000000000001">Measured</text></g></svg>
+<figcaption>Figure 7.4 Between measured points, a straight segment is a reasonable estimate. Beyond the straight part, extending the line gives the wrong answer.</figcaption></figure>
+```
+
+Now suppose the test had stopped at 3 mm. The four points lie on the line $F=20\delta$, and extending it predicts 100 N at 5 mm. The strip actually carried 78 N. The prediction is about 28% too high.
+
+The arithmetic was correct. The assumption was not. Interpolation relies on the points on both sides. Extrapolation relies on the pattern continuing, and materials, machines, and people often change their behavior when pushed further.
+
+::: {.mechanics}
+**A preview of material testing.** The straight part and the bend in Figure 7.4 appear when you test many metals. In Mechanics of Solids you will use the slope of the straight part to measure stiffness, and the bend to decide how much load is safe.
+:::
+
+### 7.4.3 Parametric curves {#s7-4-3}
+
+You throw a ball across a yard. It moves sideways at a steady 6 m/s while its height rises and falls. Take gravitational acceleration as $10\,\mathrm{m/s^2}$ and ignore air resistance. Both coordinates depend on time.
+
+$$
+x(t)=6t,\qquad y(t)=10t-5t^2
+$$
+
+The ball leaves the ground at $t=0$ and lands at $t=2$, so the domain is $0\leq t\leq2$ in seconds.
+
+::: {.concept}
+A **parametric curve** gives each coordinate as a function of a third variable, the **parameter**. Here the parameter is time. Each value of $t$ marks one point on the path.
+:::
+
+| $t$ (s) | 0 | 0.5 | 1 | 1.5 | 2 |
+|:--|--:|--:|--:|--:|--:|
+| $x$ (m) | 0 | 3 | 6 | 9 | 12 |
+| $y$ (m) | 0 | 3.75 | 5 | 3.75 | 0 |
+
+```{=html}
+<figure><svg viewBox="0 0 560 250" role="img" aria-label="Path of a ball. It leaves the ground, peaks at five meters above the point six meters away, and lands twelve meters away. Dots mark every half second.">
+<path d="M56 24V200H530" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M56.0 200.0L67.1 184.9L78.2 170.6L89.3 157.0L100.4 144.2L111.5 132.2L122.6 121.0L133.7 110.5L144.8 100.8L155.9 91.9L167.0 83.8L178.1 76.4L189.2 69.8L200.3 64.0L211.4 58.9L222.5 54.7L233.6 51.2L244.7 48.5L255.8 46.6L266.9 45.4L278.0 45.0L289.1 45.4L300.2 46.6L311.3 48.5L322.4 51.2L333.5 54.7L344.6 59.0L355.7 64.0L366.8 69.8L377.9 76.4L389.0 83.8L400.1 91.9L411.2 100.8L422.3 110.5L433.4 120.9L444.5 132.2L455.6 144.2L466.7 157.0L477.8 170.6L488.9 184.9L500.0 200.0" fill="none" stroke="#006f69" stroke-width="3.5"/>
+<g fill="#b9481e"><circle cx="56" cy="200.0" r="6"/><circle cx="167.0" cy="83.8" r="6"/><circle cx="278" cy="45.0" r="6"/><circle cx="389.0" cy="83.8" r="6"/><circle cx="500" cy="200.0" r="6"/></g>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="64" y="222">0</text><text x="278" y="222">6</text><text x="500" y="222">12</text><text x="389" y="244">Distance x (m)</text><text x="40" y="51">5</text><text x="64" y="20" text-anchor="start">Height y (m)</text><g fill="#b9481e"><text x="100" y="190">t = 0</text><text x="133" y="78">0.5 s</text><text x="278" y="73">1.0 s</text><text x="425" y="78">1.5 s</text><text x="454" y="190">2.0 s</text></g></g></svg>
+<figcaption>Figure 7.5 The path of a ball with dots every half second. The curve shows where the ball goes. The dots show when it gets there.</figcaption></figure>
+```
+
+To find the shape of the path without the time, **eliminate the parameter**. From $x=6t$ we get $t=x/6$. Substitute it into the height.
+
+$$
+y=\frac{10x}{6}-5\left(\frac x6\right)^2=\frac{5x}{3}-\frac{5x^2}{36}.
+$$
+
+The path is a parabola. Check the landing point. At $x=12$, $y=20-20=0$. The formula for the path no longer says when the ball is at each point. Another ball could follow the same curve at a different pace.
+
+Parametric form also describes curves that fail the vertical line test. A point on the rim of a wheel of radius $R$ turning about a fixed center follows
+
+$$
+x=R\cos\theta,\qquad y=R\sin\theta.
+$$
+
+Squaring and adding gives $x^2+y^2=R^2$, the full circle.
+
+::: {.mistake}
+**Mixing up two parabolas.** The graph of height against **time** and the path of height against **distance** are both parabolas here, but they answer different questions. Check the label on the horizontal axis before you read a slope. On the first graph the slope is a vertical velocity. On the second it is the steepness of the path.
+:::
+
+::: {.mechanics}
+**Where you will meet these ideas.** In Statics, piecewise functions describe loads along a beam. In Dynamics, you will read velocity from the slope of a position graph and follow motion along parametric curves. In Mechanics of Solids, you will read stiffness from the slope of a test curve.
+:::
+
+## Check your readiness {#practice}
+
+Exercises 1 through 7 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Sketch a graph before you calculate.
+
+::: {.test-yourself}
+#### 1 · Domain and range
+
+Find the domain of $f(x)=\sqrt{9-x}$ and of $g(x)=1/(x-2)$. What is the range of $f$?
+
+<details>
+<summary>Show solution</summary>
+
+The square root needs $9-x\geq0$, so the domain of $f$ is $x\leq9$. Its range is all numbers greater than or equal to zero. The denominator of $g$ must not vanish, so its domain is every real number except 2.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · Order and inverse
+
+Let $f(x)=2x+3$ and $g(x)=x^2$. Find $f(g(2))$, $g(f(2))$, and the inverse of $f$.
+
+<details>
+<summary>Show solution</summary>
+
+The inner function acts first. Since $g(2)=4$, $f(g(2))=11$. Since $f(2)=7$, $g(f(2))=49$. Solving $y=2x+3$ for $x$ gives $x=(y-3)/2$, so $f^{-1}(x)=(x-3)/2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · The lowest point
+
+Complete the square for $y=x^2-6x+5$. Find its lowest point and the places where it crosses the horizontal axis.
+
+<details>
+<summary>Show solution</summary>
+
+Write $y=(x-3)^2-4$. The lowest point is $(3,-4)$. Setting $y=0$ gives $x-3=\pm2$, so the graph crosses at $x=1$ and $x=5$. The lowest point lies halfway between them.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Steady percentage loss
+
+A quantity starts at 100 and loses 10% of its current value every hour. How much is left after 3 hours? When does half remain?
+
+<details>
+<summary>Show solution</summary>
+
+Each hour multiplies the value by 0.9. After 3 hours, $100(0.9)^3=72.9$ is left. Half remains when $(0.9)^t=0.5$, so $t=\ln0.5/\ln0.9\approx6.58$ hours. Subtracting 10 every hour would wrongly give 5 hours.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · Moving a peak
+
+The graph of $f$ has its highest point at $(0,1)$. Where is the highest point of $y=3f(x-2)-1$?
+
+<details>
+<summary>Show solution</summary>
+
+The graph moves right by 2, its heights triple, and then it moves down by 1. The highest point is at $x=2$ with height $3(1)-1=2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · Even, odd, or neither
+
+Classify $x^4-2x^2$, $x^3+x$, and $x^2+x$.
+
+<details>
+<summary>Show solution</summary>
+
+Replace $x$ by $-x$. The first is unchanged, so it is even. The second changes sign, so it is odd. The third becomes $x^2-x$, which is neither the original nor its negative.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · Joining two pieces
+
+Find the constant $c$ that makes this function continuous.
+
+$$
+f(x)=\begin{cases}x^2, & 0\leq x\leq2\\ cx+1, & x>2\end{cases}
+$$
+
+<details>
+<summary>Show solution</summary>
+
+At $x=2$ the first piece gives 4. The second approaches $2c+1$. Setting them equal gives $c=1.5$. The graph has a corner there, but no jump.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · A vibrating platform
+
+A platform vibrates with position $x=5\cos(4\pi t)$, in millimeters with $t$ in seconds. Find its amplitude, period, and frequency. Where is it at $t=0.125$?
+
+<details>
+<summary>Show solution</summary>
+
+The amplitude is 5 mm. One cycle needs $4\pi T=2\pi$, so $T=0.5\,\mathrm s$ and the frequency is 2 hertz. At $t=0.125$ the input is $\pi/2$ and the cosine is zero. The platform is passing through its middle position.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · Reading a trip
+
+A bicycle speeds up steadily from rest to 12 m/s in 4 s, holds that velocity for 5 s, and brakes steadily to rest in 2 s. Sketch velocity against time. Find the acceleration in each part and the total distance. Recall that acceleration is the slope of this graph and distance is the area under it.
+
+<details>
+<summary>Show solution</summary>
+
+The slopes are $12/4=3$, 0, and $-12/2=-6$ in $\mathrm{m/s^2}$. The areas are $\tfrac12(4)(12)=24$, $5(12)=60$, and $\tfrac12(2)(12)=12$ meters. The total is 96 m.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · Gravel in the middle
+
+A plank is 6 m long. Gravel with a load of $3\,\mathrm{kN/m}$ covers it from $x=2$ to $x=5$ in meters. Write the total load $W(x)$ to the left of a cut at $x$. Check that the pieces meet.
+
+<details>
+<summary>Show solution</summary>
+
+There is no gravel to the left of a cut before 2 m. Within the gravel, the covered length to the left is $x-2$. Past the gravel, the total is $3(3)=9$ kilonewtons.
+
+$$
+W(x)=\begin{cases}0, & 0\leq x\leq2\\ 3(x-2), & 2<x\leq5\\ 9, & 5<x\leq6\end{cases}
+$$
+
+At 2 m both formulas give 0. At 5 m both give 9.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Between and beyond the data
+
+The water in an 80 cm deep tank is 42 cm deep after 10 minutes and 57 cm deep after 15 minutes. Estimate the depth after 12 minutes. What does the same line predict after 30 minutes, and should you believe it?
+
+<details>
+<summary>Show solution</summary>
+
+The slope is $15/5=3$ centimeters per minute. After 12 minutes the estimate is $42+3(2)=48$ centimeters. After 30 minutes the line predicts $57+3(15)=102$ centimeters, which is deeper than the tank. The water would have overflowed, so the extrapolation fails.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · A slack rope
+
+A rope is 5.00 m long when it just becomes straight. A shorter distance between its ends leaves it slack, and it does not pull at all. Beyond 5.00 m it pulls with 40 N for every centimeter of stretch. Write the pull $T$ as a function of the distance $L$ between its ends in meters. Find the pull at 5.02 m. Is the function continuous? Can you find $L$ from $T$?
+
+<details>
+<summary>Show solution</summary>
+
+Forty newtons per centimeter is 4000 newtons per meter. With $T$ in newtons,
+
+$$
+T(L)=\begin{cases}0, & 0\leq L\leq5\\ 4000(L-5), & L>5\end{cases}
+$$
+
+At 5.02 m the pull is $4000(0.02)=80$ newtons. Both pieces give zero at 5 m, so the function is continuous and has a corner. If $T>0$ you can find $L$. If $T=0$ you cannot, because every slack position gives the same pull.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 13 · Challenge · A ball thrown from a roof
+
+A ball leaves a roof and moves with $x=4t$ and $y=15+10t-5t^2$, in meters and seconds. When and where does it land on the ground, $y=0$? What is its greatest height? Eliminate $t$ to find the path and check the landing point.
+
+<details>
+<summary>Show solution</summary>
+
+Setting $y=0$ gives $t^2-2t-3=0$, so $t=3$ or $t=-1$. The ball lands at 3 s, where $x=12\,\mathrm m$. Completing the square gives $y=20-5(t-1)^2$, so the greatest height is 20 m at 1 s. Substituting $t=x/4$ gives
+
+$$
+y=15+\frac{5x}{2}-\frac{5x^2}{16}.
+$$
+
+At $x=12$ this is $15+30-45=0$, as expected.
+
+</details>
+
+:::
+
+::: {.note}
+**Before you use a formula**, ask what goes in, what comes out, and where the formula stops being valid. Before you use a graph, ask what its height, slope, and area mean, and let the units answer. In Chapter 8 we will find the slope of a curve at a single point, where a straight-line slope no longer applies.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch06.html">← Chapter 6</a><a href="contents.html#ch7">Contents</a><a href="ch08.html">Chapter 8 →</a></footer>
 ```
-

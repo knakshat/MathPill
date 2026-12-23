@@ -20,7 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -36,25 +35,752 @@ ul.task-list li input[type="checkbox"] {
 
 
 <nav><a href="index.html"><strong><svg viewbox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"></path><circle cx="21" cy="5" r="5" fill="#d55727"></circle></svg>MathPill</strong></a><a href="contents.html#ch7">All chapters →</a></nav><main>
-<article><small>Part III · Chapter 07</small><h1>Functions, Graphs, and Mathematical Models</h1><p>How would you describe a load that changes abruptly halfway along a beam?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Distributed loads, stress–strain curves, motion histories, and shear force and bending moment diagrams</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 07</small><h1>Functions, Graphs, and Mathematical Models</h1>
+<div class="jump"><a href="#s7-1">7.1 Inputs and outputs</a><a href="#s7-2">7.2 Families</a><a href="#s7-3">7.3 Graphs</a><a href="#s7-4">7.4 Modeling</a><a href="#practice">Practice ↓</a></div>
+<p>A plank is 4 m long. Someone spreads gravel evenly over the left half and leaves the right half bare. Walk along the plank and ask how much load sits on each meter. For the first two meters the answer never changes. Then, in a single step, it drops to zero. <strong>How would you describe a load that changes abruptly halfway along a plank?</strong></p>
+<figure><svg viewbox="0 0 560 290" role="img" aria-label="A four meter plank with gravel on its left half. Below it, a graph of load per meter is two from zero to two meters, then drops to zero.">
+<defs><marker id="o7" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"></path></marker><marker id="t7" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"></path></marker></defs>
+<g fill="#b9a68c" stroke="#7d6b52"><circle cx="68.9" cy="64.8" r="5.8"></circle><circle cx="82.0" cy="64.7" r="5.8"></circle><circle cx="98.5" cy="66.9" r="6.5"></circle><circle cx="109.1" cy="66.1" r="5.6"></circle><circle cx="122.3" cy="64.8" r="5.4"></circle><circle cx="138.7" cy="67.0" r="6.6"></circle><circle cx="151.6" cy="65.1" r="5.6"></circle><circle cx="164.3" cy="66.7" r="6.7"></circle><circle cx="178.7" cy="64.8" r="6.2"></circle><circle cx="191.3" cy="66.0" r="5.4"></circle><circle cx="203.9" cy="64.8" r="6.9"></circle><circle cx="218.9" cy="66.1" r="5.6"></circle><circle cx="232.4" cy="66.2" r="6.8"></circle><circle cx="245.6" cy="66.0" r="5.8"></circle><circle cx="258.0" cy="65.8" r="5.3"></circle><circle cx="270.2" cy="66.9" r="5.1"></circle><circle cx="68.2" cy="56.4" r="5.6"></circle><circle cx="83.5" cy="55.9" r="5.7"></circle><circle cx="98.8" cy="55.1" r="5.8"></circle><circle cx="109.0" cy="56.4" r="5.6"></circle><circle cx="123.0" cy="56.7" r="5.6"></circle><circle cx="137.2" cy="57.2" r="5.2"></circle><circle cx="148.6" cy="55.2" r="6.5"></circle><circle cx="164.3" cy="55.2" r="5.7"></circle><circle cx="175.9" cy="55.9" r="5.1"></circle><circle cx="191.4" cy="57.2" r="6.9"></circle><circle cx="204.9" cy="57.4" r="5.0"></circle><circle cx="216.6" cy="57.4" r="6.6"></circle><circle cx="230.4" cy="57.3" r="6.2"></circle><circle cx="245.5" cy="55.4" r="5.4"></circle><circle cx="257.4" cy="54.9" r="5.8"></circle><circle cx="272.8" cy="55.5" r="5.0"></circle><circle cx="68.2" cy="45.0" r="6.6"></circle><circle cx="82.9" cy="45.4" r="5.2"></circle><circle cx="98.7" cy="45.8" r="5.4"></circle><circle cx="108.4" cy="44.7" r="5.3"></circle><circle cx="124.3" cy="44.9" r="5.1"></circle><circle cx="137.0" cy="45.2" r="7.0"></circle><circle cx="148.9" cy="46.1" r="6.5"></circle><circle cx="163.4" cy="47.5" r="6.0"></circle><circle cx="176.2" cy="45.7" r="5.1"></circle><circle cx="190.3" cy="45.2" r="6.8"></circle><circle cx="205.3" cy="46.0" r="5.1"></circle><circle cx="216.4" cy="45.2" r="5.4"></circle><circle cx="229.7" cy="47.1" r="5.3"></circle><circle cx="242.4" cy="47.3" r="6.1"></circle><circle cx="259.6" cy="45.7" r="6.8"></circle><circle cx="271.6" cy="46.9" r="6.5"></circle></g>
+<rect x="60" y="73" width="440" height="13" rx="2" fill="#c3e3db" stroke="#15374c" stroke-width="2"></rect><path d="M60 86L48 106H72ZM500 86L488 106H512Z" fill="#15374c"></path>
+<path d="M280 40V262" stroke="#78928b" stroke-dasharray="5 5" stroke-width="1.5"></path>
+<path d="M60 150V256H518" fill="none" stroke="#7a9593" stroke-width="1.8"></path>
+<path d="M60 176H280V256H60Z" fill="#f3d9cc"></path><g stroke="#b9481e" stroke-width="4"><path d="M60 176H275M286 256H500"></path></g><circle cx="280" cy="176" r="5" fill="#b9481e"></circle><circle cx="280" cy="256" r="5" fill="white" stroke="#b9481e" stroke-width="2.5"></circle>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="44" y="182" text-anchor="middle">2</text><text x="44" y="262" text-anchor="middle">0</text><text x="60" y="280" text-anchor="middle">0</text><text x="280" y="280" text-anchor="middle">2</text><text x="500" y="280" text-anchor="middle">4</text><text x="390" y="280" text-anchor="middle">x (m)</text><text x="70" y="146">Load per meter w (kN/m)</text><text x="390" y="62" text-anchor="middle">Bare plank</text></g></svg>
+<figcaption>Figure 7.1 The plank and a graph of its load. The filled circle belongs to the graph and the open circle does not, so the load at exactly 2 m is counted as 2 kN/m.</figcaption></figure>
+<p>A single formula such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math> cannot make that step. By the end of the chapter you will be able to write the load as a function, find how much of it lies to the left of any point, and explain why one of those graphs jumps while the other does not.</p>
+<div class="note">
+<p><strong>Before you begin.</strong> You do not need a mechanics course or calculus to read this chapter. You need to be able to solve linear and quadratic equations (<a href="ch02.html#s2-2">Section 2.2</a>), find the slope of a line (<a href="ch03.html#s3-1">Section 3.1</a>), and use sines, cosines, and radians (<a href="ch03.html#s3-3">Section 3.3</a>). Each engineering example explains the physical idea it uses.</p>
+<p><strong>Choose your path.</strong> Before Statics, read Sections 7.1, 7.3, and 7.4.1. Before Dynamics, read the whole chapter, since motion is described by functions of time. Before Mechanics of Solids, read everything except Section 7.4.3.</p>
+</div>
 <h2 id="s7-1">7.1 Inputs and outputs</h2>
-<h3 id="s7-1-1">7.1.1 Independent and dependent variables</h3>
-<h3 id="s7-1-2">7.1.2 Domain and range</h3>
-<h3 id="s7-1-3">7.1.3 Composite and inverse functions</h3>
+<h3 id="s7-1-1">7.1.1 Independent and dependent variables</h3>
+<p>Water already stands 20 cm deep in a tank when you open a tap. The level then rises 5 cm every minute. After <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> minutes the depth in centimeters is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>5</mn><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h(t)=20+5t.
+</annotation></semantics></math></p>
+<p>Choose a time, and the formula returns one depth. After 6 minutes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>20</mn><mo>+</mo><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">h(6)=20+5(6)=50</annotation></semantics></math>, so the water is 50 cm deep.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>function</strong> is a rule that assigns exactly one output to each allowed input. The input is the <strong>independent variable</strong>. The output is the <strong>dependent variable</strong>. Read <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> as “<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.”</p>
+</div>
+<p>On a graph, the input usually runs along the horizontal axis and the output along the vertical axis.</p>
+<div class="geometry mp-box">
+<div class="mp-label">
+<strong>Geometric interpretation</strong>
+</div>
+<p><strong>One output for each input.</strong> Slide a vertical line across a graph. If it ever meets the graph more than once, some input has two outputs, and the graph does not show a function. A circle fails this test.</p>
+</div>
+<p>The choice of input depends on the question. If you ask how deep the water is at a given time, then time is the input. If you ask how long it takes to reach a given depth, then depth becomes the input. We return to this reversal in Section 7.1.3.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Treating the parentheses as multiplication.</strong> The symbol <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math> does not mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. For the tank, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">h(2+3)=h(5)=45</annotation></semantics></math>. Adding the separate outputs gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>30</mn><mo>+</mo><mn>35</mn><mo>=</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">h(2)+h(3)=30+35=65</annotation></semantics></math>, which is something else.</p>
+</div>
+<h3 id="s7-1-2">7.1.2 Domain and range</h3>
+<p>The tank is 60 cm deep. The formula predicts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">h(20)=120</annotation></semantics></math>, but the water would have spilled long before that.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The <strong>domain</strong> is the set of allowed inputs. The <strong>range</strong> is the set of outputs that result from them.</p>
+</div>
+<p>Two kinds of limits restrict a domain.</p>
+<ul>
+<li><strong>Mathematics.</strong> You cannot divide by zero or take the square root of a negative number and get a real result. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(x-2)</annotation></semantics></math>, exclude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>x</mi></msqrt><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math>, require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\geq0</annotation></semantics></math>.</li>
+<li><strong>The physical situation.</strong> A length cannot be negative, and a formula stops applying when the situation changes.</li>
+</ul>
+<h4 id="worked-example-when-is-the-tank-formula-valid">Worked example · When is the tank formula valid?</h4>
+<p>The tap opens at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>. The tank is full when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>5</mn><mi>t</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">20+5t=60</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">t=8</annotation></semantics></math>. The domain is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0\leq t\leq8</annotation></semantics></math> in minutes. The range is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>≤</mo><mi>h</mi><mo>≤</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">20\leq h\leq60</annotation></semantics></math> in centimeters.</p>
+<p>State the domain whenever you write a formula for something real. It tells the reader where the formula can be trusted.</p>
+<h3 id="s7-1-3">7.1.3 Composite and inverse functions</h3>
+<p>The bottom of the tank has an area of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">3000\,\mathrm{cm^2}</annotation></semantics></math>. Each centimeter of depth holds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">3000\,\mathrm{cm^3}</annotation></semantics></math>, which is 3 liters. The volume in liters is therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">V(h)=3h</annotation></semantics></math>. How much water is in the tank after 6 minutes?</p>
+<p>Work in two steps. The time gives the depth, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">h(6)=50</annotation></semantics></math>. The depth gives the volume, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">V(50)=150</annotation></semantics></math> liters. You can also combine the steps once and for all.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>20</mn><mo>+</mo><mn>5</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>60</mn><mo>+</mo><mn>15</mn><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V(h(t))=3(20+5t)=60+15t.
+</annotation></semantics></math></p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>Using the output of one function as the input of another gives a <strong>composite function</strong>. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(g(x))</annotation></semantics></math>, the inner function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> acts first.</p>
+</div>
+<p>Now reverse the question. When will the water be 45 cm deep? Solve <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>20</mn><mo>+</mo><mn>5</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">h=20+5t</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mo>−</mo><mn>20</mn></mrow><mn>5</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t=\frac{h-20}{5}.
+</annotation></semantics></math></p>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">h=45</annotation></semantics></math> this gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t=5</annotation></semantics></math> minutes. It is the <strong>inverse function</strong>. It undoes the original rule.</p>
+<div class="geometry mp-box">
+<div class="mp-label">
+<strong>Geometric interpretation</strong>
+</div>
+<p>Reversing the question swaps the two axes. The graph of an inverse function is the mirror image of the original graph across the line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x</annotation></semantics></math>.</p>
+</div>
+<p>An inverse exists only when each output comes from a single input. In Section 2.2 a ball had height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>20</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=20t-5t^2</annotation></semantics></math> and reached 15 m twice, at 1 s and 3 s. The question “when is it at 15 m?” has two answers. If you look only at the way up, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\leq t\leq2</annotation></semantics></math>, there is one.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Confusing an inverse with a reciprocal.</strong> The notation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f^{-1}(x)</annotation></semantics></math> means the inverse function. It does not mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/f(x)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=2x</annotation></semantics></math>, the inverse is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x/2</annotation></semantics></math> and the reciprocal is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(2x)</annotation></semantics></math>.</p>
+</div>
 <h2 id="s7-2">7.2 Families of functions</h2>
-<h3 id="s7-2-1">7.2.1 Linear and affine functions</h3>
-<h3 id="s7-2-2">7.2.2 Polynomial functions</h3>
-<h3 id="s7-2-3">7.2.3 Exponential and logarithmic functions</h3>
-<h3 id="s7-2-4">7.2.4 Trigonometric functions</h3>
+<p>Most formulas you will meet are built from a few families. Learn how each family behaves, and you can often guess the right formula from a description or a graph.</p>
+<figure><svg viewbox="0 0 580 176" role="img" aria-label="Four small graphs. A straight rising line, a parabola that rises and falls, a curve that decays toward zero, and a repeating wave.">
+<g font-family="Arial" font-size="16" fill="#15374c"><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M16 26V130H132"></path></g><path d="M16.0 112.0L17.1 111.3L18.2 110.6L19.3 109.9L20.4 109.2L21.5 108.5L22.6 107.8L23.7 107.1L24.8 106.4L25.9 105.7L27.0 105.0L28.1 104.3L29.2 103.6L30.3 102.9L31.4 102.2L32.5 101.5L33.6 100.8L34.7 100.1L35.8 99.4L36.9 98.7L38.0 98.0L39.1 97.3L40.2 96.6L41.3 95.9L42.4 95.2L43.5 94.5L44.6 93.8L45.7 93.1L46.8 92.4L47.9 91.7L49.0 91.0L50.1 90.3L51.2 89.6L52.3 88.9L53.4 88.2L54.5 87.5L55.6 86.8L56.7 86.1L57.8 85.4L58.9 84.7L60.0 84.0L61.1 83.3L62.2 82.6L63.3 81.9L64.4 81.2L65.5 80.5L66.6 79.8L67.7 79.1L68.8 78.4L69.9 77.7L71.0 77.0L72.1 76.3L73.2 75.6L74.3 74.9L75.4 74.2L76.5 73.5L77.6 72.8L78.7 72.1L79.8 71.4L80.9 70.7L82.0 70.0L83.1 69.3L84.2 68.6L85.3 67.9L86.4 67.2L87.5 66.5L88.6 65.8L89.7 65.1L90.8 64.4L91.9 63.7L93.0 63.0L94.1 62.3L95.2 61.6L96.3 60.9L97.4 60.2L98.5 59.5L99.6 58.8L100.7 58.1L101.8 57.4L102.9 56.7L104.0 56.0L105.1 55.3L106.2 54.6L107.3 53.9L108.4 53.2L109.5 52.5L110.6 51.8L111.7 51.1L112.8 50.4L113.9 49.7L115.0 49.0L116.1 48.3L117.2 47.6L118.3 46.9L119.4 46.2L120.5 45.5L121.6 44.8L122.7 44.1L123.8 43.4L124.9 42.7L126.0 42.0" fill="none" stroke="#006f69" stroke-width="4"></path><text x="72" y="162" text-anchor="middle">Straight line</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M160 26V130H276"></path></g><path d="M160.0 130.0L161.1 126.4L162.2 122.9L163.3 119.5L164.4 116.2L165.5 112.9L166.6 109.7L167.7 106.6L168.8 103.5L169.9 100.5L171.0 97.6L172.1 94.8L173.2 92.0L174.3 89.3L175.4 86.7L176.5 84.1L177.6 81.6L178.7 79.2L179.8 76.9L180.9 74.6L182.0 72.4L183.1 70.3L184.2 68.2L185.3 66.2L186.4 64.3L187.5 62.5L188.6 60.7L189.7 59.0L190.8 57.4L191.9 55.9L193.0 54.4L194.1 53.0L195.2 51.7L196.3 50.4L197.4 49.2L198.5 48.1L199.6 47.1L200.7 46.1L201.8 45.2L202.9 44.4L204.0 43.6L205.1 42.9L206.2 42.3L207.3 41.8L208.4 41.3L209.5 40.9L210.6 40.6L211.7 40.3L212.8 40.1L213.9 40.0L215.0 40.0L216.1 40.0L217.2 40.1L218.3 40.3L219.4 40.6L220.5 40.9L221.6 41.3L222.7 41.8L223.8 42.3L224.9 42.9L226.0 43.6L227.1 44.4L228.2 45.2L229.3 46.1L230.4 47.1L231.5 48.1L232.6 49.2L233.7 50.4L234.8 51.7L235.9 53.0L237.0 54.4L238.1 55.9L239.2 57.4L240.3 59.0L241.4 60.7L242.5 62.5L243.6 64.3L244.7 66.2L245.8 68.2L246.9 70.3L248.0 72.4L249.1 74.6L250.2 76.9L251.3 79.2L252.4 81.6L253.5 84.1L254.6 86.7L255.7 89.3L256.8 92.0L257.9 94.8L259.0 97.6L260.1 100.5L261.2 103.5L262.3 106.6L263.4 109.7L264.5 112.9L265.6 116.2L266.7 119.5L267.8 122.9L268.9 126.4L270.0 130.0" fill="none" stroke="#006f69" stroke-width="4"></path><text x="216" y="162" text-anchor="middle">Parabola</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M304 26V130H420"></path></g><path d="M304.0 35.0L305.1 38.0L306.2 40.9L307.3 43.7L308.4 46.4L309.5 49.0L310.6 51.6L311.7 54.1L312.8 56.5L313.9 58.8L315.0 61.0L316.1 63.2L317.2 65.3L318.3 67.3L319.4 69.3L320.5 71.2L321.6 73.1L322.7 74.9L323.8 76.6L324.9 78.3L326.0 79.9L327.1 81.5L328.2 83.0L329.3 84.5L330.4 85.9L331.5 87.3L332.6 88.7L333.7 90.0L334.8 91.2L335.9 92.4L337.0 93.6L338.1 94.8L339.2 95.9L340.3 97.0L341.4 98.0L342.5 99.0L343.6 100.0L344.7 100.9L345.8 101.8L346.9 102.7L348.0 103.6L349.1 104.4L350.2 105.2L351.3 106.0L352.4 106.8L353.5 107.5L354.6 108.2L355.7 108.9L356.8 109.6L357.9 110.2L359.0 110.8L360.1 111.4L361.2 112.0L362.3 112.6L363.4 113.1L364.5 113.7L365.6 114.2L366.7 114.7L367.8 115.2L368.9 115.6L370.0 116.1L371.1 116.5L372.2 116.9L373.3 117.3L374.4 117.7L375.5 118.1L376.6 118.5L377.7 118.9L378.8 119.2L379.9 119.6L381.0 119.9L382.1 120.2L383.2 120.5L384.3 120.8L385.4 121.1L386.5 121.4L387.6 121.7L388.7 121.9L389.8 122.2L390.9 122.4L392.0 122.7L393.1 122.9L394.2 123.1L395.3 123.3L396.4 123.5L397.5 123.7L398.6 123.9L399.7 124.1L400.8 124.3L401.9 124.5L403.0 124.7L404.1 124.8L405.2 125.0L406.3 125.2L407.4 125.3L408.5 125.5L409.6 125.6L410.7 125.7L411.8 125.9L412.9 126.0L414.0 126.1" fill="none" stroke="#006f69" stroke-width="4"></path><text x="360" y="162" text-anchor="middle">Exponential</text><g stroke="#7a9593" stroke-width="1.6" fill="none"><path d="M448 26V134M448 80H564"></path></g><path d="M448.0 36.0L449.1 36.3L450.2 37.4L451.3 39.1L452.4 41.4L453.5 44.4L454.6 47.9L455.7 52.0L456.8 56.4L457.9 61.3L459.0 66.4L460.1 71.8L461.2 77.2L462.3 82.8L463.4 88.2L464.5 93.6L465.6 98.7L466.7 103.6L467.8 108.0L468.9 112.1L470.0 115.6L471.1 118.6L472.2 120.9L473.3 122.6L474.4 123.7L475.5 124.0L476.6 123.7L477.7 122.6L478.8 120.9L479.9 118.6L481.0 115.6L482.1 112.1L483.2 108.0L484.3 103.6L485.4 98.7L486.5 93.6L487.6 88.2L488.7 82.8L489.8 77.2L490.9 71.8L492.0 66.4L493.1 61.3L494.2 56.4L495.3 52.0L496.4 47.9L497.5 44.4L498.6 41.4L499.7 39.1L500.8 37.4L501.9 36.3L503.0 36.0L504.1 36.3L505.2 37.4L506.3 39.1L507.4 41.4L508.5 44.4L509.6 47.9L510.7 52.0L511.8 56.4L512.9 61.3L514.0 66.4L515.1 71.8L516.2 77.2L517.3 82.8L518.4 88.2L519.5 93.6L520.6 98.7L521.7 103.6L522.8 108.0L523.9 112.1L525.0 115.6L526.1 118.6L527.2 120.9L528.3 122.6L529.4 123.7L530.5 124.0L531.6 123.7L532.7 122.6L533.8 120.9L534.9 118.6L536.0 115.6L537.1 112.1L538.2 108.0L539.3 103.6L540.4 98.7L541.5 93.6L542.6 88.2L543.7 82.8L544.8 77.2L545.9 71.8L547.0 66.4L548.1 61.3L549.2 56.4L550.3 52.0L551.4 47.9L552.5 44.4L553.6 41.4L554.7 39.1L555.8 37.4L556.9 36.3L558.0 36.0" fill="none" stroke="#006f69" stroke-width="4"></path><text x="504" y="162" text-anchor="middle">Cosine</text></g></svg>
+<figcaption>Figure 7.2 Four families of functions. Each one describes a different kind of change.</figcaption></figure>
+<h3 id="s7-2-1">7.2.1 Linear and affine functions</h3>
+<p>Hang a weight on a spring and it stretches. Double the weight and the stretch doubles. In Section 1.1.3 we wrote this as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>k</mi><mi>δ</mi></mrow><annotation encoding="application/x-tex">F=k\delta</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> is the stretch and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is the stiffness.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>linear function</strong> has the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=mx</annotation></semantics></math>. Its graph is a straight line through the origin, and doubling the input doubles the output. An <strong>affine function</strong> has the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=mx+b</annotation></semantics></math>. Its graph is a straight line that crosses the vertical axis at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. In both, equal steps in the input give equal <strong>changes</strong> in the output.</p>
+</div>
+<p>The tank depth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>20</mn><mo>+</mo><mn>5</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">h=20+5t</annotation></semantics></math> is affine. After 2 minutes the depth is 30 cm and after 4 minutes it is 40 cm. Doubling the time did not double the depth, because the water did not start from zero. In everyday speech both kinds are called linear.</p>
+<h4 id="worked-example-finding-the-line-from-two-readings">Worked example · Finding the line from two readings</h4>
+<p>A thermometer in a machine reads <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>30</mn><mo>∘</mo></msup><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">30^\circ\mathrm C</annotation></semantics></math> after 4 minutes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>42</mn><mo>∘</mo></msup><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">42^\circ\mathrm C</annotation></semantics></math> after 10 minutes. If the temperature rises steadily, the slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>42</mn><mo>−</mo><mn>30</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(42-30)/(10-4)=2</annotation></semantics></math> degrees per minute. Working back 4 minutes from the first reading, the starting value is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">30-2(4)=22</annotation></semantics></math>. The temperature is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>22</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">T=22+2t</annotation></semantics></math>. Check the second reading, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22</mn><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">22+2(10)=42</annotation></semantics></math>.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A bent eraser.</strong> Bend a rubber eraser into an arch. The top surface stretches, the bottom surface is squeezed, and a layer in the middle keeps its length. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is the height above that middle layer, the stretch is proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. It is positive above and negative below. Mechanics of Solids builds the theory of bending on this straight line.</p>
+</div>
+<h3 id="s7-2-2">7.2.2 Polynomial functions</h3>
+<p>A <strong>polynomial</strong> adds up whole-number powers of the input, each multiplied by a constant. The highest power is the <strong>degree</strong>. A straight line has degree 1, a parabola has degree 2, and a cubic has degree 3.</p>
+<h4 id="worked-example-reading-a-parabola">Worked example · Reading a parabola</h4>
+<p>The ball from Chapter 2 has height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>20</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=20t-5t^2</annotation></semantics></math> in meters. How high does it go? Rewrite the formula so that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> appears only inside a square.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>5</mn><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+y=-5(t^2-4t)=-5\left[(t-2)^2-4\right]
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>20</mn><mo>−</mo><mn>5</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+y=20-5(t-2)^2
+</annotation></semantics></math></p>
+<p>This is called <strong>completing the square</strong>. The subtracted term is never negative, and it is zero when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>. So the greatest height is 20 m, reached at 2 s. The original form shows when the ball is on the ground. Factoring gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">5t(4-t)=0</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t=4</annotation></semantics></math>.</p>
+<p>The degree also tells you how strongly the output reacts to the input.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Double the input</th>
+<th style="text-align: left;">Triple the input</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=cx</annotation></semantics></math></td>
+<td style="text-align: left;">2 times</td>
+<td style="text-align: left;">3 times</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=cx^2</annotation></semantics></math></td>
+<td style="text-align: left;">4 times</td>
+<td style="text-align: left;">9 times</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">y=cx^3</annotation></semantics></math></td>
+<td style="text-align: left;">8 times</td>
+<td style="text-align: left;">27 times</td>
+</tr>
+</tbody>
+</table>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A ruler over the edge of a desk.</strong> Clamp a thin ruler so that part of it sticks out, and hang a small weight from the tip. The sag of the tip grows with the <strong>cube</strong> of the length that sticks out. Let twice as much stick out, with the same weight, and it sags about eight times as much. Try it. You will derive the rule in Mechanics of Solids.</p>
+</div>
+<h3 id="s7-2-3">7.2.3 Exponential and logarithmic functions</h3>
+<p>Pull a swing back 100 cm and let it go. On each full swing it returns only 80% as far. After one swing it reaches 80 cm, after two 64 cm, and after three 51.2 cm. The change gets smaller every time, but the <strong>ratio</strong> stays at 0.8. After <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> swings,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>100</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A(n)=100(0.8)^n.
+</annotation></semantics></math></p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>In an <strong>exponential function</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>b</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">y=Cb^x</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>, equal steps in the input <strong>multiply</strong> the output by the same factor. It grows if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b&gt;1</annotation></semantics></math> and decays if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b&lt;1</annotation></semantics></math>. Compare a straight line, where equal steps <strong>add</strong> the same amount.</p>
+</div>
+<p>Engineers usually write exponentials with the number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>2.718</mn></mrow><annotation encoding="application/x-tex">e\approx2.718</annotation></semantics></math> as the base. For something that dies away over time,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>C</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>/</mi><mi>τ</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y=C\,e^{-t/\tau}.
+</annotation></semantics></math></p>
+<p>The <strong>time constant</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> has units of time, so the exponent has no units. After one time constant about 37% remains, and after three about 5%. The curve gets close to zero but never reaches it.</p>
+<h4 id="undoing-an-exponential">Undoing an exponential</h4>
+<p>How many swings until the distance falls to 10 cm? We must solve <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">100(0.8)^n=10</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">(0.8)^n=0.1</annotation></semantics></math>. The unknown is in the exponent. The <strong>natural logarithm</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ln</mo><annotation encoding="application/x-tex">\ln</annotation></semantics></math> is the inverse of the exponential, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln(e^x)=x</annotation></semantics></math>. It turns products into sums and powers into products.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ln</mo><mi>a</mi><mo>+</mo><mo>ln</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>a</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>ln</mo><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ln(ab)=\ln a+\ln b,\qquad \ln(a^n)=n\ln a.
+</annotation></semantics></math></p>
+<p>Both rules require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> to be positive.</p>
+<p>Take the logarithm of both sides.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mo>ln</mo><mn>0.1</mn></mrow><mrow><mo>ln</mo><mn>0.8</mn></mrow></mfrac><mo>≈</mo><mn>10.3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n=\frac{\ln 0.1}{\ln 0.8}\approx10.3.
+</annotation></semantics></math></p>
+<p>After 10 swings it still goes slightly beyond 10 cm. After 11 it does not.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Splitting the logarithm of a sum.</strong> There is no simple rule for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln(a+b)</annotation></semantics></math>. For instance, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.693</mn></mrow><annotation encoding="application/x-tex">\ln(1+1)\approx0.693</annotation></semantics></math>, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mn>1</mn><mo>+</mo><mo>ln</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ln1+\ln1=0</annotation></semantics></math>. Also, the input of a logarithm must be positive and must have no units.</p>
+</div>
+<h3 id="s7-2-4">7.2.4 Trigonometric functions</h3>
+<p>A weight on a spring bobs up and down. It rises 3 cm above its resting position and falls 3 cm below it, and it repeats every 2 seconds. Sines and cosines describe motion that repeats.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>The function</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>t</mi></mrow><mi>T</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+x(t)=A\cos\left(\frac{2\pi t}{T}\right)
+</annotation></semantics></math></p>
+<p>swings between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">-A</annotation></semantics></math> and repeats after every time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>. The positive number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is the <strong>amplitude</strong> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the <strong>period</strong>. The <strong>frequency</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">1/T</annotation></semantics></math> counts the cycles per second, measured in hertz. The combination <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\omega=2\pi/T</annotation></semantics></math> is the <strong>angular frequency</strong> in radians per second.</p>
+</div>
+<p>Why does <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> appear? The cosine repeats when its input grows by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> radians. As <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> runs from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, the input runs from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math>.</p>
+<h4 id="worked-example-a-bobbing-weight">Worked example · A bobbing weight</h4>
+<p>Start the clock when the weight is at the top. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">A=3\,\mathrm{cm}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">T=2\,\mathrm s</annotation></semantics></math>, the position is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=3\cos(\pi t)</annotation></semantics></math> in centimeters.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time (s)</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">0.5</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">1.5</th>
+<th style="text-align: right;">2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Position (cm)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>If the clock had started as the weight passed upward through the middle, the sine would be the natural choice, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=3\sin(\pi t)</annotation></semantics></math>. The motion is the same. Only the starting point differs.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Using degree mode.</strong> In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos(\pi t)</annotation></semantics></math> the input is in radians. In degree mode, a calculator gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.998</mn></mrow><annotation encoding="application/x-tex">\cos(\pi)\approx0.998</annotation></semantics></math> in place of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>. Check your calculator with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>π</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\cos\pi=-1</annotation></semantics></math> first.</p>
+</div>
 <h2 id="s7-3">7.3 Reading and modifying graphs</h2>
-<h3 id="s7-3-1">7.3.1 Reading and interpreting graphs</h3>
-<h3 id="s7-3-2">7.3.2 Graph transformations</h3>
-<h3 id="s7-3-3">7.3.3 Symmetry of functions</h3>
-<h3 id="s7-3-4">7.3.4 Continuity and discontinuities</h3>
+<h3 id="s7-3-1">7.3.1 Reading and interpreting graphs</h3>
+<p>A cart starts from rest, speeds up steadily for 3 s, rolls at a constant 6 m/s for 4 s, and slows steadily to a stop in another 3 s. Its velocity is shown below.</p>
+<figure><svg viewbox="0 0 560 236" role="img" aria-label="Velocity against time. It rises from zero to six meters per second in three seconds, stays at six until seven seconds, and falls to zero at ten seconds.">
+<path d="M60 190L192 58H368L500 190Z" fill="#dcefe8"></path><path d="M60 34V190H530" fill="none" stroke="#7a9593" stroke-width="1.8"></path>
+<path d="M192 58V190M368 58V190M60 58H192" stroke="#78928b" stroke-dasharray="5 5"></path><path d="M60 190L192 58H368L500 190" fill="none" stroke="#006f69" stroke-width="4"></path>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="44" y="64">6</text><text x="44" y="196">0</text><text x="192" y="212">3</text><text x="368" y="212">7</text><text x="500" y="212">10</text><text x="280" y="230">Time t (s)</text><text x="66" y="22" text-anchor="start">Velocity v (m/s)</text><text x="154" y="165">9 m</text><text x="280" y="135">24 m</text><text x="406" y="165">9 m</text></g></svg>
+<figcaption>Figure 7.3 A cart speeds up, travels at a steady 6 m/s, and slows to a stop. The areas under the three pieces give the distances.</figcaption></figure>
+<p>Ask three questions of any graph.</p>
+<ol type="1">
+<li><strong>What is the height?</strong> It gives the value. At 5 s the velocity is 6 m/s.</li>
+<li><strong>What is the slope?</strong> It gives how fast the value changes. During the first 3 s the velocity rises by 6 m/s, so the slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>3</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6/3=2</annotation></semantics></math>. During the last 3 s the slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>.</li>
+<li><strong>What is the area underneath?</strong> It gives an accumulated total. In the middle part the cart travels at 6 m/s for 4 s, so it covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">6(4)=24</annotation></semantics></math> meters. That is the area of the rectangle.</li>
+</ol>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Let the units guide you.</strong> A slope has the units of the vertical axis <strong>divided</strong> by those of the horizontal axis. An area has the units of the vertical axis <strong>multiplied</strong> by those of the horizontal axis.</p>
+</div>
+<p>Here the slope has units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi mathvariant="normal">s</mi><mo>=</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">(\mathrm{m/s})/\mathrm s=\mathrm{m/s^2}</annotation></semantics></math>. It is the acceleration. The area has units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi><mo>=</mo><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(\mathrm{m/s})\,\mathrm s=\mathrm m</annotation></semantics></math>. It is the distance traveled.</p>
+<p>The area works for the slanted parts too. While the velocity rises steadily from 0 to 6 m/s, its average is 3 m/s. In 3 s the cart covers 9 m, which matches the triangle area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\tfrac12(3)(6)=9</annotation></semantics></math>. The whole trip covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>24</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">9+24+9=42</annotation></semantics></math> meters.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Reading a graph as a picture.</strong> After 7 s the graph slopes down, but the cart is not rolling downhill or backward. Its velocity is still positive, so it is still moving forward, only more slowly. It would move backward if the graph went <strong>below</strong> the axis.</p>
+</div>
+<h3 id="s7-3-2">7.3.2 Graph transformations</h3>
+<p>Once you know one graph, you can get many others without plotting points. Start from the graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=f(x)</annotation></semantics></math>.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">New function</th>
+<th style="text-align: left;">What happens to the graph</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(x)+c</annotation></semantics></math></td>
+<td style="text-align: left;">Moves up by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x-a)</annotation></semantics></math></td>
+<td style="text-align: left;">Moves <strong>right</strong> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A\,f(x)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math></td>
+<td style="text-align: left;">Heights are multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x/b)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math></td>
+<td style="text-align: left;">Widths are multiplied by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-f(x)</annotation></semantics></math></td>
+<td style="text-align: left;">Flips upside down</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(-x)</annotation></semantics></math></td>
+<td style="text-align: left;">Flips left to right</td>
+</tr>
+</tbody>
+</table>
+<p>The second row surprises many people. Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> has its peak at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>. The new function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x-4)</annotation></semantics></math> has its peak where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x-4=0</annotation></semantics></math>, which is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=4</annotation></semantics></math>. In time, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(t-4)</annotation></semantics></math> is the same event starting 4 seconds <strong>later</strong>.</p>
+<div class="lab" id="transform">
+<b>Explore · Move, stretch, and flip a graph</b>
+<p>Change the four numbers until the green graph lies on the dashed orange target. The original function f stays behind in gray, hidden under the green graph at the start.</p>
+<svg viewbox="0 0 460 300" role="img" aria-label="A triangular bump that can be shifted, stretched, and flipped to match a dashed target.">
+<defs><clippath id="clip7"><rect x="10" y="14" width="440" height="256"></rect></clippath><pattern id="grid7" x="10" y="14" width="44" height="32" patternunits="userSpaceOnUse"><path d="M44 0H0V32" fill="none" stroke="#c9ddd6"></path></pattern></defs>
+<rect x="10" y="14" width="440" height="256" fill="url(#grid7)" stroke="#c9ddd6"></rect><path d="M10 174H450M54 14V270" stroke="#7a9593" stroke-width="2"></path>
+<g clip-path="url(#clip7)" fill="none"><path id="orig7" stroke="#8b9c9c" stroke-width="3"></path><path id="goal7" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"></path><path id="cur7" stroke="#006f69" stroke-width="4.5"></path></g>
+<g font-family="Arial" font-size="15" fill="#15374c" text-anchor="middle"><text x="54" y="290">0</text><text x="142" y="290">2</text><text x="230" y="290">4</text><text x="318" y="290">6</text><text x="406" y="290">8</text></g></svg>
+<div class="grid"><div><label for="a7">Shift right a · <b id="av7"></b></label><input id="a7" type="range" min="0" max="6" step="0.5" value="0"></div><div><label for="b7">Stretch sideways b · <b id="bv7"></b></label><input id="b7" type="range" min="0.5" max="3" step="0.5" value="1"></div><div><label for="m7">Multiply height A · <b id="mv7"></b></label><input id="m7" type="range" min="-2" max="3" step="0.5" value="1"></div><div><label for="c7">Shift up c · <b id="cv7"></b></label><input id="c7" type="range" min="-1" max="2" step="0.5" value="0"></div></div>
+<output id="form7" for="a7 b7 m7 c7" aria-live="polite"></output><p id="info7"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="hint7">Hint</button><button type="button" id="reset7">Reset</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'7'),s=v=>String(v).replace('-','−');
+const path=(a,b,m,c)=>'M'+[[-9,c],[a-b,c],[a,m+c],[a+b,c],[19,c]].map(([x,y])=>(54+44*x)+' '+(174-32*y)).join('L');
+g('orig').setAttribute('d',path(0,1,1,0));g('goal').setAttribute('d',path(4,2,3,1));
+function draw(){
+const [a,b,m,c]=['a','b','m','c'].map(k=>+g(k).value);
+g('cur').setAttribute('d',path(a,b,m,c));
+for(const [k,v] of [['a',a],['b',b],['m',m],['c',c]])g(k+'v').textContent=s(v);
+g('form').textContent='y = '+s(m)+' f((x − '+a+')/'+b+') '+(c<0?'− '+-c:'+ '+c);
+g('info').textContent=a===4&&b===2&&m===3&&c===1?'Matched. The tip moved to (4, 4) and the base runs from 2 to 6.':m===0?'Multiplying by zero flattens the bump.':(m>0?'Highest':'Lowest')+' point ('+a+', '+s(m+c)+') · Base from '+s(a-b)+' to '+s(a+b);
+}
+for(const k of ['a','b','m','c'])g(k).oninput=draw;
+g('hint').onclick=()=>{g('info').textContent='Start with c, which sets the level of the flat part. Then use a to line up the tips, b for the width, and A for the height.'};
+g('reset').onclick=()=>{g('a').value=0;g('b').value=1;g('m').value=1;g('c').value=0;draw()};draw();
+})();
+</script>
+<p>The ball’s height in Section 7.2.2 uses the same idea. The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>5</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">20-5(t-2)^2</annotation></semantics></math> is the parabola <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math> moved right by 2, flipped and stretched by the factor 5, and raised by 20.</p>
+<h3 id="s7-3-3">7.3.3 Symmetry of functions</h3>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A function is <strong>even</strong> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(-x)=f(x)</annotation></semantics></math>. Its graph is a mirror image across the vertical axis. A function is <strong>odd</strong> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(-x)=-f(x)</annotation></semantics></math>. Its graph looks the same after a half turn about the origin.</p>
+</div>
+<p>The functions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math> are even. The functions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>3</mn></msup><annotation encoding="application/x-tex">x^3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> are odd. Many functions are neither. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=x^2+x</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(1)=2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(-1)=0</annotation></semantics></math>.</p>
+<p>To test a formula, replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math> and simplify. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=x^3-4x</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>−</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+f(-x)=(-x)^3-4(-x)
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>−</mi><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>=</mo><mi>−</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+=-x^3+4x=-f(x),
+</annotation></semantics></math></p>
+<p>so the function is odd.</p>
+<p>Symmetry saves work. For an even function, the area from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> is twice the area from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. For an odd function, the part below the axis cancels the part above it.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Half the work.</strong> Spread gravel evenly over a whole plank that rests on a support at each end. The load looks the same from either side, so the two supports must carry equal shares. With gravel on the left half only, the symmetry is gone and the left support carries more. In the bent eraser of Section 7.2.1 the stretch is an odd function of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. The pulls above the middle layer cancel the pushes below it.</p>
+</div>
+<h3 id="s7-3-4">7.3.4 Continuity and discontinuities</h3>
+<p>The depth of water in a tank cannot leap from 20 cm to 30 cm. It passes through every value in between. The load on the plank has no such restriction. It is 2 kN/m on one side of the edge of the gravel and zero on the other.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A function is <strong>continuous</strong> at a point if its values approach the value at that point from both sides. Informally, you can draw the graph through the point without lifting your pen. Where this fails, the function has a <strong>discontinuity</strong>.</p>
+</div>
+<p>Three kinds appear often.</p>
+<ul>
+<li><strong>Jump.</strong> The two sides approach different values, as for the load at the edge of the gravel.</li>
+<li><strong>Blow-up.</strong> The values grow without limit, as for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">1/x</annotation></semantics></math> near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>.</li>
+<li><strong>Hole.</strong> A single point is missing. The function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x^2-4)/(x-2)</annotation></semantics></math> equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x+2</annotation></semantics></math> everywhere except at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math>, where it is undefined.</li>
+</ul>
+<p>A <strong>corner</strong> is different. In Figure 7.3 the velocity has a corner at 3 s. The graph is continuous there, but its slope changes abruptly from 2 to 0.</p>
+<p>Continuity guarantees something useful. If a continuous function is below a target at one input and above it at another, it must equal the target somewhere in between. The cart’s velocity is 0 at the start and 6 m/s at 3 s, so at some moment it was exactly 5 m/s.</p>
 <h2 id="s7-4">7.4 Modeling engineering data</h2>
-<h3 id="s7-4-1">7.4.1 Piecewise-defined functions</h3>
-<h3 id="s7-4-2">7.4.2 Interpolation and extrapolation</h3>
-<h3 id="s7-4-3">7.4.3 Parametric curves</h3>
+<h3 id="s7-4-1">7.4.1 Piecewise-defined functions</h3>
+<p>We can now describe the gravel. Use one formula for each part, and say where each one applies.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>2</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>4</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+w(x)=\begin{cases}2, &amp; 0\leq x\leq2\\ 0, &amp; 2&lt;x\leq4\end{cases}
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is in meters and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> is in kilonewtons per meter.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>piecewise-defined function</strong> uses different formulas on different parts of its domain. The parts must cover the domain without overlapping, so that every input has exactly one output.</p>
+</div>
+<h4 id="resolving-the-opening-question">Resolving the opening question</h4>
+<p>The load jumps, and the two-line formula above records the jump exactly. Now ask how much load lies to the <strong>left</strong> of a cut at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. Call it <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x)</annotation></semantics></math>. It is the area under the graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> from 0 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, with units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mo>=</mo><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(\mathrm{kN/m})\,\mathrm m=\mathrm{kN}</annotation></semantics></math>.</p>
+<ul>
+<li><strong>Cut in the gravel.</strong> The area is a rectangle of height 2 and width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">W=2x</annotation></semantics></math>.</li>
+<li><strong>Cut past the gravel.</strong> All of the gravel lies to the left. Its weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2(2)=4</annotation></semantics></math> kilonewtons, wherever the cut is.</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn><mi>x</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>4</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>2</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>4</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+W(x)=\begin{cases}2x, &amp; 0\leq x\leq2\\ 4, &amp; 2&lt;x\leq4\end{cases}
+</annotation></semantics></math></p>
+<p>Check the point where the pieces meet. The first formula gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2(2)=4</annotation></semantics></math> and so does the second. <strong>The load per meter jumps, but the total load does not.</strong> Moving the cut a tiny distance can add only a tiny amount of gravel. The jump in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> shows up as a corner in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>, where the slope changes from 2 to 0.</p>
+<div class="lab" id="gravel">
+<b>Explore · How much load lies to the left?</b>
+<p>Move the cut along the plank. Watch the upper graph for a jump and the lower graph for a corner.</p>
+<svg viewbox="0 0 560 338" role="img" aria-label="A plank partly covered with gravel, a graph of load per meter, and a graph of the total load to the left of a movable cut.">
+<rect id="pile7" x="60" y="26" height="30" fill="#b9a68c" stroke="#7d6b52"></rect><rect x="60" y="56" width="440" height="11" fill="#c3e3db" stroke="#15374c" stroke-width="2"></rect>
+<path d="M60 104V170H518M60 200V310H518" fill="none" stroke="#7a9593" stroke-width="1.8"></path>
+<path id="area7" fill="#f3d9cc"></path><path id="wg7" stroke="#b9481e" stroke-width="4" fill="none"></path><path id="Wg7" stroke="#006f69" stroke-width="4" fill="none"></path>
+<path id="cut7" stroke="#15374c" stroke-width="2" stroke-dasharray="6 4"></path><circle id="dot7" r="7" fill="#006f69"></circle>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="98" fill="#b9481e" stroke="#e3f0eb" stroke-width="6" paint-order="stroke">Load per meter w (kN/m)</text><text x="70" y="196" fill="#006f69" stroke="#e3f0eb" stroke-width="6" paint-order="stroke">Load to the left W (kN)</text><g text-anchor="middle"><text x="44" y="126">2</text><text x="44" y="176">0</text><text x="44" y="220">8</text><text x="44" y="268">4</text><text x="44" y="316">0</text><text x="60" y="332">0</text><text x="280" y="332">2</text><text x="500" y="332">4 m</text></g></g></svg>
+<div class="grid"><div><label for="x7">Cut at x · <b id="xv7"></b></label><input id="x7" type="range" min="0" max="4" step="0.1" value="1"></div><div><label for="l7">Gravel ends at · <b id="lv7"></b></label><input id="l7" type="range" min="1" max="4" step="0.5" value="2"></div></div>
+<output id="W7" for="x7 l7" aria-live="polite"></output><p id="say7"></p><button type="button" id="again7">Reset</button></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'7'),X=x=>60+110*x;
+function draw(){
+const x=+g('x').value,L=+g('l').value,W=2*Math.min(x,L),on=x<=L;
+g('xv').textContent=x.toFixed(1)+' m';g('lv').textContent=L.toFixed(1)+' m';
+g('pile').setAttribute('width',110*L);
+g('area').setAttribute('d','M60 170V120H'+X(Math.min(x,L))+'V170Z');
+g('wg').setAttribute('d','M60 120H'+X(L)+(L<4?'M'+X(L)+' 170H500':''));
+g('Wg').setAttribute('d','M60 310L'+X(L)+' '+(310-24*L)+'H500');
+g('cut').setAttribute('d','M'+X(x)+' 14V310');g('dot').setAttribute('cx',X(x));g('dot').setAttribute('cy',310-12*W);
+g('W').textContent='Load to the left W = '+W.toFixed(1)+' kN';
+g('say').textContent=on?'The cut is in the gravel. W = 2x, so each extra meter adds 2 kN.':'The cut is past the gravel. Moving it farther adds nothing, so W stays at '+W.toFixed(1)+' kN.';
+}
+g('x').oninput=g('l').oninput=draw;g('again').onclick=()=>{g('x').value=1;g('l').value=2;draw()};draw();
+})();
+</script>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A preview of beams.</strong> In Statics and Mechanics of Solids you will imagine cutting a beam at a point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and ask what force must act at the cut to hold the left part in place. The load to the left, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x)</annotation></semantics></math>, is one ingredient of the answer. A load that changes abruptly gives you a graph with corners.</p>
+</div>
+<h4 id="worked-example-writing-the-carts-velocity">Worked example · Writing the cart’s velocity</h4>
+<p>Read each piece of Figure 7.3 as a line. The first rises from 0 with slope 2. The second is constant. The third falls with slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> and reaches zero at 10 s, so it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>20</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">-2(t-10)=20-2t</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn><mi>t</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>6</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>3</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mn>7</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>20</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>7</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mn>10</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+v(t)=\begin{cases}2t, &amp; 0\leq t\leq3\\ 6, &amp; 3&lt;t\leq7\\ 20-2t, &amp; 7&lt;t\leq10\end{cases}
+</annotation></semantics></math></p>
+<p>Check the joints. At 3 s, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2(3)=6</annotation></semantics></math>. At 7 s, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">20-2(7)=6</annotation></semantics></math>. The pieces meet, as the graph shows.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Using a formula outside its interval.</strong> To find the velocity at 8 s, first find the interval that contains 8. The third formula gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>−</mo><mn>16</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">20-16=4</annotation></semantics></math> meters per second. The first formula would give 16, which the cart never reaches.</p>
+</div>
+<h3 id="s7-4-2">7.4.2 Interpolation and extrapolation</h3>
+<p>Measurements give you points, not formulas. Suppose you pull on a thin metal strip and record the force at each millimeter of stretch. These illustrative numbers show a typical pattern.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stretch (mm)</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Force (N)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">78</td>
+</tr>
+</tbody>
+</table>
+<p>What is the force at 3.5 mm? No one measured it. Join the neighboring points with a straight line and read off the value.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Linear interpolation</strong> estimates a value between two data points <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_1,y_1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_2,y_2)</annotation></semantics></math> by following the straight line that joins them.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y=y_1+\frac{y_2-y_1}{x_2-x_1}(x-x_1).
+</annotation></semantics></math></p>
+<p><strong>Extrapolation</strong> uses a pattern to estimate a value <strong>outside</strong> the measured data.</p>
+</div>
+<p>Between 3 and 4 mm the force rises by 12 N. Halfway across it has risen by about 6 N, so the estimate is 66 N.</p>
+<figure><svg viewbox="0 0 560 268" role="img" aria-label="Force against stretch. Six measured points rise in a straight line to three millimeters and sixty newtons, then flatten to seventy-eight newtons at five millimeters. A dashed line continues straight to one hundred newtons.">
+<path d="M60 20V226H520" fill="none" stroke="#7a9593" stroke-width="1.8"></path><path d="M312 112.0L480 36.0" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"></path><path d="M60.0 226.0L144.0 188.0L228.0 150.0L312.0 112.0L396.0 89.2L480.0 77.8" fill="none" stroke="#006f69" stroke-width="3.5"></path>
+<g fill="#15374c"><circle cx="60" cy="226.0" r="5"></circle><circle cx="144" cy="188.0" r="5"></circle><circle cx="228" cy="150.0" r="5"></circle><circle cx="312" cy="112.0" r="5"></circle><circle cx="396" cy="89.2" r="5"></circle><circle cx="480" cy="77.8" r="5"></circle></g><circle cx="480" cy="36.0" r="5" fill="white" stroke="#b9481e" stroke-width="2.5"></circle>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="60" y="246">0</text><text x="144" y="246">1</text><text x="228" y="246">2</text><text x="312" y="246">3</text><text x="396" y="246">4</text><text x="480" y="246">5</text><text x="42" y="118.0">60</text><text x="42" y="194.0">20</text><text x="42" y="42.0">100</text><text x="270.0" y="264">Stretch (mm)</text><text x="70" y="22" text-anchor="start">Force (N)</text><text x="382" y="46" fill="#b9481e" text-anchor="end">Extended line</text><text x="476" y="105.80000000000001">Measured</text></g></svg>
+<figcaption>Figure 7.4 Between measured points, a straight segment is a reasonable estimate. Beyond the straight part, extending the line gives the wrong answer.</figcaption></figure>
+<p>Now suppose the test had stopped at 3 mm. The four points lie on the line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>20</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">F=20\delta</annotation></semantics></math>, and extending it predicts 100 N at 5 mm. The strip actually carried 78 N. The prediction is about 28% too high.</p>
+<p>The arithmetic was correct. The assumption was not. Interpolation relies on the points on both sides. Extrapolation relies on the pattern continuing, and materials, machines, and people often change their behavior when pushed further.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A preview of material testing.</strong> The straight part and the bend in Figure 7.4 appear when you test many metals. In Mechanics of Solids you will use the slope of the straight part to measure stiffness, and the bend to decide how much load is safe.</p>
+</div>
+<h3 id="s7-4-3">7.4.3 Parametric curves</h3>
+<p>You throw a ball across a yard. It moves sideways at a steady 6 m/s while its height rises and falls. Take gravitational acceleration as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">10\,\mathrm{m/s^2}</annotation></semantics></math> and ignore air resistance. Both coordinates depend on time.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn><mi>t</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+x(t)=6t,\qquad y(t)=10t-5t^2
+</annotation></semantics></math></p>
+<p>The ball leaves the ground at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math> and lands at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>, so the domain is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\leq t\leq2</annotation></semantics></math> in seconds.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>parametric curve</strong> gives each coordinate as a function of a third variable, the <strong>parameter</strong>. Here the parameter is time. Each value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> marks one point on the path.</p>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> (s)</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">0.5</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">1.5</th>
+<th style="text-align: right;">2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> (m)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> (m)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<figure><svg viewbox="0 0 560 250" role="img" aria-label="Path of a ball. It leaves the ground, peaks at five meters above the point six meters away, and lands twelve meters away. Dots mark every half second.">
+<path d="M56 24V200H530" fill="none" stroke="#7a9593" stroke-width="1.8"></path><path d="M56.0 200.0L67.1 184.9L78.2 170.6L89.3 157.0L100.4 144.2L111.5 132.2L122.6 121.0L133.7 110.5L144.8 100.8L155.9 91.9L167.0 83.8L178.1 76.4L189.2 69.8L200.3 64.0L211.4 58.9L222.5 54.7L233.6 51.2L244.7 48.5L255.8 46.6L266.9 45.4L278.0 45.0L289.1 45.4L300.2 46.6L311.3 48.5L322.4 51.2L333.5 54.7L344.6 59.0L355.7 64.0L366.8 69.8L377.9 76.4L389.0 83.8L400.1 91.9L411.2 100.8L422.3 110.5L433.4 120.9L444.5 132.2L455.6 144.2L466.7 157.0L477.8 170.6L488.9 184.9L500.0 200.0" fill="none" stroke="#006f69" stroke-width="3.5"></path>
+<g fill="#b9481e"><circle cx="56" cy="200.0" r="6"></circle><circle cx="167.0" cy="83.8" r="6"></circle><circle cx="278" cy="45.0" r="6"></circle><circle cx="389.0" cy="83.8" r="6"></circle><circle cx="500" cy="200.0" r="6"></circle></g>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="64" y="222">0</text><text x="278" y="222">6</text><text x="500" y="222">12</text><text x="389" y="244">Distance x (m)</text><text x="40" y="51">5</text><text x="64" y="20" text-anchor="start">Height y (m)</text><g fill="#b9481e"><text x="100" y="190">t = 0</text><text x="133" y="78">0.5 s</text><text x="278" y="73">1.0 s</text><text x="425" y="78">1.5 s</text><text x="454" y="190">2.0 s</text></g></g></svg>
+<figcaption>Figure 7.5 The path of a ball with dots every half second. The curve shows where the ball goes. The dots show when it gets there.</figcaption></figure>
+<p>To find the shape of the path without the time, <strong>eliminate the parameter</strong>. From <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">x=6t</annotation></semantics></math> we get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>x</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">t=x/6</annotation></semantics></math>. Substitute it into the height.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mn>10</mn><mi>x</mi></mrow><mn>6</mn></mfrac><mo>−</mo><mn>5</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>x</mi><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mn>3</mn></mfrac><mo>−</mo><mfrac><mrow><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>36</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y=\frac{10x}{6}-5\left(\frac x6\right)^2=\frac{5x}{3}-\frac{5x^2}{36}.
+</annotation></semantics></math></p>
+<p>The path is a parabola. Check the landing point. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">x=12</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>20</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=20-20=0</annotation></semantics></math>. The formula for the path no longer says when the ball is at each point. Another ball could follow the same curve at a different pace.</p>
+<p>Parametric form also describes curves that fail the vertical line test. A point on the rim of a wheel of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> turning about a fixed center follows</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>R</mi><mo>cos</mo><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>R</mi><mo>sin</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x=R\cos\theta,\qquad y=R\sin\theta.
+</annotation></semantics></math></p>
+<p>Squaring and adding gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2+y^2=R^2</annotation></semantics></math>, the full circle.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Mixing up two parabolas.</strong> The graph of height against <strong>time</strong> and the path of height against <strong>distance</strong> are both parabolas here, but they answer different questions. Check the label on the horizontal axis before you read a slope. On the first graph the slope is a vertical velocity. On the second it is the steepness of the path.</p>
+</div>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Where you will meet these ideas.</strong> In Statics, piecewise functions describe loads along a beam. In Dynamics, you will read velocity from the slope of a position graph and follow motion along parametric curves. In Mechanics of Solids, you will read stiffness from the slope of a test curve.</p>
+</div>
+<h2 id="practice">Check your readiness</h2>
+<p>Exercises 1 through 7 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Sketch a graph before you calculate.</p>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="domain-and-range">1 · Domain and range</h4>
+<p>Find the domain of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msqrt><mrow><mn>9</mn><mo>−</mo><mi>x</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">f(x)=\sqrt{9-x}</annotation></semantics></math> and of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(x)=1/(x-2)</annotation></semantics></math>. What is the range of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The square root needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">9-x\geq0</annotation></semantics></math>, so the domain of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">x\leq9</annotation></semantics></math>. Its range is all numbers greater than or equal to zero. The denominator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> must not vanish, so its domain is every real number except 2.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="order-and-inverse">2 · Order and inverse</h4>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(x)=2x+3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">g(x)=x^2</annotation></semantics></math>. Find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(g(2))</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(f(2))</annotation></semantics></math>, and the inverse of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The inner function acts first. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">g(2)=4</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">f(g(2))=11</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">f(2)=7</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">g(f(2))=49</annotation></semantics></math>. Solving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y=2x+3</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=(y-3)/2</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">f^{-1}(x)=(x-3)/2</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="the-lowest-point">3 · The lowest point</h4>
+<p>Complete the square for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y=x^2-6x+5</annotation></semantics></math>. Find its lowest point and the places where it crosses the horizontal axis.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y=(x-3)^2-4</annotation></semantics></math>. The lowest point is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,-4)</annotation></semantics></math>. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>3</mn><mo>=</mo><mi>±</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x-3=\pm2</annotation></semantics></math>, so the graph crosses at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=5</annotation></semantics></math>. The lowest point lies halfway between them.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="steady-percentage-loss">4 · Steady percentage loss</h4>
+<p>A quantity starts at 100 and loses 10% of its current value every hour. How much is left after 3 hours? When does half remain?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Each hour multiplies the value by 0.9. After 3 hours, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>72.9</mn></mrow><annotation encoding="application/x-tex">100(0.9)^3=72.9</annotation></semantics></math> is left. Half remains when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.9</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">(0.9)^t=0.5</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo>ln</mo><mn>0.5</mn><mi>/</mi><mo>ln</mo><mn>0.9</mn><mo>≈</mo><mn>6.58</mn></mrow><annotation encoding="application/x-tex">t=\ln0.5/\ln0.9\approx6.58</annotation></semantics></math> hours. Subtracting 10 every hour would wrongly give 5 hours.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="moving-a-peak">5 · Moving a peak</h4>
+<p>The graph of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> has its highest point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>. Where is the highest point of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=3f(x-2)-1</annotation></semantics></math>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The graph moves right by 2, its heights triple, and then it moves down by 1. The highest point is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math> with height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3(1)-1=2</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="even-odd-or-neither">6 · Even, odd, or neither</h4>
+<p>Classify <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^4-2x^2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^3+x</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2+x</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>. The first is unchanged, so it is even. The second changes sign, so it is odd. The third becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2-x</annotation></semantics></math>, which is neither the original nor its negative.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="joining-two-pieces">7 · Joining two pieces</h4>
+<p>Find the constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> that makes this function continuous.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>c</mi><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>x</mi><mo>&gt;</mo><mn>2</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+f(x)=\begin{cases}x^2, &amp; 0\leq x\leq2\\ cx+1, &amp; x&gt;2\end{cases}
+</annotation></semantics></math></p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math> the first piece gives 4. The second approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2c+1</annotation></semantics></math>. Setting them equal gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">c=1.5</annotation></semantics></math>. The graph has a corner there, but no jump.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-vibrating-platform">8 · A vibrating platform</h4>
+<p>A platform vibrates with position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>π</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=5\cos(4\pi t)</annotation></semantics></math>, in millimeters with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> in seconds. Find its amplitude, period, and frequency. Where is it at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">t=0.125</annotation></semantics></math>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The amplitude is 5 mm. One cycle needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>π</mi><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">4\pi T=2\pi</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0.5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">T=0.5\,\mathrm s</annotation></semantics></math> and the frequency is 2 hertz. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">t=0.125</annotation></semantics></math> the input is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pi/2</annotation></semantics></math> and the cosine is zero. The platform is passing through its middle position.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="reading-a-trip">9 · Reading a trip</h4>
+<p>A bicycle speeds up steadily from rest to 12 m/s in 4 s, holds that velocity for 5 s, and brakes steadily to rest in 2 s. Sketch velocity against time. Find the acceleration in each part and the total distance. Recall that acceleration is the slope of this graph and distance is the area under it.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The slopes are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">12/4=3</annotation></semantics></math>, 0, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>12</mn><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-12/2=-6</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{m/s^2}</annotation></semantics></math>. The areas are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">\tfrac12(4)(12)=24</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">5(12)=60</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\tfrac12(2)(12)=12</annotation></semantics></math> meters. The total is 96 m.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="gravel-in-the-middle">10 · Gravel in the middle</h4>
+<p>A plank is 6 m long. Gravel with a load of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{kN/m}</annotation></semantics></math> covers it from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x=5</annotation></semantics></math> in meters. Write the total load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x)</annotation></semantics></math> to the left of a cut at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. Check that the pieces meet.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>There is no gravel to the left of a cut before 2 m. Within the gravel, the covered length to the left is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x-2</annotation></semantics></math>. Past the gravel, the total is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">3(3)=9</annotation></semantics></math> kilonewtons.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>2</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>9</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>5</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>6</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+W(x)=\begin{cases}0, &amp; 0\leq x\leq2\\ 3(x-2), &amp; 2&lt;x\leq5\\ 9, &amp; 5&lt;x\leq6\end{cases}
+</annotation></semantics></math></p>
+<p>At 2 m both formulas give 0. At 5 m both give 9.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="between-and-beyond-the-data">11 · Between and beyond the data</h4>
+<p>The water in an 80 cm deep tank is 42 cm deep after 10 minutes and 57 cm deep after 15 minutes. Estimate the depth after 12 minutes. What does the same line predict after 30 minutes, and should you believe it?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The slope is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">15/5=3</annotation></semantics></math> centimeters per minute. After 12 minutes the estimate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42</mn><mo>+</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">42+3(2)=48</annotation></semantics></math> centimeters. After 30 minutes the line predicts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>57</mn><mo>+</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">57+3(15)=102</annotation></semantics></math> centimeters, which is deeper than the tank. The water would have overflowed, so the extrapolation fails.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-slack-rope">12 · A slack rope</h4>
+<p>A rope is 5.00 m long when it just becomes straight. A shorter distance between its ends leaves it slack, and it does not pull at all. Beyond 5.00 m it pulls with 40 N for every centimeter of stretch. Write the pull <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> as a function of the distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> between its ends in meters. Find the pull at 5.02 m. Is the function continuous? Can you find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Forty newtons per centimeter is 4000 newtons per meter. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> in newtons,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>≤</mo><mi>L</mi><mo>≤</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>4000</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>L</mi><mo>&gt;</mo><mn>5</mn></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+T(L)=\begin{cases}0, &amp; 0\leq L\leq5\\ 4000(L-5), &amp; L&gt;5\end{cases}
+</annotation></semantics></math></p>
+<p>At 5.02 m the pull is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4000</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.02</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">4000(0.02)=80</annotation></semantics></math> newtons. Both pieces give zero at 5 m, so the function is continuous and has a corner. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T&gt;0</annotation></semantics></math> you can find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math> you cannot, because every slack position gives the same pull.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="challenge-a-ball-thrown-from-a-roof">13 · Challenge · A ball thrown from a roof</h4>
+<p>A ball leaves a roof and moves with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">x=4t</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>15</mn><mo>+</mo><mn>10</mn><mi>t</mi><mo>−</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=15+10t-5t^2</annotation></semantics></math>, in meters and seconds. When and where does it land on the ground, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>? What is its greatest height? Eliminate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to find the path and check the landing point.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t^2-2t-3=0</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">t=-1</annotation></semantics></math>. The ball lands at 3 s, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>12</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">x=12\,\mathrm m</annotation></semantics></math>. Completing the square gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>20</mn><mo>−</mo><mn>5</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=20-5(t-1)^2</annotation></semantics></math>, so the greatest height is 20 m at 1 s. Substituting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>x</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">t=x/4</annotation></semantics></math> gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>15</mn><mo>+</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>16</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y=15+\frac{5x}{2}-\frac{5x^2}{16}.
+</annotation></semantics></math></p>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">x=12</annotation></semantics></math> this is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>+</mo><mn>30</mn><mo>−</mo><mn>45</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">15+30-45=0</annotation></semantics></math>, as expected.</p>
+</details>
+</div>
+<div class="note">
+<p><strong>Before you use a formula</strong>, ask what goes in, what comes out, and where the formula stops being valid. Before you use a graph, ask what its height, slope, and area mean, and let the units answer. In Chapter 8 we will find the slope of a curve at a single point, where a straight-line slope no longer applies.</p>
+</div>
 </article></main><footer><a href="ch06.html">← Chapter 6</a><a href="contents.html#ch7">Contents</a><a href="ch08.html">Chapter 8 →</a></footer>
 
 

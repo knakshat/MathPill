@@ -12,8 +12,8 @@ A short engineering math primer by Kalyana B. Nakshatrala, University of Houston
 | Searchable contents | `contents.qmd` | Published |
 | Philosophy and readiness map | `philosophy.qmd`, `readiness.qmd` | Published |
 | Course guides for ENGR 2301, MECE 3336, and CIVE 2332 | `statics.qmd`, `dynamics.qmd`, `solids.qmd` | Published |
-| Chapters 1–6 | `ch01.qmd` to `ch06.qmd` | Published |
-| Chapters 7–11 | `ch07.qmd` to `ch11.qmd` | Outlines |
+| Chapters 1–7 | `ch01.qmd` to `ch07.qmd` | Published |
+| Chapters 8–11 | `ch08.qmd` to `ch11.qmd` | Outlines |
 
 ## Build the site
 
