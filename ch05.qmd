@@ -42,11 +42,17 @@ A wrench extends 0.30 m to the right of a bolt. You pull on its end with a force
 
 Take $x$ to the right, $y$ upward, and $z$ out of the page. We will use two products of vectors to answer the questions. The dot product measures alignment. The cross product measures oriented area. In mechanics, the distinction often comes down to **which direction matters**.
 
+::: {.note}
+**Before you begin.** You need vector components and unit vectors ([Section 4.2](ch04.html#s4-2) and [Section 4.3](ch04.html#s4-3)) and the law of cosines ([Section 3.2](ch03.html#s3-2)). You do not need a mechanics course. Work, power, and moment are explained when they appear.
+
+**Choose your path.** Before Statics, read the whole chapter, although Section 5.3.2 can wait. Before Dynamics, read Sections 5.1 and 5.2. Before Mechanics of Solids, Section 5.1 is enough to begin.
+:::
+
 ## 5.1 Projections and angles {#s5-1}
 
 ### 5.1.1 Dot product {#s5-1-1}
 
-Suppose a cart moves 4 m along a horizontal track. A constant 50 N force pulls it at $60^\circ$ above the track. Only the horizontal component of this force acts along the displacement. The work done by the pull is $(50\cos60^\circ)(4)=100\,\mathrm J$. The track guides the motion, so the upward component has no displacement along which to do work.
+Suppose a cart moves 4 m along a horizontal track. A constant 50 N force pulls it at $60^\circ$ above the track. Only the horizontal component of this force acts along the displacement. **Work** is the energy that a force transfers as something moves. It equals the part of the force along the motion times the distance. Here it is $(50\cos60^\circ)(4)=100\,\mathrm J$. One joule, $\mathrm J$, is one newton meter. The track guides the motion, so the upward component has no displacement along which to do work.
 
 ::: {.concept}
 For two nonzero vectors $\mathbf a$ and $\mathbf b$ separated by the angle $\theta$ between 0 and $\pi$, the **dot product** is the scalar
@@ -85,7 +91,7 @@ $$
 The horizontal contribution is $+12\,\mathrm J$, and the vertical contribution is $-24\,\mathrm J$. This particular force removes mechanical energy from the moving particle. Other forces may also do work.
 
 ::: {.mechanics}
-**Work and power.** For a constant force, work is $W=\mathbf F\cdot\Delta\mathbf r$. Instantaneous power is $\mathcal P=\mathbf F\cdot\mathbf v$, where $\mathbf v$ is the velocity of the point where the force acts. If the wrench and its point of application remain motionless, the applied force delivers zero mechanical power to the wrench, even if holding it takes effort.
+**Work and power.** For a constant force, work is $W=\mathbf F\cdot\Delta\mathbf r$. **Power** is the rate at which a force does work, measured in watts, $\mathrm W$. At any instant it is $\mathcal P=\mathbf F\cdot\mathbf v$, where $\mathbf v$ is the velocity of the point where the force acts. If the wrench and its point of application remain motionless, the applied force delivers zero mechanical power to the wrench, even if holding it takes effort.
 :::
 
 ### 5.1.2 Angle between two vectors {#s5-1-2}
@@ -113,7 +119,7 @@ For $\mathbf a=(2,1,2)$ and $\mathbf b=(1,-2,2)$, the component products sum to 
 
 ### 5.1.3 Scalar and vector projections {#s5-1-3}
 
-Imagine measuring the force in a brace along its axis. First decide which end of the brace defines the positive direction. If a nonzero vector $\mathbf b$ runs along it, use the unit vector $\mathbf n=\mathbf b/\|\mathbf b\|$.
+A **brace** is a slanted bar that stiffens a frame. A force acts at its end. How much of that force points along the brace? First decide which end of the brace defines the positive direction. If a nonzero vector $\mathbf b$ runs along it, use the unit vector $\mathbf n=\mathbf b/\|\mathbf b\|$.
 
 ::: {.concept}
 The **scalar projection** of $\mathbf a$ along $\mathbf n$ is a signed number.
@@ -141,7 +147,7 @@ $$
 \mathbf F_{\parallel}=(1.2,1.6)\,\mathrm{kN}.
 $$
 
-Reversing the reference direction changes the signed answer to $-2\,\mathrm{kN}$. It also reverses the unit vector, so the projected vector remains unchanged. This calculation resolves a given force. Determining the actual internal force in a brace requires the equilibrium of the joint and the rest of its connections.
+Reversing the reference direction changes the signed answer to $-2\,\mathrm{kN}$. It also reverses the unit vector, so the projected vector remains unchanged. This calculation resolves a given force. Finding the force that a brace actually carries takes more information. In Statics you will balance all the forces where the parts meet.
 
 ::: {.mistake}
 **Dotting with an unnormalized direction.** Here $\mathbf F\cdot(3,4)\,\mathrm m$ has units of force times length. Divide by the brace length to obtain a force component. Doubling the length of the reference arrow must leave that component unchanged.
@@ -193,14 +199,14 @@ At $60^\circ$ and $120^\circ$ the vertical components agree. The horizontal proj
 :::
 
 ::: {.mechanics}
-**Traction on a surface.** Let $\mathbf t$ be the force per unit area acting on a plane with unit normal $\mathbf n$. The normal stress is $\sigma_n=\mathbf t\cdot\mathbf n$. Subtracting $\sigma_n\mathbf n$ from $\mathbf t$ leaves the shear traction in the plane. In three dimensions that plane contains two independent tangential directions.
+**Force on a surface.** Imagine a flat cut through a loaded part. Let $\mathbf t$ be the force per unit area on the cut, called the **traction**. Let $\mathbf n$ be the unit vector perpendicular to the cut, called its **unit normal**. The dot product $\sigma_n=\mathbf t\cdot\mathbf n$ is the **normal stress**, the part that pulls straight out of the cut. Subtract $\sigma_n\mathbf n$ from $\mathbf t$, and what remains lies in the cut. This sideways part is the **shear traction**. You will use both parts in Mechanics of Solids.
 :::
 
 ## 5.2 Oriented area and moments {#s5-2}
 
 ### 5.2.1 Cross product {#s5-2-1}
 
-A force applied along the wrench handle has a large component along the handle but produces no turning effect about the bolt. A second vector product captures the part that the dot product with the handle misses.
+A force applied along the wrench handle has a large component along the handle but produces no turning effect about the bolt. As in Section 2.3.1, we call the turning effect of a force its **moment**. A second vector product captures the part that the dot product with the handle misses.
 
 ::: {.concept}
 In three-dimensional space, the **cross product** $\mathbf a\times\mathbf b$ is a vector perpendicular to both factors when they are nonparallel. Its magnitude is
@@ -269,7 +275,7 @@ $$
 M_z=xF_y-yF_x.
 $$
 
-Here $M_z=0.30(50)\sin60^\circ\approx12.99\,\mathrm{N\,m}$. The positive sign means counterclockwise as viewed from positive $z$. The axial component of 25 N contributes no moment because its line of action passes through O.
+Here $M_z=0.30(50)\sin60^\circ\approx12.99\,\mathrm{N\,m}$. The positive sign means counterclockwise as viewed from positive $z$. The 25 N part along the handle contributes no moment because its line of action passes through O.
 
 ```{=html}
 <div class="lab" id="wrench">
@@ -319,7 +325,7 @@ $$
 S=\mathbf a\cdot(\mathbf b\times\mathbf c).
 $$
 
-For three edge vectors with a common tail, $|S|$ is the volume of the parallelepiped they span. The sign records the orientation of the ordered triple. The volume vanishes exactly when the three vectors are linearly dependent.
+For three edge vectors with a common tail, $|S|$ is the volume of the slanted box, or **parallelepiped**, that they span. The sign records the orientation of the ordered triple. The volume vanishes exactly when the three vectors lie in one plane.
 :::
 
 For a nondegenerate base, let $\mathbf n$ be the unit vector along $\mathbf b\times\mathbf c$. The signed height is $\mathbf a\cdot\mathbf n$. Multiplying it by the base area $\|\mathbf b\times\mathbf c\|$ gives $S$. Sliding the top face parallel to the base changes the slant of the third edge but preserves the volume.
@@ -525,7 +531,7 @@ The unit direction is $(4,-3)/5$. The scalar projection is $(-24-24)/5=-9.6\,\ma
 ::: {.test-yourself}
 #### 3 · Normal and shear traction
 
-A traction is $\mathbf t=(3,4,12)\,\mathrm{MPa}$ on a plane with outward unit normal $(0,0,1)$. Find the normal stress, shear traction vector, and shear magnitude.
+The traction on a flat cut, its force per unit area, is $\mathbf t=(3,4,12)\,\mathrm{MPa}$. The unit normal of the cut is $(0,0,1)$. Find the normal stress, the shear traction vector, and the magnitude of the shear traction.
 
 <details>
 <summary>Show solution</summary>

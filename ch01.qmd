@@ -25,7 +25,7 @@ article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia
 <div class="jump"><a href="#s1-1">1.1 Quantities</a><a href="#s1-2">1.2 Magnitude</a><a href="#s1-3">1.3 Units</a><a href="#s1-4">1.4 Checks</a><a href="#practice">Practice ↓</a></div>
 ```
 
-Two students calculate the average tensile stress in the same bar. One reports **100 kPa** and the other **100 MPa**. Both show the same arithmetic on their calculators, $20/200=0.1$. How can their answers differ by a factor of a thousand?
+Two students calculate the **stress** in the same bar. Stress is the pull on the bar divided by the area that carries it. One reports **100 kPa** and the other **100 MPa**. Both show $20/200=0.1$ on their calculators. **How can two students do the same arithmetic and get answers that differ by a factor of a thousand?**
 
 ```{=html}
 <figure>
@@ -33,14 +33,14 @@ Two students calculate the average tensile stress in the same bar. One reports *
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bd4b20"/></marker></defs>
 <g stroke="#16384c" stroke-width="2"><path fill="#c4e2d9" d="M111 93H347V151H111Z"/><path fill="#e1f3ec" d="M111 93L138 67H374L347 93Z"/><path fill="#77b7aa" d="M347 93L374 67V125L347 151Z"/><path d="M228 151V93L255 67" fill="none" stroke-dasharray="6 4"/><path d="M477 80H597V140H477Z" fill="#c4e2d9"/><path d="M477 152V169M597 152V169M477 161H597M605 80H617M611 80V140M605 140H617" fill="none" stroke-width="1"/></g>
 <g stroke="#bd4b20" stroke-width="4" marker-end="url(#tip)"><path d="M123 109H15"/><path d="M360 109H456"/></g>
-<g font-family="Arial" font-size="19" text-anchor="middle" fill="#16384c"><text x="62" y="92">20 kN</text><text x="413" y="92">20 kN</text><text x="228" y="181">Axial load</text><text x="537" y="41">End view</text><text x="537" y="188">20 mm</text><text x="537" y="117">10 mm ↕</text></g></svg>
+<g font-family="Arial" font-size="19" text-anchor="middle" fill="#16384c"><text x="62" y="92">20 kN</text><text x="413" y="92">20 kN</text><text x="172" y="181">Pulled at both ends</text><text x="537" y="41">End view</text><text x="537" y="188">20 mm</text><text x="537" y="117">10 mm ↕</text></g></svg>
 <figcaption>Figure 1.1 The dashed line marks a cut across the bar. The end view shows the area through which the force is transmitted.</figcaption>
 </figure>
 ```
 
-Imagine cutting the bar at the dashed line. To keep the left piece in equilibrium, the right piece must pull on it with a force of $20\,\mathrm{kN}$. The forces at the two ends balance each other. We use the magnitude of **one** of them to calculate the average stress across the cut.
+Imagine cutting the bar at the dashed line. The bar is at rest, so the forces on each piece must cancel. To hold the left piece in place, the right piece must pull on it with a force of $20\,\mathrm{kN}$. The forces at the two ends balance each other. We use the magnitude of **one** of them to calculate the average stress across the cut. Stress that comes from a pull is called **tensile**.
 
-The area is $200\,\mathrm{mm}^2$. Divide the force by this area, keeping the units attached.
+The area $A$ is $200\,\mathrm{mm}^2$. Divide the force $P$ by this area, keeping the units attached.
 
 $$
 \sigma_{\mathrm{avg}}=\frac{P}{A}
@@ -49,6 +49,12 @@ $$
 $$
 
 Which student is right? Keep that question in mind as you work through the chapter. By the end, you should be able to predict how the answer changes with the dimensions of the bar, convert the result into several units, and check its magnitude independently.
+
+::: {.note}
+**Before you begin.** You need the arithmetic, fractions, and powers from high school. You do not need a mechanics course. When a physical word first appears, we explain it.
+
+**Choose your path.** This chapter matters equally for all three courses. If you are short of time, begin with [Section 1.3](ch01.html#s1-3) on units and [Section 1.4](ch01.html#s1-4) on checking a result.
+:::
 
 ## 1.1 Quantities and scale {#s1-1}
 
@@ -70,7 +76,7 @@ The absolute value $|x|$ measures distance from zero. Reversing the coordinate a
 **Try a different trip.** The cart goes from $-3$ to $4$ and then back to $2$, with all coordinates in meters. Its displacement is still $5\,\mathrm{m}$. Its travel distance is $|4-(-3)|+|2-4|=9\,\mathrm{m}$.
 :::
 
-Three familiar properties explain why we can rearrange sums of signed force components. For compatible quantities, the **commutative** law lets us change the order, $a+b=b+a$. The **associative** law lets us regroup, $(a+b)+c=a+(b+c)$. The **distributive** law lets us collect terms with a common factor, $ka+kb=k(a+b)$. Subtraction depends on order. Reversing the order in $x_2-x_1$ reverses the physical meaning.
+Three familiar properties explain why we can rearrange sums of signed quantities, such as forces to the left and to the right. For compatible quantities, the **commutative** law lets us change the order, $a+b=b+a$. The **associative** law lets us regroup, $(a+b)+c=a+(b+c)$. The **distributive** law lets us collect terms with a common factor, $ka+kb=k(a+b)$. Subtraction depends on order. Reversing the order in $x_2-x_1$ reverses the physical meaning.
 
 One further restriction matters throughout mechanics. Division by zero is undefined. The expression $P/A$ requires a positive area for the bar to have a physical cross section.
 
@@ -80,9 +86,9 @@ A fraction can describe a share of a whole. A ratio compares two quantities. A p
 
 #### Worked example · Sharing a load
 
-Two vertical cables together support a stationary $15\,\mathrm{kN}$ load. The measured tensions are in the ratio $T_A:T_B=2:3$. What fraction of the total does cable A carry?
+Two vertical cables together support a stationary $15\,\mathrm{kN}$ load. The **tension** in a cable is how hard it pulls. The measured tensions are in the ratio $T_A:T_B=2:3$. What fraction of the total does cable A carry?
 
-There are five equal shares. Cable A carries two of them. More formally, let $T_A=2q$ and $T_B=3q$. Vertical equilibrium gives $5q=15\,\mathrm{kN}$. Thus
+There are five equal shares. Cable A carries two of them. More formally, let $T_A=2q$ and $T_B=3q$. The load is at rest, so the two upward pulls add up to it, and $5q=15\,\mathrm{kN}$. Thus
 
 $$
 T_A=6\,\mathrm{kN},\qquad T_B=9\,\mathrm{kN}.
@@ -90,7 +96,7 @@ $$
 
 Check both pieces of information. The forces sum to $15\,\mathrm{kN}$, and their ratio is $6/9=2/3$. Cable A carries $2/5$ of the total even though it carries $2/3$ as much as cable B.
 
-A ratio of like quantities is dimensionless. Convert to common units first. For example, the average axial strain of a $2\,\mathrm{m}$ rod that elongates by $1\,\mathrm{mm}$ is
+A ratio of like quantities is dimensionless. Convert to common units first. For example, the **strain** of a rod is its change in length divided by its original length. For a $2\,\mathrm{m}$ rod that becomes $1\,\mathrm{mm}$ longer, the average strain is
 
 $$
 \varepsilon=\frac{\Delta L}{L_0}=\frac{1\,\mathrm{mm}}{2000\,\mathrm{mm}}
@@ -141,7 +147,7 @@ controls.forEach(e=>e.oninput=draw);by('reset').onclick=()=>{controls.forEach(e=
 ```
 
 ::: {.mechanics}
-**A second application.** For a linear spring, the magnitude of the applied force in static equilibrium is $F=k\delta$, where $k$ is the stiffness and $\delta$ is the extension. A spring that extends $4\,\mathrm{mm}$ under $120\,\mathrm{N}$ has stiffness $30\,\mathrm{N/mm}$. Doubling the force doubles the extension only while the spring remains in the same linear regime.
+**A second application.** To hold a linear spring at rest in a stretched position, you need a force $F=k\delta$. Here $k$ is the **stiffness** and $\delta$ is the extension, the amount by which the spring has stretched. A spring that extends $4\,\mathrm{mm}$ under $120\,\mathrm{N}$ has stiffness $30\,\mathrm{N/mm}$. Doubling the force doubles the extension only while the spring keeps following this straight-line rule.
 :::
 
 ## 1.2 Describing magnitude {#s1-2}
@@ -238,10 +244,10 @@ Could dimensional reasoning alone supply the factor $1/2$? Any pure number would
 
 #### Using dimensions to predict a relationship
 
-A mass $m$ oscillates on an ideal linear spring of stiffness $k$. Suppose its period $\tau$ depends only on $m$ and $k$. Since $[k]=\mathsf M\mathsf T^{-2}$, the ratio $m/k$ has dimensions of time squared. The only time scale we can form from them is
+A mass $m$ oscillates on an ideal linear spring of stiffness $k$. Its **period** is the time for one full back-and-forth motion. Suppose the period depends only on $m$ and $k$. Since $[k]=\mathsf M\mathsf T^{-2}$, the ratio $m/k$ has dimensions of time squared. The only time scale we can form from them is
 
 $$
-\tau=C\sqrt{\frac{m}{k}},
+\text{period}=C\sqrt{\frac{m}{k}},
 $$
 
 where $C$ is dimensionless. You can already predict that quadrupling the mass doubles the period. Determining $C$ requires more information about the motion.
@@ -341,7 +347,7 @@ The calculated stress is about $1.97\%$ too low. The sign makes physical sense. 
 
 
 ::: {.mistake}
-**Dividing by a zero reference.** The net force on a body in equilibrium should be zero. A computed residual of $0.2\,\mathrm{N}$ cannot be assigned a percentage error relative to zero. Report the residual itself. If the applied force scale is $1000\,\mathrm{N}$, the residual is $0.02\%$ of that scale. Name the scale explicitly.
+**Dividing by a zero reference.** The forces on an object at rest should add up to zero. A computed residual of $0.2\,\mathrm{N}$ cannot be assigned a percentage error relative to zero. Report the residual itself. If the applied force scale is $1000\,\mathrm{N}$, the residual is $0.02\%$ of that scale. Name the scale explicitly.
 :::
 
 
@@ -362,9 +368,9 @@ Using the stated dimensions and $g=9.81\,\mathrm{m/s^2}$ gives approximately $9.
 
 #### Three questions to carry into mechanics
 
-- **Statics.** If a centered vertical load is supported symmetrically by two vertical reactions, do they have equal magnitudes and sum to the load?
-- **Dynamics.** If the net force stays fixed and the mass doubles, does the predicted acceleration halve?
-- **Mechanics of solids.** If a bar carries the same axial force through a smaller cross section, does its average stress increase?
+- **Statics.** A load sits at the middle of a beam that rests on a support at each end. Do the two supports push up equally, and do their pushes add up to the load?
+- **Dynamics.** If the total force on an object stays fixed and its mass doubles, does the predicted acceleration halve?
+- **Mechanics of solids.** If a bar carries the same pull through a smaller cross section, does its average stress increase?
 
 A calculation can pass all three kinds of checks and still rest on a poor model. For instance, $P/A$ gives the average stress over the chosen section. It cannot reveal how high the local stress rises near a hole.
 
@@ -389,7 +395,7 @@ The displacement is $(1-4)\,\mathrm{m}=-3\,\mathrm{m}$. The two legs have length
 ::: {.test-yourself}
 #### 2 · Support reactions
 
-Two upward reactions are in the ratio $3:5$. They balance a downward force of $32\,\mathrm{kN}$. Determine the two reactions.
+Two supports push up on a beam. Their pushes, called **reactions**, are in the ratio $3:5$. Together they balance a downward force of $32\,\mathrm{kN}$. Find the two reactions.
 
 <details>
 <summary>Show solution</summary>
@@ -403,7 +409,7 @@ Each of eight equal shares is $4\,\mathrm{kN}$. The reactions are $12\,\mathrm{k
 ::: {.test-yourself}
 #### 3 · Scaling a circular bar
 
-The axial load triples and the diameter doubles. What happens to the average normal stress?
+The pull on a round bar triples and its diameter doubles. What happens to the average stress?
 
 <details>
 <summary>Show solution</summary>
@@ -431,7 +437,7 @@ The product is $0.00630\,\mathrm{m^2}$. The second measurement has two significa
 ::: {.test-yourself}
 #### 5 · A proposed period
 
-A student proposes $\tau=2\pi\sqrt{g/L}$ for the period of a pendulum of length $L$. What does a dimensional check reveal?
+A student proposes $2\pi\sqrt{g/L}$ for the period of a pendulum of length $L$. What does a dimensional check reveal?
 
 <details>
 <summary>Show solution</summary>
@@ -445,7 +451,7 @@ The square root has dimension $\mathsf T^{-1}$. Interchanging $L$ and $g$ gives 
 ::: {.test-yourself}
 #### 6 · US customary units
 
-A member carries $12\,\mathrm{kip}$ over $3.0\,\mathrm{in^2}$. Express the average stress in ksi and psi. Use $1\,\mathrm{kip}=1000\,\mathrm{lbf}$.
+A bar carries a pull of $12\,\mathrm{kip}$ over $3.0\,\mathrm{in^2}$. Express the average stress in ksi, which is kips per square inch, and in psi, which is pounds per square inch. Use $1\,\mathrm{kip}=1000\,\mathrm{lbf}$.
 
 <details>
 <summary>Show solution</summary>

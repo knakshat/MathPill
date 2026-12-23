@@ -370,7 +370,11 @@ Its length is $\sqrt{36+9+36}=9$ meters.
 **Solve.** Multiply the unit direction by the pull.
 
 $$
-\mathbf F=\frac{1.8}{9}(-6,-3,6)=(-1.2,\,-0.6,\,1.2)\,\mathrm{kN}
+\mathbf F=\frac{1.8}{9}(-6,-3,6)\,\mathrm{kN}
+$$
+
+$$
+\mathbf F=(-1.2,\,-0.6,\,1.2)\,\mathrm{kN}
 $$
 
 The upward part is 1.2 kN. The sideways part has size $\sqrt{1.2^2+0.6^2}\approx1.34$ kilonewtons.

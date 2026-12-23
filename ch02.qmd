@@ -26,7 +26,7 @@ article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia
 <div class="jump"><a href="#s2-1">2.1 Expressions</a><a href="#s2-2">2.2 Equations</a><a href="#s2-3">2.3 Several quantities</a><a href="#s2-4">2.4 Engineering formulas</a><a href="#practice">Practice ↓</a></div>
 ```
 
-**If you double the cross-sectional area of a member, can it carry twice the load?** Think back to the stretched bar in Chapter 1. Its average tensile stress was $\sigma=P/A$. If the stress is to stay the same, doubling the area does allow twice the tensile force. But what if the bar is only one of two members supporting a platform?
+Think back to the stretched bar in Chapter 1. Its average stress was $\sigma=P/A$. At the same stress, a bar with twice the area can take twice the pull. Now let the bar be one of two rods that hold up a platform. **If you double the area of one rod, can the platform carry twice the load?**
 
 ```{=html}
 <figure>
@@ -38,9 +38,15 @@ article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia
 <figcaption>Figure 2.1 Two vertical rods support a platform. The load is closer to A. Which rod would you enlarge first?</figcaption></figure>
 ```
 
-Assume the platform is rigid, its own weight is negligible, and the rods remain vertical. Each rod can initially carry $12\,\mathrm{kN}$ in tension. We will find the largest permitted load $P$ under these assumptions and then see what happens when we enlarge just one rod.
+Assume that the platform is rigid, which means that it does not bend. Neglect its own weight, and let the rods stay vertical. A pull along a rod is called **tension**. At first, each rod can carry a tension of $12\,\mathrm{kN}$. We will find the largest permitted load $P$ under these assumptions and then see what happens when we enlarge just one rod.
 
 Along the way, we will practice three decisions that arise whenever we use algebra in mechanics. Which quantities are unknown? Which operations preserve the solutions? Which mathematical answers make sense in the physical problem?
+
+::: {.note}
+**Before you begin.** You need units and ratios ([Section 1.1](ch01.html#s1-1) and [Section 1.3](ch01.html#s1-3)) and the algebra you learned in high school. You do not need a mechanics course. The two physical rules we use, balancing forces and balancing turning effects, are explained in [Section 2.3](ch02.html#s2-3).
+
+**Choose your path.** Section 2.1 is a quick review for everyone. Before Statics or Dynamics, concentrate on Sections 2.2 and 2.3. Before Mechanics of Solids, read the whole chapter, especially Section 2.4.
+:::
 
 ## 2.1 Working with expressions {#s2-1}
 
@@ -60,7 +66,7 @@ The minus sign multiplies **both** terms inside the parentheses. To check the ex
 
 #### Worked example · Two springs on a slider
 
-Two springs pull a slider back toward the same reference position. For a positive displacement $u$, the total restoring force is
+Two springs pull a slider back toward the same reference position. The force that pulls it back is called the **restoring force**. For a positive displacement $u$, the total restoring force is
 
 $$
 F_s=-k_1u-k_2u=-(k_1+k_2)u.
@@ -257,7 +263,7 @@ This is a bound on the force **in the rod**. We still need to relate that force 
 
 ### 2.3.1 Simultaneous equations {#s2-3-1}
 
-Return to the platform in Figure 2.1. Let $R_A$ and $R_B$ denote the upward forces exerted by the rods. Suppose first that the downward load is $P=18\,\mathrm{kN}$. Vertical force balance gives
+Return to the platform in Figure 2.1. Let $R_A$ and $R_B$ denote the upward forces exerted by the rods. Forces from supports like these are called **reactions**. Suppose first that the downward load is $P=18\,\mathrm{kN}$. The platform is at rest, so the upward forces must add up to the load.
 
 $$
 R_A+R_B=18\,\mathrm{kN}.
@@ -338,7 +344,7 @@ el('pt').setAttribute('x',z);el('pt').textContent=p+' kN';
 el('caps').textContent='Rod limits  ·  A '+c+' kN   /   B 12 kN';
 el('out').textContent='Maximum load ≈ '+num(limit)+' kN';
 let over=[a>c+1e-8?'A':'',b>12+1e-8?'B':''].filter(Boolean);
-el('state').textContent=(Math.abs(ca-cb)<1e-8?'Both rods govern.':'Rod '+(ca<cb?'A':'B')+' governs.')+' '+(over.length?'Limit exceeded at '+over.join(' and ')+'.':Math.abs(p-limit)<1e-8?'At the limit.':'Within both limits.');
+el('state').textContent=(Math.abs(ca-cb)<1e-8?'Both rods set this maximum.':'Rod '+(ca<cb?'A':'B')+' sets this maximum.')+' '+(over.length?'Limit exceeded at '+over.join(' and ')+'.':Math.abs(p-limit)<1e-8?'At the limit.':'Within both limits.');
 el('state').style.color=over.length?'#a13213':'#15374c';
 }
 for(const id of ['x','f','double'])el(id).oninput=draw;
@@ -347,7 +353,7 @@ el('reset').onclick=()=>{el('x').value=2;el('f').value=18;el('double').checked=f
 </script>
 ```
 
-The upward arrows represent forces on the platform. The calculation assumes a static load at each position. The sliders vary the position and magnitude independently. The displayed maximum follows from the two rod limits.
+The upward arrows represent forces on the platform. The calculation assumes that the load is at rest at each position. The sliders vary the position and magnitude independently. The displayed maximum follows from the two rod limits.
 
 To recover the permitted interval algebraically, use $x$ in meters and reactions in kilonewtons. The condition at B gives $3x\leq12$, so $x\leq4$. At A, $18-3x\leq12$ gives $x\geq2$. Both must hold. The permitted interval is therefore **2 m through 4 m**, including the endpoints.
 
@@ -357,7 +363,7 @@ To recover the permitted interval algebraically, use $x$ in meters and reactions
 
 The same equation can answer different questions. Start by identifying the unknown and isolating the term that contains it.
 
-For a straight, uniform, linearly elastic rod in axial tension, the small extension $\delta$ is related to the axial force $T$, original length $\ell$, area $A$, and Young's modulus $E$ by
+Pull on a straight, uniform rod along its length. As long as the stretch stays proportional to the pull, the small extension $\delta$ depends on the tension $T$, the original length $\ell$, the area $A$, and a number $E$ that measures how stiff the material is. This number is called **Young's modulus**.
 
 $$
 \delta=\frac{T\ell}{AE}.
@@ -381,7 +387,7 @@ The area has a **lower** bound. Increasing it reduces the extension. That observ
 
 ### 2.4.2 Dependence on parameters {#s2-4-2}
 
-Let $C_A$ and $C_B$ denote the tensile capacities of the platform rods. When the load lies strictly between them, each reaction must satisfy its own inequality.
+Let $C_A$ and $C_B$ denote the **capacities** of the platform rods, the largest tensions they can carry. When the load lies strictly between them, each reaction must satisfy its own inequality.
 
 $$
 P\frac{L-x}{L}\leq C_A,\qquad
@@ -396,7 +402,7 @@ P_{\max}=\min\left(
 \right).
 $$
 
-At $x=0$ or $x=L$, avoid division by zero. The rod directly above the load's line of action carries the entire force, so the respective limits are $C_A$ and $C_B$.
+At $x=0$ or $x=L$, avoid division by zero. The rod directly above the load carries the entire force, so the respective limits are $C_A$ and $C_B$.
 
 #### Resolving the opening question
 
@@ -404,7 +410,7 @@ At $x=2\,\mathrm{m}$ on the $6\,\mathrm{m}$ span, A carries two thirds of the lo
 
 Assume the allowable tensile stress stays fixed as the cross section changes. Doubling a rod's area then doubles its capacity.
 
-| Change at the same load position | Maximum load | Governing rod |
+| Change at the same load position | Maximum load | Rod at its limit |
 |:--|--:|:--|
 | Original rods | 18 kN | A |
 | Double B only | 18 kN | A |
@@ -425,7 +431,7 @@ For $C_A=24\,\mathrm{kN}$ and $C_B=12\,\mathrm{kN}$, the position is $2\,\mathrm
 :::
 
 
-This idealized calculation considers axial stress only. A real platform can also be limited by bending, connections, deflection, or other behavior omitted from this model.
+This calculation considers only the tension in the rods. A real platform can also bend too much or fail where its parts are joined.
 
 ### 2.4.3 Symbolic versus numerical calculations {#s2-4-3}
 
@@ -547,7 +553,7 @@ Vertical balance gives $P=24\,\mathrm{kN}$. Moment balance about A gives $x=6(14
 ::: {.test-yourself}
 #### 8 · Two competing requirements
 
-A rod of length $1500\,\mathrm{mm}$ carries $24\,\mathrm{kN}$ in tension. Take $E=200\,000\,\mathrm{N/mm^2}$. The average tensile stress may not exceed $120\,\mathrm{MPa}$ and the extension may not exceed $0.60\,\mathrm{mm}$. Find the minimum area in this axial model.
+A rod of length $1500\,\mathrm{mm}$ carries $24\,\mathrm{kN}$ in tension. Take $E=200\,000\,\mathrm{N/mm^2}$. The average tensile stress may not exceed $120\,\mathrm{MPa}$ and the extension may not exceed $0.60\,\mathrm{mm}$. Find the smallest area that meets both limits.
 
 <details>
 <summary>Show solution</summary>
