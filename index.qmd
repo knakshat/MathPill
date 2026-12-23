@@ -14,7 +14,6 @@ format:
 @media(max-width:970px){.hero,.cards{grid-template-columns:1fr}nav{height:66px}nav a,nav button:not(.outline){display:none}nav .outline{margin:0;font-size:13px}h1{font-size:10vw}.hero{padding:36px 0 20px;gap:20px}article p{font-size:17px}article button.primary,article button.outline{padding:13px 12px;font-size:14px;gap:5px}h2{font-size:31px}footer{display:block;line-height:2}}
 @media(min-width:971px) and (max-width:1140px){nav a,nav button,nav .outline{margin-left:15px;font-size:14px}}
 .mobilelinks{display:none}
-article button.outline{margin-left:0}article button.primary{margin-left:10px}
 @media(max-width:970px){footer span,footer button{display:block}}
 .dedication{width:min(88%,1190px);margin:auto;padding:34px 0 8px;text-align:center;font:italic 23px/1.45 Georgia,serif;color:#2a4959}
 @media(max-width:970px){.mobilelinks{display:flex;width:88%;margin:0 auto 12px;justify-content:space-between;gap:6px;flex-wrap:wrap;font:bold 13px Arial}}
@@ -26,7 +25,7 @@ article button.outline{margin-left:0}article button.primary{margin-left:10px}
 <section class="hero"><article><small>An engineering math primer</small>
 <h1>Mathematics<br><em>Before Mechanics</em></h1>
 <p>You know the math. Learn when to use it, before your first mechanics course. Guess, move a slider, and see what a triangle, a slope, or an area can tell you.</p>
-<button class="outline" onclick="lesson(0)">Start reading</button><button class="primary" onclick="contents()">View contents <span>→</span></button>
+<button class="primary" onclick="contents()">View contents <span>→</span></button>
 </article>
 <figure>
 <svg viewBox="0 0 580 416" role="img" aria-label="Side view of a lattice crane with a suspended load and boom angle measured above horizontal">
@@ -73,7 +72,7 @@ $('.cards').innerHTML=data.map(([name,desc,,,,,,line,accent],i)=>'<a href="'+gui
 function show(title,body){$('#panel').innerHTML='<small>MathPill</small><h2>'+title+'</h2>'+body;$('dialog').showModal();$('dialog').scrollTop=0}
 function contents(){location.href='contents.html'}
 function lesson(i){let d=data[i];show(d[2],'<b>'+d[0]+'</b><p>'+d[3]+'</p><p>'+d[4]+'</p><details><summary>Try it yourself</summary>'+d[5]+'<details><summary>Show solution</summary>'+d[6]+'</details></details><button onclick="'+(i<2?'lesson('+(i+1)+')':'quiz()')+'">'+(i<2?'Next lesson':'Quick quiz')+' →</button>')}
-function quiz(){show('Quick quiz',data.map(d=>'<b>'+d[0]+'</b><p>'+d[5]+'</p><details><summary>Check your answer</summary><p>'+d[6]+'</p></details>').join(''))}
+function quiz(){show('Quick quiz',data.map(d=>'<b>'+d[0]+'</b><p>'+d[5]+'</p><details><summary>Check your answer</summary><p>'+d[6]+'</p></details>').join('')+'<p>Want a refresher?</p><button onclick="lesson(0)">Try a sample lesson →</button>')}
 function fromLink(){const h=location.hash;if(h!=='#about'&&h!=='#check')return;history.replaceState(null,'',location.pathname+location.search);if($('dialog').open)$('dialog').close();h==='#about'?about():quiz()}
 function about(){show('About MathPill','<p><b>Mathematics Before Mechanics</b> is a short primer for students who are about to take Statics, Dynamics, or Mechanics of Solids. It is written by Kalyana B. Nakshatrala for students in <b>Civil and Environmental Engineering</b> and <b>Mechanical and Aerospace Engineering</b>.</p><p>Many students meet a new difficulty in their first mechanics course. They have seen the mathematics before, but they are not sure which part of it a problem needs. MathPill reviews that mathematics beforehand and connects each idea to a physical question.</p><p>You do not need to have taken a mechanics course. The lessons explain physical ideas in plain words as they come up. Each of the eleven chapters has worked examples, common mistakes, experiments you can control, and exercises with solutions.</p><p>This educational tool is dedicated to the students of mechanics. It was developed using ChatGPT and Claude.</p><h3>Where to begin</h3><ul><li><a href="#courses" onclick="document.querySelector(\'dialog\').close()">Course guides</a> list the topics and sections for each course.</li><li><a href="readiness.html">What to review</a> shows which chapters matter most.</li><li><a href="contents.html">Contents</a> lets you search for a single topic.</li><li><a href="philosophy.html">Philosophy</a> explains how to study with MathPill.</li></ul><p>Short on time? Try the quick quiz and review only what you missed.</p><button onclick="quiz()">Quick quiz →</button>')}
 addEventListener('hashchange',fromLink);fromLink()
