@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,46 +17,526 @@ format:
 
 
 ```{=html}
-<article><small>Part I · Chapter 02</small><h1>Algebra and Equations</h1><p>How does the allowable load change when you double a member’s cross-sectional area?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Support reactions, equilibrium, and allowable loads</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part I · Chapter 02</small><h1>Algebra and Equations</h1>
+<div class="jump"><a href="#s2-1">2.1 Expressions</a><a href="#s2-2">2.2 Equations</a><a href="#s2-3">2.3 Several quantities</a><a href="#s2-4">2.4 Engineering formulas</a><a href="#practice">Practice ↓</a></div>
 ```
 
+**If you double the cross-sectional area of a member, can it carry twice the load?** Think back to the stretched bar in Chapter 1. Its average tensile stress was $\sigma=P/A$. If the stress is to stay the same, doubling the area does allow twice the tensile force. But what if the bar is only one of two members supporting a platform?
+
+```{=html}
+<figure>
+<svg viewBox="0 0 590 245" role="img" aria-label="A horizontal platform suspended by vertical rods A and B six meters apart. A downward point load acts two meters from A.">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b94720"/></marker></defs>
+<g stroke="#15374c" stroke-width="2"><path d="M44 22H106M484 22H546" stroke-width="5"/><path fill="#93cabc" d="M70 23H80V135H70ZM510 23H520V135H510Z"/><rect x="54" y="135" width="482" height="19" rx="3" fill="#c3e3db"/><path d="M75 165V230M515 165V230M222 165V194M75 182H515M75 218H515" stroke-width="1.3"/></g>
+<path d="M222 45V133" stroke="#b94720" stroke-width="5" marker-end="url(#arr)"/>
+<g fill="#15374c" text-anchor="middle" font-size="20" font-family="Georgia"><text x="222" y="33" fill="#b94720">P</text><text x="49" y="112">A</text><text x="542" y="112">B</text><text x="149" y="176">2 m</text><text x="369" y="176">4 m</text><text x="295" y="212">6 m</text></g></svg>
+<figcaption>Figure 2.1 Two vertical rods support a platform. The load is closer to A. Which rod would you enlarge first?</figcaption></figure>
+```
+
+Assume the platform is rigid, its own weight is negligible, and the rods remain vertical. Each rod can initially carry $12\,\mathrm{kN}$ in tension. We will find the largest permitted load $P$ under these assumptions and then see what happens when we enlarge just one rod.
+
+Along the way, we will practice three decisions that arise whenever we use algebra in mechanics. Which quantities are unknown? Which operations preserve the solutions? Which mathematical answers make sense in the physical problem?
 
 ## 2.1 Working with expressions {#s2-1}
 
 ### 2.1.1 Algebraic manipulation {#s2-1-1}
 
+An **expression** such as $k(u-u_0)$ represents a quantity. An **equation** such as $F=k(u-u_0)$ asserts that two expressions have equal values. You can rewrite an expression using an identity. To solve an equation, you must preserve the equality and keep track of the values for which it holds.
+
+Consider a spring that is unstretched when a slider is at coordinate $u_0$. At coordinate $u$, its extension is $u-u_0$. Take the positive axis to the right. The force the spring exerts on the slider is
+
+$$
+F_s=-k(u-u_0)=-ku+ku_0.
+$$
+
+The minus sign multiplies **both** terms inside the parentheses. To check the expansion, put the slider back at $u=u_0$. The force should vanish. The incorrect expansion $-ku-ku_0$ generally fails this test.
+
+#### Worked example · Two springs on a slider
+
+Two springs pull a slider back toward the same reference position. For a positive displacement $u$, the total restoring force is
+
+$$
+F_s=-k_1u-k_2u=-(k_1+k_2)u.
+$$
+
+If $k_1=15\,\mathrm{N/mm}$, $k_2=25\,\mathrm{N/mm}$, and $u=3\,\mathrm{mm}$, then $F_s=-120\,\mathrm{N}$. The factored expression tells us something useful about the assembly. One spring of stiffness $40\,\mathrm{N/mm}$ would produce the same force at every displacement in the linear range.
+
 ### 2.1.2 Exponents and radicals {#s2-1-2}
+
+A circular rod has area $A=\pi d^2/4$. Doubling its diameter multiplies its area by $2^2=4$. To double the area, multiply the diameter by $\sqrt{2}$, an increase of about $41\%$.
+
+For positive $x$ and $y$, the following rules let you work with powers before inserting numbers.
+
+$$
+x^m x^n=x^{m+n},\qquad
+\frac{x^m}{x^n}=x^{m-n}
+$$
+$$
+(x^m)^n=x^{mn},\qquad
+x^{-n}=\frac{1}{x^n},\qquad
+x^{1/2}=\sqrt{x}.
+$$
+
+Taking a square root also acts on the units. For $A=100\,\mathrm{mm^2}$, the diameter is
+
+$$
+d=\sqrt{\frac{4A}{\pi}}
+=\sqrt{\frac{400}{\pi}}\,\mathrm{mm}
+\approx11.28\,\mathrm{mm}.
+$$
+
+::: {.note .warn}
+**When a sign disappears.** For real $x$, $\sqrt{x^2}=|x|$. A diameter is positive, so $\sqrt{d^2}=d$. A velocity component can be negative. If $v^2=25\,\mathrm{m^2/s^2}$, then $v$ could be $+5$ or $-5\,\mathrm{m/s}$. The speed is $5\,\mathrm{m/s}$ either way.
+:::
 
 ### 2.1.3 Factorization {#s2-1-3}
 
+An expanded expression shows individual contributions. A product often makes the geometry clearer. Consider a hollow circular tube with outer diameter $D$ and inner diameter $d$, where $D>d>0$.
+
+$$
+A=\frac{\pi}{4}(D^2-d^2)
+=\frac{\pi}{4}(D-d)(D+d).
+$$
+
+The first form subtracts the area of the hole from the area of the outer disk. In the second form, recognize the wall thickness $t=(D-d)/2$ and the mean diameter $d_m=(D+d)/2$. Substitution gives an exact relationship.
+
+$$
+A=\pi d_m t.
+$$
+
+```{=html}
+<figure><svg viewBox="0 0 580 203" role="img" aria-label="The area of an annulus equals that of a rectangle with length equal to the mean circumference and height equal to the wall thickness.">
+<g stroke="#15374c" stroke-width="2"><circle cx="105" cy="96" r="74" fill="#b6dfd4"/><circle cx="105" cy="96" r="45" fill="white"/><circle cx="105" cy="96" r="59.5" stroke="#007069" fill="none" stroke-dasharray="6 4"/><path d="M45.5 96H164.5" stroke="#007069"/><path d="M105 22V51" stroke="#bd4b20" stroke-width="4"/><rect x="248" y="81.5" width="298" height="29" fill="#b6dfd4"/><path d="M248 96H546" stroke="#007069" stroke-dasharray="6 4"/><path d="M546 81.5V110.5" stroke="#bd4b20" stroke-width="4"/></g>
+<g font-family="Georgia" font-size="21" text-anchor="middle" fill="#15374c"><text x="105" y="88">dₘ</text><text x="119" y="43" fill="#b94720">t</text><text x="212" y="105">=</text><text x="397" y="70">π dₘ</text><text x="559" y="102" fill="#b94720">t</text><text x="397" y="149">Equal area</text></g></svg>
+<figcaption>Figure 2.2 The dashed circle passes halfway through the wall. Its circumference times the wall thickness gives the area of the annulus. The rectangle is schematic.</figcaption></figure>
+```
+
+For $D=60\,\mathrm{mm}$ and $d=50\,\mathrm{mm}$, the wall is $5\,\mathrm{mm}$ thick and the mean diameter is $55\,\mathrm{mm}$. Both formulas give $275\pi\,\mathrm{mm^2}$. Using the outer circumference instead would overestimate the area.
+
 ### 2.1.4 Rational expressions {#s2-1-4}
 
+A rational expression is a quotient of polynomials. Its denominator must be nonzero. You may cancel a common factor only where that factor is nonzero. For example,
+
+$$
+\frac{D^2-d^2}{D-d}=D+d,\qquad D\ne d.
+$$
+
+The simplified expression has a value at $D=d$. The original quotient does not. Keep the restriction after cancellation.
+
+#### Worked example · Springs connected end to end
+
+In a series arrangement, each ideal spring carries the same tensile force $F$. Their extensions add. If $k_1,k_2>0$ and $k_{\mathrm{eq}}$ denotes the equivalent stiffness, then for $F\ne0$,
+
+$$
+\frac{F}{k_{\mathrm{eq}}}=\frac{F}{k_1}+\frac{F}{k_2}.
+$$
+
+Cancel $F$, bring the fractions to a common denominator, and take the reciprocal of the entire sum.
+
+$$
+\frac{1}{k_{\mathrm{eq}}}=\frac{k_1+k_2}{k_1k_2},
+\qquad
+k_{\mathrm{eq}}=\frac{k_1k_2}{k_1+k_2}.
+$$
+
+For the same $15$ and $25\,\mathrm{N/mm}$ springs used earlier, the series stiffness is $9.375\,\mathrm{N/mm}$. It is smaller than either individual stiffness. Under the same force, the pair extends farther than either spring alone.
+
+**Check a limiting case.** Divide numerator and denominator by $k_2$. As $k_2$ becomes very large, $k_{\mathrm{eq}}=k_1/(1+k_1/k_2)$ approaches $k_1$. Nearly all the extension occurs in the first spring.
 
 ## 2.2 Solving equations {#s2-2}
 
 ### 2.2.1 Linear and quadratic equations {#s2-2-1}
 
+A linear equation in one unknown can be written as $ax+b=0$. When $a\ne0$, subtracting $b$ and dividing by $a$ gives $x=-b/a$. If $a=0$, inspect what remains. The equation $0=0$ holds for every admissible $x$, whereas $5=0$ has no solution.
+
+#### Worked example · A spring with an initial tension
+
+A spring already carries $30\,\mathrm{N}$ when a displacement gauge is set to zero. Its tension increases by $10\,\mathrm{N}$ per millimeter of additional extension. How far must the gauge move to reach $80\,\mathrm{N}$?
+
+$$
+80\,\mathrm{N}=30\,\mathrm{N}+(10\,\mathrm{N/mm})u.
+$$
+
+Subtract the initial tension before dividing by the stiffness. The required extension is $u=5\,\mathrm{mm}$. A result of $8\,\mathrm{mm}$ would assign the entire final tension to the additional extension.
+
+#### Quadratic equations and the meaning of two roots
+
+For $ax^2+bx+c=0$ with $a\ne0$, completing the square gives $(2ax+b)^2=b^2-4ac$. Taking both possible signs yields
+
+$$
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+$$
+
+The discriminant $b^2-4ac$ tells you whether the equation has two distinct real roots, one repeated real root, or no real roots, according as it is positive, zero, or negative.
+
+Suppose a ball moves vertically with height $y$ above its release point. Take upward as positive, ignore air resistance, and approximate gravitational acceleration by $10\,\mathrm{m/s^2}$. With $t$ in seconds and $y$ in meters, the numerical equation is $y=20t-5t^2$. When is the ball $15\,\mathrm{m}$ above release?
+
+$$
+5t^2-20t+15=0,\qquad (t-1)(t-3)=0.
+$$
+
+Both answers matter. The ball passes the same height once on the way up and once on the way down.
+
+```{=html}
+<figure><svg viewBox="0 0 540 263" role="img" aria-label="Height versus time parabola reaches 20 meters at 2 seconds and crosses 15 meters at 1 and 3 seconds.">
+<g fill="none" stroke="#15374c" stroke-width="1.8"><path d="M60 16V215H499"/><path d="M60 80H470M160 80V215M360 80V215M260 35H60" stroke-dasharray="5 5" stroke="#809b9c"/><path d="M60 215Q260 -145 460 215" stroke="#006f69" stroke-width="4"/></g>
+<g fill="#bc491f"><circle cx="160" cy="80" r="6"/><circle cx="360" cy="80" r="6"/></g>
+<g font-size="17" fill="#15374c" font-family="Arial" text-anchor="middle"><text x="32" y="40">20</text><text x="32" y="85">15</text><text x="60" y="237">0</text><text x="160" y="237">1</text><text x="260" y="237">2</text><text x="360" y="237">3</text><text x="460" y="237">4</text><text x="260" y="258">Time (s)</text><text x="115" y="19">Height (m)</text><text x="260" y="110" fill="#b94720">Same height</text></g></svg>
+<figcaption>Figure 2.3 Each intersection with the horizontal line is a solution. At 20 m the intersections merge. Above 20 m there are none.</figcaption></figure>
+```
+
 ### 2.2.2 Polynomial equations {#s2-2-2}
 
+A polynomial is a sum of terms with nonnegative integer powers of the unknown. Its degree is the largest power with a nonzero coefficient. Factoring a polynomial converts the equation into a question about which factor vanishes.
+
+A machine part moves along a guide. Its signed displacement from a reference mark is given by
+
+$$
+x(t)=C(t^3-4t_0t^2+3t_0^2t),
+$$
+
+where $t_0=1\,\mathrm{s}$ and $C=2\,\mathrm{m/s^3}$. Each term in parentheses has dimensions of time cubed. When is the part at the mark?
+
+$$
+x(t)=Ct(t-t_0)(t-3t_0)=0.
+$$
+
+The product vanishes at $t=0$, $t=t_0$, and $t=3t_0$. Dividing the original equation by $t$ would discard the starting instant. Factor first and then decide which instants the question asks for.
+
+::: {.note .warn}
+**Operations that can change the answer.** Dividing by an expression containing the unknown may remove a solution. Squaring both sides can introduce one. For example, squaring $\sqrt{x}=x-2$ gives the candidates $1$ and $4$. At $x=1$ the original sides are $1$ and $-1$. Only $4$ works.
+:::
+
 ### 2.2.3 Absolute values and inequalities {#s2-2-3}
+
+An equation often identifies a boundary. An inequality describes the full set of permitted values. When you multiply or divide an inequality by a negative number, reverse its direction. For instance, $-2x\leq6$ gives $x\geq-3$.
+
+For $c\geq0$, the condition $|x|\leq c$ means $-c\leq x\leq c$. The condition $|x|>c$ instead means $x<-c$ **or** $x>c$.
+
+#### Worked example · An alignment tolerance
+
+The center of a bearing should be at coordinate $50.00\,\mathrm{mm}$ with a tolerance of $0.15\,\mathrm{mm}$ in either direction. For $x$ measured in millimeters,
+
+$$
+|x-50.00|\leq0.15
+$$
+
+is equivalent to $49.85\leq x\leq50.15$. A reading of $49.85\,\mathrm{mm}$ lies on the permitted boundary. A reading of $50.16\,\mathrm{mm}$ lies outside it.
+
+#### From stress to a load limit
+
+For a rod carrying tension $T\geq0$, suppose the average tensile stress may not exceed $\sigma_{\mathrm{allow}}$. Since the area $A$ is positive, multiplying by it preserves the inequality.
+
+$$
+\frac{T}{A}\leq\sigma_{\mathrm{allow}}
+\quad\Longrightarrow\quad
+0\leq T\leq A\sigma_{\mathrm{allow}}.
+$$
+
+This is a bound on the force **in the rod**. We still need to relate that force to the load **on the platform**.
 
 
 ## 2.3 Relating several quantities {#s2-3}
 
 ### 2.3.1 Simultaneous equations {#s2-3-1}
 
+Return to the platform in Figure 2.1. Let $R_A$ and $R_B$ denote the upward forces exerted by the rods. Suppose first that the downward load is $P=18\,\mathrm{kN}$. Vertical force balance gives
+
+$$
+R_A+R_B=18\,\mathrm{kN}.
+$$
+
+The pairs $(9,9)$ and $(12,6)$ both satisfy this equation when the forces are in kilonewtons. How can we distinguish them?
+
+Imagine the platform turning about A. The force at A has no lever arm about A. The downward load tends to turn the platform clockwise. The upward force at B tends to turn it counterclockwise. For these tendencies to balance, the force multiplied by its perpendicular distance from A must be the same for each.
+
+$$
+(6\,\mathrm{m})R_B=(2\,\mathrm{m})(18\,\mathrm{kN}).
+$$
+
+We have chosen the point A to eliminate one unknown from the second equation. It gives $R_B=6\,\mathrm{kN}$. Substitution into vertical force balance gives $R_A=12\,\mathrm{kN}$. The nearer rod carries twice the force.
+
+**Independent check.** Take moments about B instead. The force at A gives $(12)(6)=72\,\mathrm{kN\,m}$. The downward load gives $(18)(4)=72\,\mathrm{kN\,m}$ in the opposite sense.
+
+::: {.note}
+**Would two equations always suffice?** In numerical units of kilonewtons, compare $R_A+R_B=18$ with $2R_A+2R_B=36$. The second statement repeats the first, so infinitely many pairs remain possible. Replacing 36 by 35 makes the equations inconsistent. The moment equation supplies independent information about the location of the load.
+:::
+
 ### 2.3.2 Parametric equations {#s2-3-2}
 
+Now let the load move. Take $x$ as its distance from A, measured to the right, and let $L$ be the span. For a fixed load $P$ and $0\leq x\leq L$, moment balance and force balance give
+
+$$
+R_B(x)=P\frac{x}{L},\qquad
+R_A(x)=P\left(1-\frac{x}{L}\right).
+$$
+
+Here $x$ is a **parameter**. It selects a pair of reaction forces. It need not represent time. Eliminating $x$ gives the straight line $R_B=P-R_A$. The physical restriction on $x$ confines the pair to the segment between $(P,0)$ and $(0,P)$.
+
+For $P=18\,\mathrm{kN}$ and $L=6\,\mathrm{m}$, every meter the load moves to the right transfers $3\,\mathrm{kN}$ from A to B.
+
+| Position from A | Force at A | Force at B |
+|:--|--:|--:|
+| 0 m | 18 kN | 0 kN |
+| 2 m | 12 kN | 6 kN |
+| 3 m | 9 kN | 9 kN |
+| 4 m | 6 kN | 12 kN |
+| 6 m | 0 kN | 18 kN |
+
+**Predict before moving the slider.** With each rod limited to $12\,\mathrm{kN}$, where can the $18\,\mathrm{kN}$ load be placed? Try the midpoint, then move toward each end.
+
+```{=html}
+<div class="lab" id="platform">
+<b>Explore · Moving a load across a platform</b>
+<svg viewBox="0 0 520 207" role="img" aria-label="Upward reaction arrows at A and B and a movable downward load. Arrow lengths are proportional to the forces.">
+<defs><marker id="up2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<rect x="40" y="108" width="440" height="12" rx="3" fill="#a4cfc6" stroke="#12374c"/>
+<g stroke="#006f69" stroke-width="4" marker-end="url(#up2)"><path id="a2"/><path id="b2"/></g>
+<path id="p2" stroke="#b94720" stroke-width="4" marker-end="url(#arr)"/>
+<g font-family="Arial" font-size="17" text-anchor="middle" fill="#15374c"><text id="at2" x="50" y="200"></text><text id="bt2" x="470" y="200"></text><text id="pt2" y="22" fill="#b94720"></text><text x="260" y="152">Span 6 m</text></g></svg>
+<div class="grid"><div><label for="x2">Position from A · <b id="xv2"></b></label><input id="x2" type="range" min="0" max="6" step="0.1" value="2"></div>
+<div><label for="f2">Load · <b id="fv2"></b></label><input id="f2" type="range" min="0" max="36" step="1" value="18"></div></div>
+<label style="display:block;margin:10px 0"><input type="checkbox" style="width:auto" id="double2"> Double the area of rod A only</label>
+<p id="caps2"></p><output id="out2" for="x2 f2 double2"></output><p id="state2"></p><button type="button" id="reset2">Reset</button>
+</div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id+'2'),num=n=>Number(n.toFixed(2));
+function draw(){
+const x=+el('x').value,p=+el('f').value,c=el('double').checked?24:12,t=x/6,a=p*(1-t),b=p*t,z=50+420*t;
+const ca=t===1?Infinity:c/(1-t),cb=t===0?Infinity:12/t,limit=Math.min(ca,cb);
+el('xv').textContent=x+' m';el('fv').textContent=p+' kN';
+for(const [id,pos,r] of [['a',50,a],['b',470,b]]){
+el(id).setAttribute('d',r?'M'+pos+' '+(122+1.6*r)+'V122':'');
+el(id+'t').textContent=id.toUpperCase()+' '+num(r)+' kN';
+}
+el('p').setAttribute('d',p?'M'+z+' '+(105-1.6*p)+'V105':'');
+el('pt').setAttribute('x',z);el('pt').textContent=p+' kN';
+el('caps').textContent='Rod limits  ·  A '+c+' kN   /   B 12 kN';
+el('out').textContent='Maximum load ≈ '+num(limit)+' kN';
+let over=[a>c+1e-8?'A':'',b>12+1e-8?'B':''].filter(Boolean);
+el('state').textContent=(Math.abs(ca-cb)<1e-8?'Both rods govern.':'Rod '+(ca<cb?'A':'B')+' governs.')+' '+(over.length?'Limit exceeded at '+over.join(' and ')+'.':Math.abs(p-limit)<1e-8?'At the limit.':'Within both limits.');
+el('state').style.color=over.length?'#a13213':'#15374c';
+}
+for(const id of ['x','f','double'])el(id).oninput=draw;
+el('reset').onclick=()=>{el('x').value=2;el('f').value=18;el('double').checked=false;draw()};draw();
+})();
+</script>
+```
+
+The upward arrows represent forces on the platform. The calculation assumes a static load at each position. The sliders vary the position and magnitude independently. The displayed maximum follows from the two rod limits.
+
+To recover the permitted interval algebraically, use $x$ in meters and reactions in kilonewtons. The condition at B gives $3x\leq12$, so $x\leq4$. At A, $18-3x\leq12$ gives $x\geq2$. Both must hold. The permitted interval is therefore **2 m through 4 m**, including the endpoints.
 
 ## 2.4 Engineering formulas {#s2-4}
 
 ### 2.4.1 Rearranging engineering formulas {#s2-4-1}
 
+The same equation can answer different questions. Start by identifying the unknown and isolating the term that contains it.
+
+For a straight, uniform, linearly elastic rod in axial tension, the small extension $\delta$ is related to the axial force $T$, original length $\ell$, area $A$, and Young's modulus $E$ by
+
+$$
+\delta=\frac{T\ell}{AE}.
+$$
+
+Suppose we measure the extension to estimate $E$. Multiplying by $AE$ gives $AE\delta=T\ell$. If $A$ and $\delta$ are nonzero, division yields
+
+$$
+E=\frac{T\ell}{A\delta}.
+$$
+
+For $T=10\,000\,\mathrm{N}$, $\ell=2000\,\mathrm{mm}$, $A=100\,\mathrm{mm^2}$, and $\delta=1.0\,\mathrm{mm}$, the result is $200\,000\,\mathrm{N/mm^2}$, or $200\,\mathrm{GPa}$. The length units cancel in $\ell/\delta$, leaving force per area.
+
+Now suppose $E$ is known and the extension must be at most $\delta_{\max}>0$. For positive quantities, solving the inequality gives
+
+$$
+A\geq\frac{T\ell}{E\delta_{\max}}.
+$$
+
+The area has a **lower** bound. Increasing it reduces the extension. That observation is a quick check on the direction of the inequality.
+
 ### 2.4.2 Dependence on parameters {#s2-4-2}
+
+Let $C_A$ and $C_B$ denote the tensile capacities of the platform rods. When the load lies strictly between them, each reaction must satisfy its own inequality.
+
+$$
+P\frac{L-x}{L}\leq C_A,\qquad
+P\frac{x}{L}\leq C_B.
+$$
+
+Each gives an upper bound on the **same** load. To meet both, take the smaller bound.
+
+$$
+P_{\max}=\min\left(
+\frac{C_A L}{L-x},\frac{C_B L}{x}
+\right).
+$$
+
+At $x=0$ or $x=L$, avoid division by zero. The rod directly above the load's line of action carries the entire force, so the respective limits are $C_A$ and $C_B$.
+
+#### Resolving the opening question
+
+At $x=2\,\mathrm{m}$ on the $6\,\mathrm{m}$ span, A carries two thirds of the load and B carries one third. With both capacities equal to $12\,\mathrm{kN}$, A permits at most $18\,\mathrm{kN}$ while B permits $36\,\mathrm{kN}$. The platform is limited to $18\,\mathrm{kN}$.
+
+Assume the allowable tensile stress stays fixed as the cross section changes. Doubling a rod's area then doubles its capacity.
+
+| Change at the same load position | Maximum load | Governing rod |
+|:--|--:|:--|
+| Original rods | 18 kN | A |
+| Double B only | 18 kN | A |
+| Double A only | 36 kN | Both |
+| Triple A only | 36 kN | B |
+
+**Enlarging B alone buys no additional capacity at this position.** Enlarging A helps until B reaches its limit. The location of the load determines which change is useful.
+
+::: {.note}
+**A design question.** Can we use the full capacity of both rods by moving the load? At that position, $R_A=C_A$ and $R_B=C_B$. Force balance gives $P=C_A+C_B$. Substitution into moment balance gives
+
+$$
+x_*=\frac{C_B}{C_A+C_B}L.
+$$
+
+For $C_A=24\,\mathrm{kN}$ and $C_B=12\,\mathrm{kN}$, the position is $2\,\mathrm{m}$ from A. The stronger rod should be closer to the load.
+:::
+
+This idealized calculation considers axial stress only. A real platform can also be limited by bending, connections, deflection, or other behavior omitted from this model.
 
 ### 2.4.3 Symbolic versus numerical calculations {#s2-4-3}
 
+A numerical calculation answers a question for one set of inputs. A symbolic expression shows which inputs matter. Consider the force at B as the platform span increases.
 
+$$
+R_B=P\frac{x}{L}.
+$$
+
+- **Keep the distance $x$ fixed.** Doubling $L$ halves $R_B$. With $P=18\,\mathrm{kN}$ and $x=2\,\mathrm{m}$, changing the span from 6 to 12 m reduces $R_B$ from 6 to 3 kN.
+- **Keep the fraction $x/L$ fixed.** Doubling $L$ also doubles $x$. The reaction stays at $6\,\mathrm{kN}$ when the load remains one third of the way across.
+
+Both calculations describe a doubling of the span. Their different answers come from different assumptions about the load position.
+
+Keep exact fractions while you work. If you replace $2/3$ by $0.67$ before calculating the original load limit, you get $12/0.67\approx17.91\,\mathrm{kN}$. Using $12/(2/3)$ gives exactly $18\,\mathrm{kN}$ for the stated data. Early rounding can obscure a case in which two limits coincide.
+
+## Check your readiness {#practice}
+
+Write down the unknown, any restrictions on its values, and a check on your answer before opening each solution.
+
+#### 1 · A shifted reference position
+
+A spring with stiffness $8\,\mathrm{N/mm}$ is unstretched at $u_0=5\,\mathrm{mm}$. Find the signed restoring force when $u=2\,\mathrm{mm}$. Take rightward as positive.
+
+<details>
+<summary>Show solution</summary>
+
+$F_s=-8(2-5)=+24$ in newtons. The slider lies to the left of the reference position, so the rightward force is consistent with a restoring spring.
+
+</details>
+
+#### 2 · A hollow shaft
+
+The outer diameter of a hollow shaft is $80\,\mathrm{mm}$ and its wall thickness is $4\,\mathrm{mm}$. Find the area and the diameter of a solid circle with the same area.
+
+<details>
+<summary>Show solution</summary>
+
+The inner diameter is $80-2(4)=72\,\mathrm{mm}$ and the mean diameter is $76\,\mathrm{mm}$. Thus $A=304\pi\,\mathrm{mm^2}$. Equating this to $\pi d^2/4$ gives $d=\sqrt{1216}\,\mathrm{mm}\approx34.9\,\mathrm{mm}$. Only the positive root is a diameter.
+
+</details>
+
+#### 3 · Recovering an unknown stiffness
+
+A $30\,\mathrm{N/mm}$ spring is connected in series with an unknown spring. The pair has stiffness $12\,\mathrm{N/mm}$. Find the unknown stiffness.
+
+<details>
+<summary>Show solution</summary>
+
+In reciprocal stiffness units of millimeters per newton, $1/k_2=1/12-1/30=1/20$. Thus $k_2=20\,\mathrm{N/mm}$. The equivalent stiffness is below both individual values, as expected.
+
+</details>
+
+#### 4 · A falling object
+
+A ball starts $15\,\mathrm{m}$ above the ground with upward velocity $10\,\mathrm{m/s}$. Use $y=15+10t-5t^2$ in meters and seconds. When does it reach the ground after release?
+
+<details>
+<summary>Show solution</summary>
+
+Set $y=0$ and divide by $-5$. Then $t^2-2t-3=(t-3)(t+1)=0$. The roots are $3$ and $-1$. The model begins at $t=0$, so the impact occurs at $3\,\mathrm{s}$.
+
+</details>
+
+#### 5 · A root that is easy to lose
+
+The numerical displacement in millimeters is $u=t^3-6t^2+9t$ for $t$ in seconds. Find every time in $0\leq t\leq5$ at which $u=0$. Does the displacement change sign at $t=3$?
+
+<details>
+<summary>Show solution</summary>
+
+Factor $u=t(t-3)^2$. The times are $0$ and $3\,\mathrm{s}$. The squared factor is positive on both sides of 3, so the displacement touches zero there without changing sign.
+
+</details>
+
+#### 6 · A tolerance interval
+
+A gauge reads $r=2u-3$, with both numerical readings in millimeters. Find the permitted values of $u$ if $|r|\leq0.4$.
+
+<details>
+<summary>Show solution</summary>
+
+Write $-0.4\leq2u-3\leq0.4$. Add 3 and divide by 2 to obtain $1.3\leq u\leq1.7$. Both endpoints are included.
+
+</details>
+
+#### 7 · Locating an unknown load
+
+The platform in Figure 2.1 has measured reactions $R_A=10\,\mathrm{kN}$ and $R_B=14\,\mathrm{kN}$. Ignore the earlier capacity limits for this calculation. Find the load magnitude and its position.
+
+<details>
+<summary>Show solution</summary>
+
+Vertical balance gives $P=24\,\mathrm{kN}$. Moment balance about A gives $x=6(14)/24=3.5\,\mathrm{m}$. The larger reaction occurs at B, which is nearer to the load.
+
+</details>
+
+#### 8 · Two competing requirements
+
+A rod of length $1500\,\mathrm{mm}$ carries $24\,\mathrm{kN}$ in tension. Take $E=200\,000\,\mathrm{N/mm^2}$. The average tensile stress may not exceed $120\,\mathrm{MPa}$ and the extension may not exceed $0.60\,\mathrm{mm}$. Find the minimum area in this axial model.
+
+<details>
+<summary>Show solution</summary>
+
+The stress bound requires $A\geq24\,000/120=200\,\mathrm{mm^2}$. The extension bound requires
+
+$$
+A\geq\frac{24\,000(1500)}{200\,000(0.60)}
+=300\,\mathrm{mm^2}.
+$$
+
+Take the larger of the two lower bounds. At $300\,\mathrm{mm^2}$ the stress is $80\,\mathrm{MPa}$ and the extension is exactly $0.60\,\mathrm{mm}$. Both requirements hold.
+
+</details>
+
+#### 9 · A moving load
+
+Double the area of rod A in the platform experiment. For a $30\,\mathrm{kN}$ load, find the entire interval of permitted positions. Check both endpoints with the sliders.
+
+<details>
+<summary>Show solution</summary>
+
+Using meters and kilonewtons, $R_B=5x$ and $R_A=30-5x$. Rod B requires $5x\leq12$, or $x\leq2.4$. Rod A requires $30-5x\leq24$, or $x\geq1.2$. The permitted interval is $1.2\leq x\leq2.4$ in meters. A reaches its limit at the left endpoint and B reaches its limit at the right endpoint.
+
+</details>
+
+::: {.note}
+**What to remember.** Preserve restrictions when you simplify. Check each candidate in the original equation. When several conditions must hold, take the intersection of their solution sets. For the platform we chose the smaller upper bound on load. For the rod in Exercise 8 we chose the larger lower bound on area.
+
+In Chapter 3 we will use geometry and trigonometry to find the distances and directions that these calculations depend on.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch01.html">← Chapter 1</a><a href="contents.html#ch2">Contents</a><a href="ch03.html">Chapter 3 →</a></footer>
