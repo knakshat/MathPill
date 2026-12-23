@@ -36,39 +36,87 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<style>
+.brakelab{background:#e3f0eb;border-radius:12px;padding:20px;margin:22px 0}.brakelab .filters{margin:14px 0}.brakelab .filters button,.brakelab .filters button:first-child{background:#fffefa;color:#006f69;border-color:#97b6b0;font-weight:bold}.brakelab .filters button[aria-pressed=true]{background:#006f69;color:white;border-color:#006f69}.brakelab details{background:none;border:0;margin:0}.brakelab summary{font:bold 16px/1.5 Arial;padding:10px 0;color:var(--t)}.brakelab svg{width:100%;display:block;margin:14px 0}.brakelab input{width:100%;padding:0;margin:8px 0 12px;accent-color:#006f69}.brakelab output{display:block;font:bold 21px/1.35 Georgia;color:#006f69}.brakelab p{margin:12px 0}.brakelab .fine{font-size:15px}#sayp:empty{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}.pair p{font:normal 20px/1.45 Georgia;color:#17364a;margin:0}
+.steps{padding-left:24px}.steps li{color:#465e6a;font-size:18px;margin:12px 0;padding-left:6px}.steps li::marker{color:#a7431e;font-weight:bold}.steps b{color:#102d43}
+.trio h3{font-size:22px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.brakelab{padding:16px}.brakelab svg{margin:8px -4px;width:calc(100% + 8px)}}
+</style>
 <nav><a href="index.html"><strong><svg viewbox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"></path><circle cx="21" cy="5" r="5" fill="#d55727"></circle></svg>MathPill</strong></a><div class="links"><a href="philosophy.html" aria-current="page">Philosophy</a><a href="contents.html">Contents</a><a href="readiness.html">Readiness map</a><a href="index.html#courses">Course guides</a></div></nav>
 <main>
 <div class="prose"><small>Mathematics Before Mechanics</small>
 <h1>Thinking mathematically about <em>mechanics</em></h1>
-<p class="intro">You know how to take a derivative. A cart rolls down a track, and you know its speed at each position. What should you differentiate to find its acceleration?</p>
-<p>That moment of choice is why MathPill exists. A mathematics course may ask you to apply the chain rule. A mechanics problem asks you to recognize that velocity depends on position, which in turn depends on time. Where velocity is a differentiable function of position, the chain rule gives</p>
-<div class="formula">a = dv/dt = (dv/dx)(dx/dt) = v dv/dx.</div>
-<p>The factor <em>v</em> has a physical meaning. It tells you how quickly the cart moves through the positions at which velocity changes. The units tell the same story. A change in velocity per meter, multiplied by meters per second, gives acceleration.</p>
-<h2>Why MathPill?</h2>
-<p>Each section is a short review of one mathematical idea you can use in engineering. You can follow a sequence before a semester or return to a single topic while working on a problem. The aim is to help you choose a mathematical operation, carry it out, and explain what the result says about the physical system.</p>
-<h2>How to use a lesson</h2>
-<h3>1. Begin with a physical question</h3>
-<p>Sketch the system. Draw the axes and identify the unknown. If you are turning a wrench, does moving your hand toward the bolt increase or decrease the moment? Make a prediction before writing an equation.</p>
-<h3>2. Look for the geometry</h3>
-<p>Draw the line of action and the perpendicular distance to the pivot. This makes it easier to see why a force along the handle produces zero moment. Use the blue concept boxes for definitions and the green boxes to connect them to a sketch.</p>
-<h3>3. Explain a formula in words</h3>
-<p>State what each factor measures, what stays fixed, and when the relationship applies. Then use an orange mechanics example to see how a familiar operation answers a new engineering question.</p>
-<h3>4. Change one thing at a time</h3>
-<p>Try the <a href="ch05.html#wrench">wrench experiment</a>. Hold the radius fixed and compare 30° with 150°. The perpendicular force components agree even though the components along the handle point in opposite directions. Explain why the moments agree.</p>
-<h3>5. Learn from an incorrect result</h3>
-<p>Compare your prediction with the result. If they differ, find the first step at which the reasoning changed. Did you reverse a vector, use the wrong angle, or mix units? The red boxes highlight mistakes worth watching for.</p>
-<h3>6. Work independently</h3>
-<p>Try a purple exercise before opening the solution. Use a calculator, code, or AI to check your work. Then close the tool and explain the result. Can you catch a wrong sign, distinguish a plausible magnitude from an impossible one, or construct a simpler case with a known answer?</p></div>
-<h2>One operation, three applications</h2>
-<p>The dot product measures alignment. The choice of the second vector determines which physical question you answer.</p>
+<p class="intro">You can solve for x. You can take a derivative. Then a mechanics problem hands you a sketch and a question, and nobody tells you which one to use.</p>
+<p>If you freeze at that moment, you are not bad at math. Choosing the mathematics is a separate skill. Math homework rarely asks for it, because the instructions usually tell you what to do. You can learn it with practice, and MathPill is where you practice.</p>
+<h2 id="brake">Try one now</h2>
+<p>A car is moving at 15 m/s, about 34 mph. The driver brakes hard, and the car stops in 15 m. Now the same car brakes just as hard from 30 m/s, twice the speed. <b>How far does it need to stop?</b></p>
+<div class="brakelab">
+<b id="askp">Go with your gut.</b>
+<div class="filters" role="group" aria-labelledby="askp"><button type="button" data-n="1" aria-pressed="false">Same, 15 m</button><button type="button" data-n="2" aria-pressed="false">Twice, 30 m</button><button type="button" data-n="3" aria-pressed="false">Three times, 45 m</button><button type="button" data-n="4" aria-pressed="false">Four times, 60 m</button></div>
+<p id="sayp" aria-live="polite"></p>
+<details id="whyp"><summary>See the answer and why</summary>
+<p><b>It needs 60 m, four times as far.</b> Draw the speed against the time. Speed multiplied by time is distance, so the area under the line is the distance the car covers.</p>
+<svg viewbox="0 0 560 338" role="img" aria-label="Graph of speed against time while a car brakes. The line falls steadily to zero, and the triangle under it is the stopping distance.">
+<path d="M62 14V268H540" fill="none" stroke="#15374c" stroke-width="2"></path>
+<g id="ticksp" font-family="Arial" font-size="16" fill="#15374c"></g>
+<path id="bigp" fill="#cfe6df" stroke="#006f69" stroke-width="3" stroke-linejoin="round"></path><path id="tilep" fill="none" stroke="#006f69" stroke-width="1.5"></path><path d="M62 268V188L202 268Z" fill="#b9481e" fill-opacity=".28" stroke="#b9481e" stroke-width="3" stroke-linejoin="round"></path>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="74" y="22">Speed (m/s)</text><text x="540" y="318" text-anchor="end">Time (s)</text><text x="300" y="70" fill="#a03c15">Orange: braking from 15 m/s</text><text x="300" y="95" fill="#006f69">Green: your car</text></g></svg>
+<label for="vp">Speed when the driver brakes · <b id="vtp"></b></label><input id="vp" type="range" min="15" max="45" step="5" value="30">
+<output id="outp" for="vp" aria-live="polite"></output>
+<p id="tellp"></p>
+<p>At twice the speed the triangle is twice as tall. It is also twice as wide, because the car needs twice as long to stop. <b>Two times two is four.</b> A triangle told you something that a guess can easily miss, and it is one reason why speed is so dangerous on the road.</p>
+<p class="fine">Here the car loses 7.5 m/s of speed every second, which is hard braking on a dry road. The distance the car covers before the driver reacts is extra.</p>
+</details></div>
+<h2>The same problem, asked twice</h2>
+<div class="pair"><div class="panel"><span class="eyebrow">In a math class</span><p>Find the area under the line <i>v</i> = 30 − 7.5<i>t</i> from <i>t</i> = 0 to <i>t</i> = 4.</p></div><div class="panel"><span class="eyebrow">In a mechanics class</span><p>A car moving at 30 m/s brakes hard. How far does it travel before it stops?</p></div></div>
+<p>Both answers are 60. The first question tells you to find an area. The second never mentions one. You have to see the triangle yourself.</p>
+<p>Have you ever followed every line of a worked solution and still not known how to start the next problem? This is the gap. MathPill helps you close it <b>before</b> the course begins, while there is no exam to worry about.</p>
+<h2>What a little math lets you see</h2></div>
 <div class="trio">
-<section><span>ENGR 2301</span><h3>Statics</h3><div class="formula">Fₙ = F · n</div><p>How much force acts along a brace? Use a unit vector n along its axis. Reversing n changes the sign of the component.</p><a href="ch05.html#s5-1-3">Resolve a force →</a></section>
-<section><span>MECE 3336</span><h3>Dynamics</h3><div class="formula">P = F · v</div><p>How quickly does a force transfer energy? Use the velocity v of the point of application. A force perpendicular to v delivers zero power.</p><a href="ch05.html#s5-1-1">Examine power →</a></section>
-<section><span>CIVE 2332</span><h3>Mechanics of Solids</h3><div class="formula">σₙ = t · n</div><p>How much traction acts across a cut? Project the traction t onto the unit normal n to find normal stress.</p><a href="ch05.html#s5-1-4">Separate traction →</a></section>
-</div><h2>Choose a way to study</h2>
-<p><b>Prepare</b> before class using your course guide. <b>Revisit</b> a specific section when a calculation stalls. <b>Reinforce</b> what you learned by solving a fresh problem before an exam. The <a href="readiness.html">readiness map</a> compares the topics across courses.</p><div class="routes"><a href="statics.html">ENGR 2301 · Statics</a><a href="dynamics.html">MECE 3336 · Dynamics</a><a href="solids.html">CIVE 2332 · Mechanics of Solids</a></div>
+<section><span>Statics</span><h3>Why does a tight clothesline pull so hard?</h3><p>Hang a small lantern from two cords that are almost level. Each cord can pull with nearly six times the lantern’s weight. Vectors show you why.</p><a href="ch11.html#lantern">Move the hooks →</a></section>
+<section><span>Dynamics</span><h3>Why does a car keep bouncing after a bump?</h3><p>A weight on a spring overshoots, comes back, and overshoots again. One equation predicts whether it bounces or settles.</p><a href="ch10.html#damped">Set the spring going →</a></section>
+<section><span>Mechanics of Solids</span><h3>Why is a ruler so hard to bend on its edge?</h3><p>Try it with a plastic ruler. The material has not changed, but the ruler can be 100 times stiffer that way. An integral explains the difference.</p><a href="ch09.html#s9-4-1">See where 100 comes from →</a></section>
+</div>
+<div class="prose">
+<h2>Learn it once, use it everywhere</h2>
+<p>Pull a suitcase by its handle. You pull upward and forward, but only the forward part moves it along. A short calculation called the <b>dot product</b> finds that part.</p>
+<p>In Statics, the same calculation tells you how hard a force pushes along a beam. In Dynamics, it tells you how quickly a force feeds energy into something that moves. In Mechanics of Solids, it tells you how hard a glued joint is being pulled apart. That is one idea and three courses. <a href="ch05.html#projection">Try it in Chapter 5 →</a></p>
+<h2>How to get the most from a lesson</h2>
+<ol class="steps">
+<li><b>Guess first.</b> A wrong guess is useful. It shows you exactly what to look for.</li>
+<li><b>Draw it.</b> A rough sketch often shows which math you need. Green boxes connect an idea to a picture.</li>
+<li><b>Say it in words.</b> If you can explain a formula to a friend, you understand it. Blue boxes hold the main ideas.</li>
+<li><b>Change one thing.</b> Move a slider and predict what will happen before you look.</li>
+<li><b>Find the wrong turn.</b> When an answer is off, look for the first step that went wrong. Red boxes show the common ones.</li>
+<li><b>Do one alone.</b> Try a purple exercise before you open the solution. Use a calculator, code, or AI to check your work, then close it and explain the answer yourself.</li>
+</ol>
+<p>You do not need to know any mechanics. The lessons explain each physical idea in plain words when it comes up.</p>
+<h2>Where should you start?</h2>
+<p><b>A course is coming up.</b> Open its guide and follow the list.</p><div class="routes"><a href="statics.html">ENGR 2301 · Statics</a><a href="dynamics.html">MECE 3336 · Dynamics</a><a href="solids.html">CIVE 2332 · Mechanics of Solids</a></div>
+<p><b>You are stuck on one topic.</b> Search the <a href="contents.html">contents</a> and read only that section.</p>
+<p><b>You are not sure what you have forgotten.</b> The <a href="readiness.html">readiness map</a> shows which chapters matter most for each course.</p></div>
 </main>
 <footer><span>Kalyana B. Nakshatrala · University of Houston</span><a href="index.html">MathPill home →</a></footer>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'p'),X=t=>62+70*t,Y=v=>268-16*v/3,v=g('v'),f=x=>String(Number(x.toFixed(1)));
+let s='';for(const t of [2,4,6])s+='<text x="'+X(t)+'" y="290" text-anchor="middle">'+t+'</text>';
+for(const y of [15,30,45])s+='<text x="54" y="'+(Y(y)+5)+'" text-anchor="end">'+y+'</text>';g('ticks').innerHTML=s;
+function draw(){
+const u=+v.value,T=u/7.5,d=u*T/2,n=u/15;let q='';
+g('big').setAttribute('d','M62 268V'+Y(u)+'L'+X(T)+' 268Z');
+if(Number.isInteger(n))for(let k=1;k<n;k++){const a=k/n,b=1-a;q+='M'+X(a*T)+' 268V'+Y(b*u)+'M62 '+Y(a*u)+'H'+X(b*T)+'M'+X(a*T)+' 268L62 '+Y(a*u)}
+g('tile').setAttribute('d',q);
+g('vt').textContent=u+' m/s, about '+Math.round(u*2.23694)+' mph';
+g('out').textContent='Stops in '+f(d)+' m';
+g('tell').textContent=n===1?'This is the first car. Now raise the speed.':Number.isInteger(n)?(n===2?'Twice':'Three times')+' the speed, '+(n===2?'four':'nine')+' times the distance. Count the small triangles.':'That is '+f(n)+' times the speed and '+f(n*n)+' times the distance.';
+}
+v.oninput=draw;draw();
+const B=[...document.querySelectorAll('.brakelab [data-n]')];
+B.forEach(b=>b.onclick=()=>{B.forEach(c=>c.setAttribute('aria-pressed',c===b));g('say').textContent=b.dataset.n==='4'?'Yes, four times as far. Can you say why?':b.dataset.n==='2'?'Twice the speed, twice the distance? It sounds right, but the car would still be moving fast at 30 m.':'Not quite. Look at the picture to see what happens.';g('why').open=true});
+})();
+</script>
 
 
 
