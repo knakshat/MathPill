@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,46 +17,653 @@ format:
 
 
 ```{=html}
-<article><small>Part III · Chapter 10</small><h1>Differential Equations</h1><p>Why does a beam’s deflection depend on how its ends are supported?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Particle motion, falling bodies, spring–mass systems, and elastic curves</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 10</small><h1>Differential Equations</h1>
+<div class="jump"><a href="#s10-1">10.1 Describing</a><a href="#s10-2">10.2 Conditions</a><a href="#s10-3">10.3 First methods</a><a href="#s10-4">10.4 Second order</a><a href="#practice">Practice ↓</a></div>
 ```
 
+Some thermostats contain a thin strip made of two metals bonded together. When it warms up, one metal grows more than the other, and the strip curls evenly along its whole length. Take a strip of this kind that is 1 m long and warm it. Rest it on supports at its two ends, and its middle dips by 2.5 mm. Clamp one end level instead, and the free tip rises by 10 mm. Nothing about the strip has changed. **Why does the same strip take a different shape when you hold its ends differently?**
+
+```{=html}
+<figure><svg viewBox="0 0 560 290" role="img" aria-label="Two copies of the same heated strip. The upper one rests on supports at both ends and its middle hangs 2.5 millimeters low. The lower one is clamped level at the left and its free tip rises 10 millimeters.">
+<path d="M80 60H480" stroke="#78928b" stroke-dasharray="6 5" stroke-width="1.8"/><path d="M80.0 60.0L90.0 62.2L100.0 64.3L110.0 66.2L120.0 68.1L130.0 69.8L140.0 71.5L150.0 73.0L160.0 74.4L170.0 75.7L180.0 76.9L190.0 77.9L200.0 78.9L210.0 79.7L220.0 80.5L230.0 81.1L240.0 81.6L250.0 82.0L260.0 82.3L270.0 82.4L280.0 82.5L290.0 82.4L300.0 82.3L310.0 82.0L320.0 81.6L330.0 81.1L340.0 80.5L350.0 79.7L360.0 78.9L370.0 77.9L380.0 76.9L390.0 75.7L400.0 74.4L410.0 73.0L420.0 71.5L430.0 69.8L440.0 68.1L450.0 66.2L460.0 64.3L470.0 62.2L480.0 60.0" fill="none" stroke="#b9481e" stroke-width="6"/><path d="M80 63L66 88H94ZM480 63L466 88H494Z" fill="#15374c"/>
+<path d="M60 194V250H80V194ZM60 250H80" fill="#8b9c9c" stroke="#15374c" stroke-width="2"/><path d="M80 226H480" stroke="#78928b" stroke-dasharray="6 5" stroke-width="1.8"/><path d="M80.0 226.0L90.0 225.9L100.0 225.8L110.0 225.5L120.0 225.1L130.0 224.6L140.0 224.0L150.0 223.2L160.0 222.4L170.0 221.4L180.0 220.4L190.0 219.2L200.0 217.9L210.0 216.5L220.0 215.0L230.0 213.3L240.0 211.6L250.0 209.7L260.0 207.8L270.0 205.7L280.0 203.5L290.0 201.2L300.0 198.8L310.0 196.2L320.0 193.6L330.0 190.8L340.0 188.0L350.0 185.0L360.0 181.9L370.0 178.7L380.0 175.4L390.0 171.9L400.0 168.4L410.0 164.7L420.0 161.0L430.0 157.1L440.0 153.1L450.0 149.0L460.0 144.8L470.0 140.4L480.0 136.0" fill="none" stroke="#b9481e" stroke-width="6"/><path d="M496 226V140M489 226H503M489 137H503" stroke="#15374c" stroke-width="1.6" fill="none"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="80" y="24">Resting on both ends</text><text x="280" y="112" text-anchor="middle">2.5 mm low</text><text x="80" y="160">Clamped level at one end</text><text x="508" y="188">10</text><text x="508" y="208">mm</text><text x="280" y="256" text-anchor="middle">Level line</text></g></svg>
+<figcaption>Figure 10.1 The same strip at the same temperature, held in two ways. The heights are exaggerated so that you can see them.</figcaption></figure>
+```
+
+One equation describes the curl in both cases. It does not mention a shape directly. It gives a **second derivative**, and you have to find the function that has it. An equation of this kind is called a differential equation, and it always leaves something for the ends, or for the starting moment, to decide.
+
+::: {.note}
+**Before you begin.** You need to be able to differentiate simple functions ([Section 8.1](ch08.html#s8-1) and [Section 8.2](ch08.html#s8-2)), find antiderivatives with their constants ([Section 9.1](ch09.html#s9-1)), and use exponentials and cosines ([Section 7.2](ch07.html#s7-2)). You do not need a mechanics course.
+
+**Choose your path.** Statics rarely uses this chapter, so you can return to it later. Before Dynamics, read the whole chapter. Before Mechanics of Solids, read Sections 10.1 and 10.2, Section 10.3.1, and the squeezed ruler in Section 10.4.2.
+:::
 
 ## 10.1 Describing an equation {#s10-1}
 
-### 10.1.1 What is a differential equation? {#s10-1-1}
+### 10.1.1 What is a differential equation? {#s10-1-1}
 
-### 10.1.2 Order and linearity {#s10-1-2}
+A cup of tea at $80^\circ\mathrm C$ stands in a room at $20^\circ\mathrm C$. It cools quickly at first and slowly later. A simple model says that the rate of cooling is proportional to how much hotter the tea is than the room.
 
-### 10.1.3 General and particular solutions {#s10-1-3}
+$$
+\frac{dT}{dt}=-k\,(T-20)
+$$
 
+Here $T$ is the temperature in degrees Celsius, $t$ is the time in minutes, and $k$ is a positive constant. Take $k=0.1$ per minute.
+
+::: {.concept}
+A **differential equation** is an equation that contains a derivative of an unknown function. A **solution** is a function that makes the equation true for every value of the input in some interval.
+:::
+
+The equation $2x+3=7$ asks for a number. This one asks for a whole function, $T(t)$.
+
+You can learn a lot before solving it. At $T=80$ the slope is $-0.1(60)=-6$, so the tea starts out losing 6 degrees per minute. At $T=50$ the slope is only $-3$. At $T=20$ it is zero, and the tea stays at room temperature. A drink colder than the room has a positive slope and warms up.
+
+```{=html}
+<div class="lab" id="tea">
+<b>Explore · Follow the slopes</b>
+<p>Each short line shows the slope that the equation assigns to that point. Move the starting temperature and watch the solution follow the lines.</p>
+<svg viewBox="0 0 540 286" role="img" aria-label="A field of short slope lines for a cooling drink with one solution curve that approaches room temperature.">
+<path d="M60 14V244H520" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M60 200H510" stroke="#15374c" stroke-dasharray="6 5"/><path id="field10" stroke="#8fb9b0" stroke-width="2.5" fill="none"/><path id="sol10" fill="none" stroke="#b9481e" stroke-width="4"/><circle id="dot10" cx="60" r="7" fill="#b9481e"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="22">Temperature (°C)</text><g text-anchor="middle"><text x="40" y="205">20</text><text x="40" y="117">60</text><text x="38" y="29">100</text><text x="60" y="264">0</text><text x="170" y="264">10</text><text x="280" y="264">20</text><text x="390" y="264">30</text><text x="490" y="264">min</text></g></g></svg>
+<div class="grid"><div><label for="T10">Starting temperature · <b id="Tv10"></b></label><input id="T10" type="range" min="0" max="100" step="5" value="80"></div><div><label for="k10">Cooling rate k · <b id="kv10"></b></label><input id="k10" type="range" min="0.05" max="0.2" step="0.05" value="0.1"></div></div>
+<output id="now10" for="T10 k10" aria-live="polite"></output><p id="late10"></p></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),X=t=>60+11*t,Y=T=>244-2.2*T,s=v=>String(v).replace('-','−');
+function draw(){
+const A=+g('T10').value,k=+g('k10').value;let d='',c='';
+for(let t=2;t<=38;t+=4)for(let T=5;T<=100;T+=10){const m=-2.2*(-k*(T-20))/11,L=9/Math.hypot(1,m);d+='M'+(X(t)-L).toFixed(1)+' '+(Y(T)-L*m).toFixed(1)+'l'+(2*L).toFixed(1)+' '+(2*L*m).toFixed(1)}
+for(let t=0;t<=40;t++)c+=(t?'L':'M')+X(t)+' '+Y(20+(A-20)*Math.exp(-k*t)).toFixed(1);
+g('field10').setAttribute('d',d);g('sol10').setAttribute('d',c);g('dot10').setAttribute('cy',Y(A));
+g('Tv10').textContent=A+' °C';g('kv10').textContent=k.toFixed(2)+' per minute';
+const r=-k*(A-20);g('now10').textContent='Starting slope '+s(Number(r.toFixed(2)))+' °C per minute';
+g('late10').textContent=A===20?'The drink is already at room temperature, so nothing changes.':'After 10 minutes it is at '+(20+(A-20)*Math.exp(-10*k)).toFixed(1)+' °C. '+(A>20?'It cools toward 20 °C.':'It warms toward 20 °C.');
+}
+g('T10').oninput=g('k10').oninput=draw;draw();
+})();
+</script>
+```
+
+### 10.1.2 Order and linearity {#s10-1-2}
+
+Two labels help you choose a method.
+
+::: {.concept}
+The **order** is the order of the highest derivative that appears. An equation is **linear** if the unknown function and its derivatives appear only to the first power, are not multiplied together, and are not inside another function.
+:::
+
+| Equation | Order | Linear? |
+|:--|:--|:--|
+| $T'=-0.1(T-20)$ | 1 | Yes |
+| $y''=0.02$ | 2 | Yes |
+| $x''+25x=0$ | 2 | Yes |
+| $v'=10-v^2$ | 1 | No, because of $v^2$ |
+| $\theta''+\sin\theta=0$ | 2 | No, because of $\sin\theta$ |
+
+Only the unknown function matters for linearity. The equation $y'=x^2y$ is linear, because $x$ is the input and $y$ appears to the first power.
+
+### 10.1.3 General and particular solutions {#s10-1-3}
+
+Which functions satisfy $\dfrac{dy}{dx}=2x$? Integrate to get $y=x^2+C$. There is one solution for every value of $C$.
+
+```{=html}
+<figure><svg viewBox="0 0 560 262" role="img" aria-label="Three parabolas with the same shape at different heights. The middle one passes through the point zero, one.">
+<path d="M10 226H300M150 12V240" fill="none" stroke="#7a9593" stroke-width="1.8"/><g fill="none" stroke-width="3.5"><path d="M10.0 159.4L17.0 165.9L24.0 172.0L31.0 177.9L38.0 183.4L45.0 188.5L52.0 193.3L59.0 197.8L66.0 202.0L73.0 205.8L80.0 209.3L87.0 212.5L94.0 215.3L101.0 217.8L108.0 220.0L115.0 221.8L122.0 223.3L129.0 224.5L136.0 225.3L143.0 225.8L150.0 226.0L157.0 225.8L164.0 225.3L171.0 224.5L178.0 223.3L185.0 221.8L192.0 220.0L199.0 217.8L206.0 215.3L213.0 212.5L220.0 209.3L227.0 205.8L234.0 202.0L241.0 197.8L248.0 193.3L255.0 188.5L262.0 183.4L269.0 177.9L276.0 172.0L283.0 165.9L290.0 159.4" stroke="#8fb9b0"/><path d="M10.0 57.4L17.0 63.9L24.0 70.0L31.0 75.9L38.0 81.4L45.0 86.5L52.0 91.3L59.0 95.8L66.0 100.0L73.0 103.8L80.0 107.3L87.0 110.5L94.0 113.3L101.0 115.8L108.0 118.0L115.0 119.8L122.0 121.3L129.0 122.5L136.0 123.3L143.0 123.8L150.0 124.0L157.0 123.8L164.0 123.3L171.0 122.5L178.0 121.3L185.0 119.8L192.0 118.0L199.0 115.8L206.0 113.3L213.0 110.5L220.0 107.3L227.0 103.8L234.0 100.0L241.0 95.8L248.0 91.3L255.0 86.5L262.0 81.4L269.0 75.9L276.0 70.0L283.0 63.9L290.0 57.4" stroke="#8fb9b0"/><path d="M10.0 125.4L17.0 131.9L24.0 138.0L31.0 143.9L38.0 149.4L45.0 154.5L52.0 159.3L59.0 163.8L66.0 168.0L73.0 171.8L80.0 175.3L87.0 178.5L94.0 181.3L101.0 183.8L108.0 186.0L115.0 187.8L122.0 189.3L129.0 190.5L136.0 191.3L143.0 191.8L150.0 192.0L157.0 191.8L164.0 191.3L171.0 190.5L178.0 189.3L185.0 187.8L192.0 186.0L199.0 183.8L206.0 181.3L213.0 178.5L220.0 175.3L227.0 171.8L234.0 168.0L241.0 163.8L248.0 159.3L255.0 154.5L262.0 149.4L269.0 143.9L276.0 138.0L283.0 131.9L290.0 125.4" stroke="#006f69" stroke-width="5"/></g><circle cx="150" cy="192" r="7" fill="#b9481e"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="306" y="63">y = x² + 3</text><text x="306" y="131" font-weight="bold" fill="#006f69">y = x² + 1</text><text x="306" y="165">y = x²</text><text x="164" y="214" fill="#b9481e">(0, 1)</text><text x="306" y="246">x</text><text x="160" y="22">y</text></g></svg>
+<figcaption>Figure 10.2 Every curve has slope 2x at each x. The condition y(0) = 1 picks the dark one.</figcaption></figure>
+```
+
+::: {.concept}
+The **general solution** contains every solution, with one free constant for each order of the equation. A **particular solution** has definite values for those constants. Extra information, called a **condition**, fixes them.
+:::
+
+A first-order equation needs one condition. A second-order equation needs two. This holds for all the equations in this chapter.
 
 ## 10.2 Conditions and constants {#s10-2}
 
-### 10.2.1 Initial and boundary conditions {#s10-2-1}
+### 10.2.1 Initial and boundary conditions {#s10-2-1}
 
-### 10.2.2 Physical interpretation of integration constants {#s10-2-2}
+::: {.concept}
+**Initial conditions** give everything at a single starting point, such as the position and velocity at $t=0$. **Boundary conditions** give information at two different places, such as the two ends of an object.
+:::
 
+#### Resolving the opening question
+
+Let $y(x)$ be the height of the strip at a distance $x$ from its left end, and let its length be 1 m. An even curl means a constant second derivative. Take
+
+$$
+y''=0.02,
+$$
+
+in units of $1/\mathrm m$. Integrate twice, and keep a new constant each time.
+
+$$
+y'=0.02x+C_1
+$$
+$$
+y=0.01x^2+C_1x+C_2
+$$
+
+This is the general solution. **Both** strips obey it. The way you hold the strip chooses the constants.
+
+**Resting on both ends.** The conditions are $y(0)=0$ and $y(1)=0$. The first gives $C_2=0$. The second gives $0.01+C_1=0$. So
+
+$$
+y=0.01x^2-0.01x.
+$$
+
+At the middle, $y=0.0025-0.005=-0.0025$ meters, a dip of 2.5 mm.
+
+**Clamped level at the left end.** The conditions are $y(0)=0$ and $y'(0)=0$. Both constants vanish, and $y=0.01x^2$. At the tip, $y=0.01$ meters, a rise of 10 mm.
+
+**The equation fixes how sharply the strip curls. The conditions fix where it sits and how it tilts.** You need both to know the shape.
+
+::: {.mistake}
+**Assuming that any two conditions will work.** Suppose you demand that the strip be level at **both** ends, $y'(0)=0$ and $y'(1)=0$. The first gives $C_1=0$. The second then reads $0.02=0$, which is impossible. If you really clamped both ends level, the clamps would push back and change the curl itself. You would need a different equation.
+:::
+
+::: {.mechanics}
+**A preview of beams.** In Mechanics of Solids, the second derivative of a beam's shape comes from its loads. You will integrate twice, just as you did here, and use the supports to find the constants. That is why the same beam under the same load sags by different amounts on different supports.
+:::
+
+### 10.2.2 Physical interpretation of integration constants {#s10-2-2}
+
+The constants are not leftovers. Each one records a physical fact.
+
+A ball moves up and down with acceleration $-10\,\mathrm{m/s^2}$. Integrate $y''=-10$ twice.
+
+$$
+y=-5t^2+C_1t+C_2
+$$
+
+Set $t=0$ in $y$ and in $y'$. The result is $C_2=y(0)$ and $C_1=y'(0)$. **One constant is the starting height and the other is the starting velocity.** For the strip, $C_2$ is the height of the left end and $C_1$ is its slope there.
+
+The units confirm this. Every term in $y$ is a length, so $C_2$ is in meters and $C_1$ is in meters per second.
+
+::: {.mistake}
+**Adding one constant at the end.** When you integrate twice, a constant appears each time, and the first one is integrated along with everything else. Writing $y=-5t^2+C$ would leave out the starting velocity.
+:::
 
 ## 10.3 First methods {#s10-3}
 
-### 10.3.1 Direct integration {#s10-3-1}
+### 10.3.1 Direct integration {#s10-3-1}
 
-### 10.3.2 Separation of variables {#s10-3-2}
+If the right side contains only the input, integrate.
 
-### 10.3.3 First-order linear equations {#s10-3-3}
+::: {.concept}
+**Direct integration** solves $y'=f(x)$ and $y''=f(x)$. Integrate once for each order, add a constant each time, and then use the conditions.
+:::
 
+#### Worked example · A push that grows
+
+A cart starts at $x=0$ with velocity 2 m/s. Its acceleration grows with time as $6t$, in $\mathrm{m/s^2}$.
+
+$$
+v=3t^2+C_1,\qquad C_1=2
+$$
+$$
+x=t^3+2t+C_2,\qquad C_2=0
+$$
+
+After 2 s the cart is at $8+4=12$ meters. Using each condition as soon as you can keeps the work short.
+
+::: {.mistake}
+**Integrating an equation that contains the unknown.** For the tea, you cannot simply integrate $-0.1(T-20)$ with respect to $t$, because $T$ is an unknown function of $t$. The next two sections deal with such equations.
+:::
+
+### 10.3.2 Separation of variables {#s10-3-2}
+
+Water drains from a tank so that its depth falls at a rate proportional to the depth, $\dfrac{dh}{dt}=-0.1h$, with $t$ in minutes. The depth starts at 40 cm. Gather everything with $h$ on one side and everything with $t$ on the other.
+
+$$
+\frac{dh}{h}=-0.1\,dt
+$$
+
+Integrate both sides. One constant is enough.
+
+$$
+\ln h=-0.1t+C
+$$
+
+Now undo the logarithm. Write $A$ for $e^C$.
+
+$$
+h=e^Ce^{-0.1t}=A\,e^{-0.1t}
+$$
+
+At $t=0$ the depth is $A$, so $A=40$ and $h=40\,e^{-0.1t}$. The depth halves when $e^{-0.1t}=\tfrac12$, which gives $t=\ln2/0.1\approx6.93$ minutes. It halves again in the next 6.93 minutes.
+
+::: {.concept}
+**Separation of variables** works for $\dfrac{dy}{dx}=f(x)\,g(y)$. Where $g(y)\ne0$, divide by it, multiply by $dx$, and integrate each side.
+:::
+
+#### Worked example · The sled once more
+
+In Chapter 8 a sled had constant acceleration $2\,\mathrm{m/s^2}$, and $a=v\,dv/dx$. Can you recover its speed at each position?
+
+$$
+v\,\frac{dv}{dx}=2\quad\Rightarrow\quad v\,dv=2\,dx
+$$
+$$
+\tfrac12v^2=2x+C
+$$
+
+The sled starts from rest at $x=0$, so $C=0$ and $v=2\sqrt x$. These are the speed signs we began with.
+
+::: {.mistake}
+**Adding the constant too late.** The constant belongs right after the integration. From $\ln h=-0.1t+C$ you get $h=A\,e^{-0.1t}$, a **multiple** of the exponential. Writing $h=e^{-0.1t}+C$ gives a function that does not satisfy the equation.
+:::
+
+### 10.3.3 First-order linear equations {#s10-3-3}
+
+Write the tea equation with every $T$ on the left, $T'+0.1T=2$. Many processes have this form. Something drives the quantity toward a steady value, and the distance from that value dies away.
+
+::: {.concept}
+For $y'+p\,y=q$ with constants $p>0$ and $q$, the solution is
+
+$$
+y=\frac qp+A\,e^{-pt}.
+$$
+
+The **steady value** $q/p$ comes from setting $y'=0$. The second part fades away. The constant $A$ is the starting value minus the steady value.
+:::
+
+For the tea, the steady value is $2/0.1=20$ degrees and $A=80-20=60$.
+
+$$
+T=20+60\,e^{-0.1t}
+$$
+
+After 10 minutes the tea is at about $42.1^\circ\mathrm C$.
+
+Where does the formula come from? Multiply the equation by $e^{pt}$. The left side becomes the derivative of a product.
+
+$$
+\left(e^{pt}y\right)'=q\,e^{pt}
+$$
+
+Integrate, and divide by $e^{pt}$. The factor $e^{pt}$ is called an **integrating factor**. The same idea works when $q$ depends on $t$.
+
+#### Worked example · Falling through air
+
+Drop a light ball. Gravity speeds it up, and air resistance slows it down more and more as it moves faster. Suppose its downward speed obeys
+
+$$
+\frac{dv}{dt}=10-2v,
+$$
+
+in meters and seconds. The steady value is $10/2=5$ meters per second. The ball starts from rest, so $A=-5$.
+
+$$
+v=5\,(1-e^{-2t})
+$$
+
+```{=html}
+<figure><svg viewBox="0 0 560 256" role="img" aria-label="Speed of a falling object against time. It rises quickly at first and levels off just below five meters per second. A dashed straight line shows the speed without air resistance.">
+<path d="M70 14V206H530" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M70 46H520" stroke="#78928b" stroke-dasharray="6 5" stroke-width="2"/><path d="M70 206L174.39999999999998 20.400000000000006" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"/><path d="M70.0 206.0L79.0 190.8L88.0 177.0L97.0 164.5L106.0 153.3L115.0 143.0L124.0 133.8L133.0 125.5L142.0 117.9L151.0 111.1L160.0 104.9L169.0 99.3L178.0 94.2L187.0 89.6L196.0 85.5L205.0 81.7L214.0 78.3L223.0 75.2L232.0 72.4L241.0 69.9L250.0 67.7L259.0 65.6L268.0 63.7L277.0 62.0L286.0 60.5L295.0 59.1L304.0 57.9L313.0 56.8L322.0 55.7L331.0 54.8L340.0 54.0L349.0 53.2L358.0 52.5L367.0 51.9L376.0 51.3L385.0 50.8L394.0 50.4L403.0 50.0L412.0 49.6L421.0 49.2L430.0 48.9L439.0 48.7L448.0 48.4L457.0 48.2L466.0 48.0L475.0 47.8L484.0 47.6L493.0 47.5L502.0 47.3L511.0 47.2L520.0 47.1" fill="none" stroke="#006f69" stroke-width="4.5"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="80" y="20">v (m/s)</text><text x="181.6" y="29" fill="#b9481e">No air resistance</text><text x="286.0" y="91" fill="#006f69">With air resistance</text><g text-anchor="middle"><text x="54" y="52">5</text><text x="54" y="212">0</text><text x="250" y="226">1</text><text x="430" y="226">2</text><text x="340.0" y="248">Time t (s)</text></g></g></svg>
+<figcaption>Figure 10.3 The speed starts out growing at the rate of free fall and then levels off at the steady value.</figcaption></figure>
+```
+
+Check the start. At $t=0$ the slope is $10-0=10$, the same as in free fall, because there is no air resistance until the ball moves. After 0.5 s the speed is about 3.16 m/s. The steady value is called the **terminal speed**.
 
 ## 10.4 Second-order motion {#s10-4}
 
-### 10.4.1 Second-order linear equations with constant coefficients {#s10-4-1}
+### 10.4.1 Second-order linear equations with constant coefficients {#s10-4-1}
 
-### 10.4.2 Exponential and oscillatory solutions {#s10-4-2}
+Consider $y''+a\,y'+b\,y=0$ with constants $a$ and $b$. We need a function whose derivatives look like the function itself. The exponential $y=e^{rt}$ does. Each derivative brings down a factor $r$.
 
-### 10.4.3 Verification of solutions {#s10-4-3}
+$$
+r^2e^{rt}+a\,r\,e^{rt}+b\,e^{rt}=0
+$$
 
+The exponential is never zero, so divide by it.
 
+::: {.concept}
+The **characteristic equation** of $y''+a\,y'+b\,y=0$ is
+
+$$
+r^2+a\,r+b=0.
+$$
+
+If it has two different real roots $r_1$ and $r_2$, the general solution is
+
+$$
+y=C_1e^{r_1t}+C_2e^{r_2t}.
+$$
+:::
+
+A differential equation has become a quadratic equation.
+
+#### Worked example · Two exponentials
+
+Solve $y''+3y'+2y=0$ with $y(0)=1$ and $y'(0)=0$. The quadratic is $r^2+3r+2=(r+1)(r+2)=0$, so $r=-1$ or $r=-2$.
+
+$$
+y=C_1e^{-t}+C_2e^{-2t}
+$$
+
+The conditions give $C_1+C_2=1$ and $-C_1-2C_2=0$. These are two linear equations, as in Chapter 6. They give $C_1=2$ and $C_2=-1$, so $y=2e^{-t}-e^{-2t}$.
+
+### 10.4.2 Exponential and oscillatory solutions {#s10-4-2}
+
+A weight of mass $m$ hangs on a spring of stiffness $k$. Let $x$ be its displacement from the resting position. The spring always pulls it back, with a force $-kx$. Force equals mass times acceleration, so $m\,x''=-k\,x$.
+
+$$
+x''+\omega^2x=0,\qquad \omega=\sqrt{\frac km}
+$$
+
+Now $r^2=-\omega^2$ has no real solution. Look for a function whose second derivative is a **negative** multiple of itself. Cosine and sine both work.
+
+::: {.concept}
+The general solution of $x''+\omega^2x=0$ is
+
+$$
+x=C_1\cos\omega t+C_2\sin\omega t.
+$$
+
+The constants are $C_1=x(0)$ and $C_2=x'(0)/\omega$. The motion repeats after the period $2\pi/\omega$.
+:::
+
+The sign decides everything. In $x''=-\omega^2x$ the object is pulled back, and it swings. In $x''=+\omega^2x$ it is pushed away, and the solutions are the growing and shrinking exponentials $e^{\omega t}$ and $e^{-\omega t}$.
+
+#### Worked example · The missing constant
+
+In Section 1.3.2, dimensions alone told us that the period of a mass on a spring is $C\sqrt{m/k}$, with an unknown number $C$. Now we know it.
+
+$$
+\tau=\frac{2\pi}{\omega}=2\pi\sqrt{\frac mk}
+$$
+
+For $m=0.5\,\mathrm{kg}$ and $k=200\,\mathrm{N/m}$, $\omega=20$ radians per second and the period is about 0.314 s. The period does not depend on how far you pull the weight.
+
+Real weights slow down. Adding a resistance proportional to the velocity gives $x''+c\,x'+\omega^2x=0$. The quadratic $r^2+c\,r+\omega^2=0$ now decides among three kinds of motion.
+
+| Sign of $c^2-4\omega^2$ | Motion |
+|:--|:--|
+| Negative | Swings that die away |
+| Zero | The dividing case, no repeated swings |
+| Positive | Slow return, no repeated swings |
+
+Try all three in the experiment below.
+
+```{=html}
+<div class="lab" id="damped">
+<b>Explore · A weight on a spring</b>
+<p>The equation is x″ + c x′ + 25 x = 0. Set c to zero, and then slowly increase it. When does the weight stop swinging back and forth?</p>
+<svg viewBox="0 0 540 268" role="img" aria-label="Graph of the position of a weight on a spring against time.">
+<path d="M60 14V244M60 129H520" fill="none" stroke="#7a9593" stroke-width="1.8"/><path id="env10" fill="none" stroke="#8b9c9c" stroke-width="1.8" stroke-dasharray="5 5"/><path id="osc10" fill="none" stroke="#006f69" stroke-width="4"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="70" y="24">Position x (cm)</text><g text-anchor="middle"><text x="44" y="55">2</text><text x="44" y="135">0</text><text x="40" y="215">−2</text><text x="170" y="262">1</text><text x="280" y="262">2</text><text x="390" y="262">3</text><text x="496" y="262">4 s</text></g></g></svg>
+<div class="grid"><div><label for="c10">Resistance c · <b id="cv10"></b></label><input id="c10" type="range" min="0" max="20" step="0.5" value="1"></div><div><label for="u10">Starting velocity · <b id="uv10"></b></label><input id="u10" type="range" min="-10" max="10" step="1" value="0"></div></div>
+<output id="kind10" for="c10 u10" aria-live="polite"></output><p id="root10"></p><button type="button" id="reset10">Reset</button></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),X=t=>60+110*t,Y=x=>129-40*x,s=v=>String(Number(v.toFixed(2))).replace('-','−'),x0=2;
+function draw(){
+const c=+g('c10').value,u=+g('u10').value,D=c*c/4-25,a=c/2;let f,kind,root,env=0;
+if(D<0){const w=Math.sqrt(-D),B=(u+a*x0)/w;f=t=>Math.exp(-a*t)*(x0*Math.cos(w*t)+B*Math.sin(w*t));env=c?Math.hypot(x0,B):0;kind=c?'Swings that die away':'Steady swings';root='One cycle takes '+s(2*Math.PI/w)+' s.'+(c?' The swings shrink like e^(−'+s(a)+' t).':'')}
+else if(D===0){f=t=>Math.exp(-a*t)*(x0+(u+a*x0)*t);kind='The dividing case';root='Both values of r are −5. The weight returns without repeated swings.'}
+else{const q=Math.sqrt(D),r1=-a+q,r2=-a-q,A=(u-r2*x0)/(r1-r2);f=t=>A*Math.exp(r1*t)+(x0-A)*Math.exp(r2*t);kind='No repeated swings';root='The values of r are '+s(r1)+' and '+s(r2)+'. The slower one, '+s(r1)+', controls the return.'}
+let d='',e='',e2='';for(let i=0;i<=400;i++){const t=i/100,p=(i?'L':'M')+X(t).toFixed(1)+' ';d+=p+Y(f(t)).toFixed(1);if(env){e+=p+Y(env*Math.exp(-a*t)).toFixed(1);e2+=p+Y(-env*Math.exp(-a*t)).toFixed(1)}}
+g('osc10').setAttribute('d',d);g('env10').setAttribute('d',e+e2);
+g('cv10').textContent=c+' per second';g('uv10').textContent=s(u)+' cm/s';g('kind10').textContent=kind;g('root10').textContent=root;
+}
+g('c10').oninput=g('u10').oninput=draw;g('reset10').onclick=()=>{g('c10').value=1;g('u10').value=0;draw()};draw();
+})();
+</script>
+```
+
+::: {.mechanics}
+**A squeezed ruler.** Push the ends of a thin ruler toward each other. It stays straight until, quite suddenly, it bows sideways. In Mechanics of Solids you will find that its shape satisfies $y''+k^2y=0$, where $k$ grows with your push. The ends cannot move sideways, so $y(0)=0$ and $y(L)=0$. The first condition leaves $y=C\sin kx$. The second demands $C\sin kL=0$. For most values of $k$ this forces $C=0$, a straight ruler. A bowed shape is possible only when $kL=\pi,\;2\pi,\;3\pi$, and so on. The smallest of these tells you when the ruler first gives way.
+:::
+
+### 10.4.3 Verification of solutions {#s10-4-3}
+
+You can always check a solution without knowing how it was found.
+
+::: {.concept}
+**Three checks.**
+
+1. **The equation.** Substitute the function and its derivatives. The two sides must agree for every value of the input.
+2. **The conditions.** Evaluate the function, and its derivative if needed, at the given points.
+3. **The physics.** Check the units, the start, and what happens after a long time.
+:::
+
+#### Worked example · Testing two answers
+
+Two students solve $T'=-0.1(T-20)$ with $T(0)=80$. One finds $20+60e^{-0.1t}$ and the other finds $80e^{-0.1t}$.
+
+- **First answer.** The derivative is $-6e^{-0.1t}$. The right side is $-0.1(60e^{-0.1t})$, which is the same. At $t=0$ it gives 80. After a long time it approaches 20, the temperature of the room.
+- **Second answer.** The derivative is $-8e^{-0.1t}$. The right side is $-8e^{-0.1t}+2$. They differ by 2, so this is not a solution. The physics agrees, since the tea would cool all the way to $0^\circ\mathrm C$ in a warm room.
+
+::: {.mistake}
+**Checking only the starting value.** Both answers give 80 at $t=0$. A function can meet the condition and still fail the equation. Always substitute into the equation itself.
+:::
+
+::: {.mechanics}
+**Where you will meet these ideas.** In Dynamics, force equals mass times acceleration is a differential equation for the position. You will solve it for falling objects, springs, and vibrating machines. In Mechanics of Solids, differential equations describe the shapes of loaded beams and squeezed columns.
+:::
+
+## Check your readiness {#practice}
+
+Exercises 1 through 7 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Substitute every answer back into its equation.
+
+::: {.test-yourself}
+#### 1 · Order and linearity
+
+State the order of each equation and say whether it is linear. The unknown is $y$. 
+
+- First equation: $y'+3y=x^2$
+- Second equation: $y''+y^2=0$
+- Third equation: $y''+4y=\cos x$
+
+<details>
+<summary>Show solution</summary>
+
+The first is of order 1 and linear, since the square is on the input. The second is of order 2 and not linear, because $y$ is squared. The third is of order 2 and linear.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · Is it a solution?
+
+Check whether $y=x^3$ satisfies $x\,y'=3y$. Then check whether $y=x^2+1$ satisfies $y'=2x$ with $y(1)=3$.
+
+<details>
+<summary>Show solution</summary>
+
+For $y=x^3$, $x\,y'=x(3x^2)=3x^3=3y$, so it is a solution. The second function satisfies the equation, but $y(1)=2$, so it fails the condition. The correct choice is $y=x^2+2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · Integrate twice
+
+Solve $y''=12x$ with $y(0)=1$ and $y'(0)=-2$.
+
+<details>
+<summary>Show solution</summary>
+
+The first integration gives $y'=6x^2-2$. The second gives $y=2x^3-2x+1$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Separate and integrate
+
+Solve $y'=2x\,y$ with $y(0)=3$.
+
+<details>
+<summary>Show solution</summary>
+
+Separate to get $dy/y=2x\,dx$. Integrating gives $\ln y=x^2+C$, so $y=A\,e^{x^2}$. The condition gives $A=3$. Check that $y'=2x\,(3e^{x^2})$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · A steady value
+
+Solve $y'+2y=6$ with $y(0)=0$. What happens after a long time?
+
+<details>
+<summary>Show solution</summary>
+
+The steady value is $6/2=3$ and $A=0-3=-3$. The solution is $y=3(1-e^{-2t})$. It approaches 3.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · Two roots
+
+Solve $y''+5y'+6y=0$ with $y(0)=1$ and $y'(0)=0$.
+
+<details>
+<summary>Show solution</summary>
+
+The quadratic factors as $(r+2)(r+3)=0$. The conditions give $C_1+C_2=1$ and $-2C_1-3C_2=0$, so $C_1=3$ and $C_2=-2$. The solution is $y=3e^{-2t}-2e^{-3t}$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · Conditions at two ends
+
+Solve $y''=2$ with $y(0)=0$ and $y(3)=0$. Find the lowest point.
+
+<details>
+<summary>Show solution</summary>
+
+The general solution is $y=x^2+C_1x+C_2$. The conditions give $C_2=0$ and $C_1=-3$, so $y=x^2-3x$. The slope $2x-3$ is zero at $x=1.5$, where $y=-2.25$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · A coasting boat
+
+The crew of a boat stops rowing at 6 m/s. The water slows it so that $dv/dt=-0.5v$, in meters and seconds. Find its speed after 2 s and the total distance it coasts.
+
+<details>
+<summary>Show solution</summary>
+
+Separating variables gives $v=6e^{-0.5t}$. After 2 s the speed is $6e^{-1}\approx2.21$ meters per second. The distance after time $t$ is $\int_0^t6e^{-0.5s}\,ds=12(1-e^{-0.5t})$. It approaches 12 m.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · Juice on a table
+
+Juice at $4^\circ\mathrm C$ stands in a $24^\circ\mathrm C$ room. Its temperature satisfies $T'=-0.05(T-24)$ with $t$ in minutes. When does it reach $14^\circ\mathrm C$?
+
+<details>
+<summary>Show solution</summary>
+
+The solution is $T=24-20e^{-0.05t}$. It equals 14 when $e^{-0.05t}=\tfrac12$, so $t=\ln2/0.05\approx13.9$ minutes.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · A ball from a balcony
+
+A ball leaves a balcony 2 m above the ground, moving straight up at 8 m/s. Its acceleration is $-10\,\mathrm{m/s^2}$. Find its height as a function of time, its greatest height, and the time at which it lands.
+
+<details>
+<summary>Show solution</summary>
+
+Integrating twice gives $y=2+8t-5t^2$. The velocity $8-10t$ is zero at 0.8 s, where $y=5.2$ meters. Setting $y=0$ gives $t=(8+\sqrt{104})/10\approx1.82$ seconds. The other root is negative.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Pulled or struck
+
+A 2 kg weight hangs on a spring of stiffness 50 N/m. Find its motion if you pull it 0.1 m from rest and let go. Then find its motion if you strike it at the resting position so that it starts at 1 m/s.
+
+<details>
+<summary>Show solution</summary>
+
+Here $\omega=\sqrt{50/2}=5$ radians per second, and the period is $2\pi/5\approx1.26$ seconds in both cases. Pulled and released, $C_1=0.1$ and $C_2=0$, so $x=0.1\cos5t$. Struck, $C_1=0$ and $C_2=1/5$, so $x=0.2\sin5t$. Both are in meters.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · A skydiver
+
+A skydiver starts from rest, and her downward speed obeys $dv/dt=10-0.2v$, in meters and seconds. Find her terminal speed and the time to reach 90% of it.
+
+<details>
+<summary>Show solution</summary>
+
+The steady value is $10/0.2=50$ meters per second, and $v=50(1-e^{-0.2t})$. She reaches 90% when $e^{-0.2t}=0.1$, so $t=\ln10/0.2\approx11.5$ seconds.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 13 · A tilted clamp
+
+Clamp the strip of Figure 10.1 at its left end so that it points slightly downward there, with $y(0)=0$ and $y'(0)=-0.01$. Find its shape and the height of its tip.
+
+<details>
+<summary>Show solution</summary>
+
+The conditions give $C_2=0$ and $C_1=-0.01$, so $y=0.01x^2-0.01x$. At the tip, $y=0.01-0.01=0$. This is exactly the shape of the strip that rests on both ends. Two different sets of conditions can select the same solution.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 14 · Challenge · The first bow
+
+A ruler 0.3 m long is squeezed at its ends, and its shape satisfies $y''+k^2y=0$ with $y(0)=0$ and $y(0.3)=0$. Find the smallest positive $k$ that allows a bowed shape. How does it change if the ruler is half as long?
+
+<details>
+<summary>Show solution</summary>
+
+The general solution is $y=C_1\cos kx+C_2\sin kx$. The condition at 0 gives $C_1=0$. The condition at the other end is
+
+$$
+C_2\sin(0.3k)=0.
+$$
+
+A bowed shape needs $C_2\ne0$, so $0.3k=\pi$ and $k\approx10.5$ per meter. The shape is half of a sine wave. For half the length, $k$ must be twice as large, so a short ruler is harder to bow.
+
+</details>
+
+:::
+
+::: {.note}
+**Before you solve**, read the equation as a sentence. What does it say about the slope or the curl? Count the constants you expect, and find a condition for each. Afterward, substitute your answer back in. In Chapter 11 we bring all of these tools together and practice turning a physical situation into mathematics.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch09.html">← Chapter 9</a><a href="contents.html#ch10">Contents</a><a href="ch11.html">Chapter 11 →</a></footer>
 ```
-
