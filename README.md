@@ -48,6 +48,12 @@ The eleven chapters contain 20 interactive experiments and 131 exercises with so
 
 Please [open an issue](https://github.com/knakshat/MathPill/issues). Give the chapter and section, and say what looks wrong. Tell us about confusing explanations too.
 
+## License
+
+MathPill by Kalyana B. Nakshatrala is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). You may copy and share it if you give credit, use it noncommercially, and do not share changed versions. The full terms are in [LICENSE](LICENSE).
+
+For anything else, such as a translation or an adapted version, please ask first. The software libraries in `docs/libs` keep their own licenses.
+
 ## For maintainers
 
 ### Build the site
