@@ -46,7 +46,9 @@ Along the way, we will practice three decisions that arise whenever we use algeb
 
 ### 2.1.1 Algebraic manipulation {#s2-1-1}
 
+::: {.concept}
 An **expression** such as $k(u-u_0)$ represents a quantity. An **equation** such as $F=k(u-u_0)$ asserts that two expressions have equal values. You can rewrite an expression using an identity. To solve an equation, you must preserve the equality and keep track of the values for which it holds.
+:::
 
 Consider a spring that is unstretched when a slider is at coordinate $u_0$. At coordinate $u$, its extension is $u-u_0$. Take the positive axis to the right. The force the spring exerts on the slider is
 
@@ -90,9 +92,11 @@ d=\sqrt{\frac{4A}{\pi}}
 \approx11.28\,\mathrm{mm}.
 $$
 
-::: {.note .warn}
-**When a sign disappears.** For real $x$, $\sqrt{x^2}=|x|$. A diameter is positive, so $\sqrt{d^2}=d$. A velocity component can be negative. If $v^2=25\,\mathrm{m^2/s^2}$, then $v$ could be $+5$ or $-5\,\mathrm{m/s}$. The speed is $5\,\mathrm{m/s}$ either way.
+
+::: {.mistake}
+**Dropping the absolute value.** For real $x$, $\sqrt{x^2}=|x|$. A diameter is positive, so $\sqrt{d^2}=d$. A velocity component can be negative. If $v^2=25\,\mathrm{m^2/s^2}$, then $v$ could be $+5$ or $-5\,\mathrm{m/s}$. The speed is $5\,\mathrm{m/s}$ either way.
 :::
+
 
 ### 2.1.3 Factorization {#s2-1-3}
 
@@ -103,11 +107,13 @@ A=\frac{\pi}{4}(D^2-d^2)
 =\frac{\pi}{4}(D-d)(D+d).
 $$
 
+::: {.geometry}
 The first form subtracts the area of the hole from the area of the outer disk. In the second form, recognize the wall thickness $t=(D-d)/2$ and the mean diameter $d_m=(D+d)/2$. Substitution gives an exact relationship.
 
 $$
 A=\pi d_m t.
 $$
+:::
 
 ```{=html}
 <figure><svg viewBox="0 0 580 203" role="img" aria-label="The area of an annulus equals that of a rectangle with length equal to the mean circumference and height equal to the wall thickness.">
@@ -120,7 +126,9 @@ For $D=60\,\mathrm{mm}$ and $d=50\,\mathrm{mm}$, the wall is $5\,\mathrm{mm}$ th
 
 ### 2.1.4 Rational expressions {#s2-1-4}
 
+::: {.concept}
 A rational expression is a quotient of polynomials. Its denominator must be nonzero. You may cancel a common factor only where that factor is nonzero. For example,
+:::
 
 $$
 \frac{D^2-d^2}{D-d}=D+d,\qquad D\ne d.
@@ -208,15 +216,19 @@ $$
 
 The product vanishes at $t=0$, $t=t_0$, and $t=3t_0$. Dividing the original equation by $t$ would discard the starting instant. Factor first and then decide which instants the question asks for.
 
-::: {.note .warn}
+
+::: {.mistake}
 **Operations that can change the answer.** Dividing by an expression containing the unknown may remove a solution. Squaring both sides can introduce one. For example, squaring $\sqrt{x}=x-2$ gives the candidates $1$ and $4$. At $x=1$ the original sides are $1$ and $-1$. Only $4$ works.
 :::
 
+
 ### 2.2.3 Absolute values and inequalities {#s2-2-3}
 
+::: {.concept}
 An equation often identifies a boundary. An inequality describes the full set of permitted values. When you multiply or divide an inequality by a negative number, reverse its direction. For instance, $-2x\leq6$ gives $x\geq-3$.
 
 For $c\geq0$, the condition $|x|\leq c$ means $-c\leq x\leq c$. The condition $|x|>c$ instead means $x<-c$ **or** $x>c$.
+:::
 
 #### Worked example · An alignment tolerance
 
@@ -261,11 +273,15 @@ $$
 
 We have chosen the point A to eliminate one unknown from the second equation. It gives $R_B=6\,\mathrm{kN}$. Substitution into vertical force balance gives $R_A=12\,\mathrm{kN}$. The nearer rod carries twice the force.
 
+::: {.mechanics}
 **Independent check.** Take moments about B instead. The force at A gives $(12)(6)=72\,\mathrm{kN\,m}$. The downward load gives $(18)(4)=72\,\mathrm{kN\,m}$ in the opposite sense.
+:::
 
-::: {.note}
+
+::: {.concept}
 **Would two equations always suffice?** In numerical units of kilonewtons, compare $R_A+R_B=18$ with $2R_A+2R_B=36$. The second statement repeats the first, so infinitely many pairs remain possible. Replacing 36 by 35 makes the equations inconsistent. The moment equation supplies independent information about the location of the load.
 :::
+
 
 ### 2.3.2 Parametric equations {#s2-3-2}
 
@@ -276,7 +292,9 @@ R_B(x)=P\frac{x}{L},\qquad
 R_A(x)=P\left(1-\frac{x}{L}\right).
 $$
 
+::: {.geometry}
 Here $x$ is a **parameter**. It selects a pair of reaction forces. It need not represent time. Eliminating $x$ gives the straight line $R_B=P-R_A$. The physical restriction on $x$ confines the pair to the segment between $(P,0)$ and $(0,P)$.
+:::
 
 For $P=18\,\mathrm{kN}$ and $L=6\,\mathrm{m}$, every meter the load moves to the right transfers $3\,\mathrm{kN}$ from A to B.
 
@@ -395,7 +413,8 @@ Assume the allowable tensile stress stays fixed as the cross section changes. Do
 
 **Enlarging B alone buys no additional capacity at this position.** Enlarging A helps until B reaches its limit. The location of the load determines which change is useful.
 
-::: {.note}
+
+::: {.mechanics}
 **A design question.** Can we use the full capacity of both rods by moving the load? At that position, $R_A=C_A$ and $R_B=C_B$. Force balance gives $P=C_A+C_B$. Substitution into moment balance gives
 
 $$
@@ -404,6 +423,7 @@ $$
 
 For $C_A=24\,\mathrm{kN}$ and $C_B=12\,\mathrm{kN}$, the position is $2\,\mathrm{m}$ from A. The stronger rod should be closer to the load.
 :::
+
 
 This idealized calculation considers axial stress only. A real platform can also be limited by bending, connections, deflection, or other behavior omitted from this model.
 
@@ -426,6 +446,7 @@ Keep exact fractions while you work. If you replace $2/3$ by $0.67$ before calcu
 
 Write down the unknown, any restrictions on its values, and a check on your answer before opening each solution.
 
+::: {.test-yourself}
 #### 1 · A shifted reference position
 
 A spring with stiffness $8\,\mathrm{N/mm}$ is unstretched at $u_0=5\,\mathrm{mm}$. Find the signed restoring force when $u=2\,\mathrm{mm}$. Take rightward as positive.
@@ -437,6 +458,9 @@ $F_s=-8(2-5)=+24$ in newtons. The slider lies to the left of the reference posit
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 2 · A hollow shaft
 
 The outer diameter of a hollow shaft is $80\,\mathrm{mm}$ and its wall thickness is $4\,\mathrm{mm}$. Find the area and the diameter of a solid circle with the same area.
@@ -448,6 +472,9 @@ The inner diameter is $80-2(4)=72\,\mathrm{mm}$ and the mean diameter is $76\,\m
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 3 · Recovering an unknown stiffness
 
 A $30\,\mathrm{N/mm}$ spring is connected in series with an unknown spring. The pair has stiffness $12\,\mathrm{N/mm}$. Find the unknown stiffness.
@@ -459,6 +486,9 @@ In reciprocal stiffness units of millimeters per newton, $1/k_2=1/12-1/30=1/20$.
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 4 · A falling object
 
 A ball starts $15\,\mathrm{m}$ above the ground with upward velocity $10\,\mathrm{m/s}$. Use $y=15+10t-5t^2$ in meters and seconds. When does it reach the ground after release?
@@ -470,6 +500,9 @@ Set $y=0$ and divide by $-5$. Then $t^2-2t-3=(t-3)(t+1)=0$. The roots are $3$ an
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 5 · A root that is easy to lose
 
 The numerical displacement in millimeters is $u=t^3-6t^2+9t$ for $t$ in seconds. Find every time in $0\leq t\leq5$ at which $u=0$. Does the displacement change sign at $t=3$?
@@ -481,6 +514,9 @@ Factor $u=t(t-3)^2$. The times are $0$ and $3\,\mathrm{s}$. The squared factor i
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 6 · A tolerance interval
 
 A gauge reads $r=2u-3$, with both numerical readings in millimeters. Find the permitted values of $u$ if $|r|\leq0.4$.
@@ -492,6 +528,9 @@ Write $-0.4\leq2u-3\leq0.4$. Add 3 and divide by 2 to obtain $1.3\leq u\leq1.7$.
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 7 · Locating an unknown load
 
 The platform in Figure 2.1 has measured reactions $R_A=10\,\mathrm{kN}$ and $R_B=14\,\mathrm{kN}$. Ignore the earlier capacity limits for this calculation. Find the load magnitude and its position.
@@ -503,6 +542,9 @@ Vertical balance gives $P=24\,\mathrm{kN}$. Moment balance about A gives $x=6(14
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 8 · Two competing requirements
 
 A rod of length $1500\,\mathrm{mm}$ carries $24\,\mathrm{kN}$ in tension. Take $E=200\,000\,\mathrm{N/mm^2}$. The average tensile stress may not exceed $120\,\mathrm{MPa}$ and the extension may not exceed $0.60\,\mathrm{mm}$. Find the minimum area in this axial model.
@@ -521,6 +563,9 @@ Take the larger of the two lower bounds. At $300\,\mathrm{mm^2}$ the stress is $
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 9 · A moving load
 
 Double the area of rod A in the platform experiment. For a $30\,\mathrm{kN}$ load, find the entire interval of permitted positions. Check both endpoints with the sliders.
@@ -531,6 +576,8 @@ Double the area of rod A in the platform experiment. For a $30\,\mathrm{kN}$ loa
 Using meters and kilonewtons, $R_B=5x$ and $R_A=30-5x$. Rod B requires $5x\leq12$, or $x\leq2.4$. Rod A requires $30-5x\leq24$, or $x\geq1.2$. The permitted interval is $1.2\leq x\leq2.4$ in meters. A reaches its limit at the left endpoint and B reaches its limit at the right endpoint.
 
 </details>
+
+:::
 
 ::: {.note}
 **What to remember.** Preserve restrictions when you simplify. Check each candidate in the original equation. When several conditions must hold, take the intersection of their solution sets. For the platform we chose the smaller upper bound on load. For the rod in Exercise 8 we chose the larger lower bound on area.

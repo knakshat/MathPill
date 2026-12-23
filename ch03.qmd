@@ -50,9 +50,11 @@ A point $P=(x_P,y_P)$ gives two signed coordinates. The point $(3,-2)$ lies thre
 
 Two supports are at $C=(2,1)$ and $D=(8,4)$ in meters. Move the origin to C without rotating the axes. The new coordinates of D are $(8-2,4-1)=(6,3)$. The supports themselves have not moved. The coordinate differences stay the same in both descriptions.
 
-::: {.note}
+
+::: {.geometry}
 **A drawing habit.** Mark the positive axes on the sketch before writing equations. If an elevation drawing uses height above ground while a problem gives height above a hinge, account for the hinge elevation exactly once.
 :::
+
 
 ### 3.1.2 Distance between two points {#s3-1-2}
 
@@ -111,7 +113,9 @@ For a physical line in a drawing, slope is dimensionless if both axes use the sa
 
 ### 3.2.1 Similar triangles {#s3-2-1}
 
+::: {.concept}
 Triangles with two corresponding angles equal have the same shape. Corresponding lengths share a common scale factor. To pair the sides correctly, match the angles first.
+:::
 
 Consider a straight roof brace that rises $3\,\mathrm{m}$ over a run of $8\,\mathrm{m}$. A vertical post is placed $5\,\mathrm{m}$ horizontally from its lower end. How tall should the post be if its base is level with the lower end?
 
@@ -142,9 +146,11 @@ To see why, arrange four copies of the triangle inside a square of side $a+b$ wi
 
 The brace in Figure 3.2 has length $\sqrt{8^2+3^2}=\sqrt{73}\approx8.54\,\mathrm{m}$. The answer must exceed the longer leg, 8 m, and be shorter than the 11 m route along both legs. These bounds catch many input errors.
 
-::: {.note .warn}
-**Check the angle first.** In Figure 3.1 both boom positions have length 10 m, but the angle between them is only $30^\circ$. Adding their squared lengths would give the wrong chord. We need a relationship that includes the angle.
+
+::: {.mistake}
+**Using the Pythagorean theorem without a right angle.** In Figure 3.1 both boom positions have length 10 m, but the angle between them is only $30^\circ$. Adding their squared lengths would give the wrong chord. We need a relationship that includes the angle.
 :::
+
 
 ### 3.2.3 Law of sines and law of cosines {#s3-2-3}
 
@@ -188,7 +194,9 @@ If the baseline runs along a straight bank, the perpendicular distance from C to
 
 ### 3.3.1 Degrees and radians {#s3-3-1}
 
+::: {.concept}
 A full turn measures $360^\circ$. A radian measures the angle subtended by an arc whose length equals the radius. For an arc of length $s$ on a circle of radius $r$, the magnitude of the angle in radians is $s/r$. Since a full circumference is $2\pi r$, a full turn is $2\pi$ radians.
+:::
 
 $$
 30^\circ\frac{\pi\,\mathrm{rad}}{180^\circ}
@@ -247,9 +255,11 @@ An inverse trigonometric function returns one principal angle. The chosen range 
 
 For instance, $\arcsin(0.5)=30^\circ$, yet $\sin150^\circ$ also equals $0.5$. A calculated sine alone cannot tell you which way the boom leans. Check the sign of its horizontal projection.
 
-::: {.note}
+
+::: {.geometry}
 **Two possible triangles.** Suppose $A=30^\circ$, $a=5$ and $b=8$ in common length units. The sine law gives $\sin B=0.8$. Both $B\approx53.13^\circ$ and $B\approx126.87^\circ$ leave a positive third angle. Two triangles fit the data. A sketch or another measurement may be needed to select one.
 :::
+
 
 The notation $\sin^{-1}u$ usually means $\arcsin u$. The reciprocal of $\sin u$ is $1/\sin u$, also written $\csc u$.
 
@@ -283,11 +293,13 @@ The tension is positive. The negative horizontal component tells us that the cab
 
 The cable has slope $3/(-4)=-0.75$. A calculator returns $\arctan(-0.75)\approx-36.87^\circ$, a direction pointing down and right. The ratio has lost the separate signs of the two coordinates.
 
+::: {.concept}
 Use the two-argument function with the convention **vertical change first, horizontal change second**.
 
 $$
 \theta=\operatorname{atan2}(\Delta y,\Delta x).
 $$
+:::
 
 For the cable, $\operatorname{atan2}(3,-4)\approx143.13^\circ$. Reversing the endpoints gives $\operatorname{atan2}(-3,4)\approx-36.87^\circ$. The directions differ by half a turn. In software, check the argument order and the returned angle unit. Here angles are displayed in degrees, with a full turn added to negative values for the angle measured counterclockwise from positive $x$.
 
@@ -355,8 +367,9 @@ $$
 
 Choose each sign from the quadrant of **the half-angle**. For example, half of $240^\circ$ is $120^\circ$. The cosine is negative and the sine is positive.
 
-#### Mechanics connection · An inclined cut
+#### An inclined cut {#mechanics-connection-an-inclined-cut}
 
+::: {.mechanics}
 Imagine a bar under uniform uniaxial tension $\sigma$ along $x$. Let $\theta$ be the angle between the normal to a cut and the $x$ axis. For $0\leq\theta<90^\circ$, an inclined cut of area $A_s$ has projected area $A_s\cos\theta$. The axial force is therefore $\sigma A_s\cos\theta$. Projecting this force onto the cut normal introduces a second factor of $\cos\theta$. Dividing by $A_s$ gives the normal stress
 
 $$
@@ -365,6 +378,7 @@ $$
 $$
 
 For $\sigma=80\,\mathrm{MPa}$ and $\theta=60^\circ$, the normal stress is $20\,\mathrm{MPa}$. At $45^\circ$ it is $40\,\mathrm{MPa}$. This double-angle dependence helps explain why a physical rotation through $\theta$ corresponds to an angular change of magnitude $2\theta$ on Mohr's circle.
+:::
 
 ### 3.4.2 Small-angle approximations {#s3-4-2}
 
@@ -378,7 +392,9 @@ $$
 \cos\theta\approx1-\frac{\theta^2}{2}.
 $$
 
+::: {.mechanics}
 The vertical displacement is proportional to the angle to first order. The loss of reach is proportional to the square of the angle to leading order. Double a small rotation and the rise roughly doubles while the loss of reach roughly quadruples.
+:::
 
 | Rotation | Exact sine, rounded | Angle in radians | Relative error using the angle |
 |:--|--:|--:|--:|
@@ -459,12 +475,15 @@ slider.oninput=update;el('home3').onclick=()=>{slider.value=60;update()};update(
 </script>
 ```
 
+::: {.geometry}
 **Which distance belongs in the answer?** A clearance calculation needs the horizontal change of 3.660 m. The magnitude of the tip displacement is the 5.176 m chord. The distance traveled is the 5.236 m arc. An instrument measuring travel along the path would register about 60 mm more than a straight tape stretched from A to B.
+:::
 
 ## Check your readiness {#practice}
 
 Sketch the geometry first. Mark the known distances, the reference direction for each angle, and the quantity you are trying to find. Estimate its sign and size before using a calculator.
 
+::: {.test-yourself}
 #### 1 · A sloping member
 
 A member joins $P=(-2,5)$ to $Q=(4,-3)$ in meters. Find its length, slope, and intersection with the horizontal axis. Does the intersection lie on the member?
@@ -476,6 +495,9 @@ The coordinate changes are 6 and $-8$, so the length is 10 m and the slope is $-
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 2 · A cable in space
 
 A straight cable connects a mast top at $(0,0,8)$ to an anchor at $(6,3,0)$ in meters. Find the cable length and its acute angle above the horizontal as seen from the anchor.
@@ -487,6 +509,9 @@ The horizontal projection is $\sqrt{45}\,\mathrm{m}$. The cable length is $\sqrt
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 3 · A triangular load diagram
 
 A load intensity varies linearly from zero at the left end of a 6 m beam to $12\,\mathrm{kN/m}$ at the right. Find the intensity 1.5 m from the left end and the area under the entire diagram.
@@ -498,6 +523,9 @@ Similarity gives $w/12=1.5/6$, so $w=3\,\mathrm{kN/m}$. The triangle has area $(
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 4 · An inaccessible span
 
 Two survey lines of lengths 7 m and 9 m meet at $60^\circ$. Find the distance between their other ends and the enclosed area.
@@ -509,6 +537,9 @@ The cosine law gives $\sqrt{49+81-126\cos60^\circ}=\sqrt{67}\approx8.19\,\mathrm
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 5 · A missing side
 
 A triangle has $A=35^\circ$, $B=65^\circ$, and $a=12\,\mathrm{m}$. Find $b$ and check that the relative sizes of the sides make sense.
@@ -520,6 +551,9 @@ The sine law gives $b=12\sin65^\circ/\sin35^\circ\approx18.96\,\mathrm{m}$. Side
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 6 · A force measured from the vertical
 
 A 15 kN force points down and to the right, $20^\circ$ away from the downward vertical. Find its signed components with right and up positive.
@@ -531,6 +565,9 @@ The vertical component is adjacent to the given angle. Hence $F_y=-15\cos20^\cir
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 7 · Which quadrant?
 
 A directed segment has coordinate changes $(-3,-4)$. Find its angle measured counterclockwise from positive $x$ in the range $0^\circ$ to $360^\circ$. Why is the ordinary arctangent misleading?
@@ -542,6 +579,9 @@ Both coordinates are negative. The direction lies in quadrant III. The two-argum
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 8 · Normal stress on an inclined cut
 
 A bar carries a uniform uniaxial tensile stress of $120\,\mathrm{MPa}$. At what acute angle between the cut normal and the bar axis is the normal stress $30\,\mathrm{MPa}$? Find the acute angle between the cut plane and the axis as well.
@@ -553,6 +593,9 @@ The ratio is $\cos^2\theta=30/120=1/4$. The acute angle has positive cosine, so 
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 9 · A rotation tolerance
 
 A horizontal arm of length 1 m rotates upward by $10^\circ$. Is the estimate $L\theta$ for the vertical displacement accurate to within 1 mm?
@@ -564,6 +607,9 @@ The estimate is $1000(\pi/18)\approx174.53\,\mathrm{mm}$. The exact rise is $100
 
 </details>
 
+:::
+
+::: {.test-yourself}
 #### 10 · A rotating blade
 
 A point 3 m from the hub rotates through $90^\circ$. Find its travel distance, displacement magnitude, and the area swept by the radial segment.
@@ -574,6 +620,8 @@ A point 3 m from the hub rotates through $90^\circ$. Find its travel distance, d
 The rotation is $\pi/2$ radians. Travel is $3\pi/2\approx4.71\,\mathrm{m}$. The chord is $2(3)\sin45^\circ=3\sqrt{2}\approx4.24\,\mathrm{m}$. The swept sector area is $9\pi/4\approx7.07\,\mathrm{m^2}$.
 
 </details>
+
+:::
 
 ::: {.note}
 **Before leaving the sketch**, identify the endpoints, the reference axis for each angle, and the distinction between a projection, a straight distance, and a path length. In Chapter 4 we will combine signed coordinate differences into a single object, a vector, and use it to describe displacements and forces.
