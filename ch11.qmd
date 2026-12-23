@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,61 +17,633 @@ format:
 
 
 ```{=html}
-<article><small>Part IV · Chapter 11</small><h1>From Mathematical Concepts to Mechanics Problems</h1><p>How do you decide which mathematics to use when the problem gives you only a sketch and a few measurements?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Integrated problems in statics, dynamics, and mechanics of solids</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part IV · Chapter 11</small><h1>From Mathematical Concepts to Mechanics Problems</h1>
+<div class="jump"><a href="#s11-1">11.1 Formulating</a><a href="#s11-2">11.2 Constraints</a><a href="#s11-3">11.3 Methods</a><a href="#s11-4">11.4 Checking</a><a href="#s11-5">11.5 Full problems</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A friend wants to hang a lantern between two hooks and hands you a sketch. The lantern weighs 50 N. Hook A is 4 m to the left of the ring and 3 m above it. Hook B is 3 m to the right and 4 m above. Will cords that can each hold 45 N be strong enough? Nobody tells you which formula to use. **How do you decide which mathematics to use when the problem gives you only a sketch and a few measurements?**
+
+```{=html}
+<figure><svg viewBox="0 0 560 312" role="img" aria-label="A lantern hangs from a ring held by two cords. The left hook is four meters to the left and three meters above the ring. The right hook is three meters to the right and four meters above it.">
+<defs><marker id="o11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker></defs>
+<path d="M114 80L290 212L422 36" fill="none" stroke="#006f69" stroke-width="4.5"/><path d="M290 212V226M276 234L290 224L304 234Z" stroke="#15374c" stroke-width="2.5" fill="#15374c"/><rect x="277" y="234" width="26" height="34" rx="4" fill="#ffd98a" stroke="#15374c" stroke-width="2.5"/><circle cx="290" cy="212" r="7" fill="white" stroke="#15374c" stroke-width="3"/>
+<g fill="#15374c"><circle cx="114" cy="80" r="6"/><circle cx="422" cy="36" r="6"/></g>
+<path d="M114 92V212H276M304 212H422V48" fill="none" stroke="#78928b" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M324 236V288" stroke="#b9481e" stroke-width="4.5" marker-end="url(#o11)"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="88" y="86">A</text><text x="436" y="42">B</text><text x="193" y="234" text-anchor="middle">4 m</text><text x="102" y="150" text-anchor="end">3 m</text><text x="374" y="234" text-anchor="middle">3 m</text><text x="434" y="124">4 m</text><text x="338" y="276" fill="#b9481e">50 N</text></g></svg>
+<figcaption>Figure 11.1 The sketch you were given, with the measurements marked on it.</figcaption></figure>
+```
+
+You already have the mathematics. This chapter is about the steps around it. We will carry the lantern through all of them.
+
+::: {.concept}
+**Six steps for any problem.**
+
+1. **Sketch** the situation and mark what you know.
+2. **Name** the unknowns, the axes, and the positive directions.
+3. **Write** the equations that the words and the sketch give you.
+4. **Solve** them.
+5. **Check** the units, the signs, and a simple case.
+6. **Say** what the answer means, in a sentence.
+:::
+
+::: {.note}
+**Before you begin.** This chapter draws on all the others, and each step points back to the section it uses. You do not need a mechanics course. Whenever a physical rule is needed, it is stated.
+
+**Choose your path.** Read Sections 11.1, 11.2, and 11.4 before any of the three courses. In Section 11.5, begin with the cable for Statics, the elevator for Dynamics, and the rod for Mechanics of Solids.
+:::
 
 ## 11.1 Formulating a problem {#s11-1}
 
-### 11.1.1 Translating physical statements into mathematical equations {#s11-1-1}
+### 11.1.1 Translating physical statements into mathematical equations {#s11-1-1}
 
-### 11.1.2 Identifying knowns and unknowns {#s11-1-2}
+Problems arrive in words. Many phrases have a standard translation.
 
-### 11.1.3 Selecting coordinate systems {#s11-1-3}
+| The words say | The mathematics says | Section |
+|:--|:--|:--|
+| The object stays at rest | The forces add up to zero | 4.3 |
+| It does not turn | The turning effects cancel | 2.3 |
+| It rises at a steady rate | The derivative is constant | 8.1 |
+| The rate is proportional to the amount | $y'=k\,y$ | 10.3 |
+| The two directions are perpendicular | $\mathbf a\cdot\mathbf b=0$ | 5.1 |
+| The total load | $\int w\,dx$ | 9.1 |
 
-### 11.1.4 Establishing sign conventions {#s11-1-4}
+The lantern **hangs at rest**. So the pull of cord A, the pull of cord B, and the weight add up to the zero vector.
 
+$$
+\mathbf T_A+\mathbf T_B+\mathbf W=\mathbf 0
+$$
+
+That single line is the heart of the problem. Everything else describes the three arrows.
+
+### 11.1.2 Identifying knowns and unknowns {#s11-1-2}
+
+Make a list before you calculate. Give each quantity a symbol, a unit, and a status.
+
+| Quantity | Symbol | Status |
+|:--|:--|:--|
+| Weight of the lantern | $W=50\,\mathrm N$ | Known |
+| Direction of each cord | Unit vectors | Known from the sketch |
+| Size of each pull | $T_A,\;T_B$ | **Unknown** |
+| Weight of the cords | | Neglected |
+
+The last row is an **assumption**. The cords are light compared with the lantern, so we leave their weight out. Write assumptions down. If an answer looks wrong later, look there first.
+
+::: {.mistake}
+**Hunting for a formula that contains the given numbers.** Ask first what you want to know, and then what determines it. Some of the numbers in a problem may not matter, and a number that you need may be missing.
+:::
+
+### 11.1.3 Selecting coordinate systems {#s11-1-3}
+
+Put the origin at the ring. With $x$ to the right and $y$ up, the directions of the cords come from the sketch. Both cords are 5 m long, since $\sqrt{4^2+3^2}=5$.
+
+$$
+\mathbf e_A=\left(-\tfrac45,\;\tfrac35\right),\qquad
+\mathbf e_B=\left(\tfrac35,\;\tfrac45\right)
+$$
+
+Balance the horizontal and vertical parts.
+
+$$
+-\tfrac45T_A+\tfrac35T_B=0
+$$
+$$
+\tfrac35T_A+\tfrac45T_B=50
+$$
+
+The first equation gives $T_B=\tfrac43T_A$. The second then gives $T_A=30$ and $T_B=40$, in newtons.
+
+Could you have chosen better axes? Look at the dot product of the two directions. It is $-\tfrac{12}{25}+\tfrac{12}{25}=0$, so the cords happen to be perpendicular. Take one axis along each cord. Then each pull appears in only one equation and must balance the part of the weight along its own cord.
+
+$$
+T_A=50\left(\tfrac35\right)=30,\qquad T_B=50\left(\tfrac45\right)=40
+$$
+
+::: {.concept}
+The choice of axes never changes the physical answer. It changes how much work you do. Good axes line up with as many unknowns as possible.
+:::
+
+### 11.1.4 Establishing sign conventions {#s11-1-4}
+
+Before writing an equation, decide which directions are positive, and draw them on the sketch. For an unknown force, assume a direction. We assumed that each cord **pulls** on the ring, so a positive $T$ means a pull.
+
+::: {.mistake}
+**Changing the convention halfway.** With up positive, the weight contributes $-50\,\mathrm N$ to the vertical balance. Moving it to the other side of the equation makes it $+50$, as we wrote above. Change the sign once. Changing it twice turns the lantern into a balloon.
+:::
 
 ## 11.2 Recognizing constraints {#s11-2}
 
-### 11.2.1 Identifying geometric constraints {#s11-2-1}
+### 11.2.1 Identifying geometric constraints {#s11-2-1}
 
-### 11.2.2 Counting equations and unknowns {#s11-2-2}
+A **constraint** is something that the geometry does not allow to change. It gives you an equation for free.
 
-### 11.2.3 Distinguishing independent and dependent equations {#s11-2-3}
+- **A ladder keeps its length.** If its foot is at $x$ and its top at $y$, then $x^2+y^2=L^2$.
+- **A wheel rolls without slipping.** When it turns through $\theta$ radians, it moves forward by $R\,\theta$.
+- **A rope does not stretch.** Its total length stays fixed.
 
-### 11.2.4 Exploiting symmetry {#s11-2-4}
+#### Worked example · A rope and a pulley
 
+One end of a rope is tied to the ceiling. The rope runs down, under a pulley that carries a load, back up over a fixed pulley, and down to your hand. You pull 1 m of rope. How far does the load rise?
+
+Two stretches of rope hold the load, and both must become shorter as it rises. If the load rises by $s$, those stretches lose $2s$ in all. That rope has to come out at your end, so $2s=1$ and the load rises half a meter. Differentiate the constraint, and the speeds follow the same rule. The load rises at half the speed of your hand.
+
+### 11.2.2 Counting equations and unknowns {#s11-2-2}
+
+::: {.concept}
+Count before you solve. You need as many **independent** equations as unknowns.
+
+- **Too few equations.** You have missed a constraint or a physical law, or the problem needs more information.
+- **Too many.** Some repeat the others, or they contradict each other.
+:::
+
+The lantern has two unknown pulls and two balances, one for each direction in the plane. The count fits. Add a third cord in the same plane, and there are three unknowns but still only two balances. Then you would have to know how much each cord stretches, as we saw for the platform in Section 6.3.
+
+### 11.2.3 Distinguishing independent and dependent equations {#s11-2-3}
+
+Can you get a third equation for the lantern by balancing the forces along a slanted direction? Try the direction $(1,1)$. The result is the sum of the horizontal and vertical equations.
+
+$$
+-\tfrac15T_A+\tfrac75T_B=50
+$$
+
+It is true, and it holds for 30 and 40. But it contains nothing new. In a plane, every direction is a combination of two, so the forces on a single point give only two independent equations.
+
+A dependent equation is still useful. It makes a good check.
+
+### 11.2.4 Exploiting symmetry {#s11-2-4}
+
+Suppose both hooks are 4 m above the ring and 3 m to either side. The left half of the picture mirrors the right half, so the two pulls must be equal. One unknown remains.
+
+$$
+2\,T\left(\tfrac45\right)=50\quad\Rightarrow\quad T=31.25\,\mathrm N
+$$
+
+::: {.mistake}
+**Assuming symmetry that is not there.** The shape **and** the load must both be symmetric. The platform in Chapter 2 hung from two matching rods, but its load stood closer to A. The rods carried 12 kN and 6 kN.
+:::
 
 ## 11.3 Choosing a method {#s11-3}
 
-### 11.3.1 Selecting appropriate differential elements {#s11-3-1}
+### 11.3.1 Selecting appropriate differential elements {#s11-3-1}
 
-### 11.3.2 Recognizing when to differentiate or integrate {#s11-3-2}
+A tank holds water 3 m deep. How hard does the water push on a wall that is 2 m wide? The push on each square meter, called the **pressure**, grows with depth. It is about $10\,y$ in $\mathrm{kN/m^2}$, where $y$ is the depth in meters.
 
+```{=html}
+<figure><svg viewBox="0 0 560 250" role="img" aria-label="Water presses on a wall. The arrows grow longer with depth. A thin horizontal strip at depth y has height dy and spans the full width of two meters.">
+<rect x="40" y="40" width="150" height="180" fill="#d3e9ee"/><path d="M40 40H190" stroke="#2d7f95" stroke-width="3"/><rect x="190" y="26" width="12" height="194" fill="#8b9c9c" stroke="#15374c" stroke-width="2"/><g stroke="#b9481e" stroke-width="3.5" marker-end="url(#o11)"><path d="M157 88H187"/><path d="M136 124H187"/><path d="M114 160H187"/><path d="M92 196H187"/></g>
+<rect x="310" y="40" width="130" height="180" fill="#d3e9ee" stroke="#15374c" stroke-width="2"/><rect x="310" y="130" width="130" height="12" fill="#b9481e"/><path d="M294 40V130M288 40H300M288 130H300" stroke="#15374c" stroke-width="1.6"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="115" y="28" text-anchor="middle">Side view</text><text x="375" y="28" text-anchor="middle">The wall</text><text x="278" y="92">y</text><text x="450" y="142" fill="#b9481e">Strip, dy</text><text x="375" y="242" text-anchor="middle">2 m</text><text x="450" y="206">3 m deep</text></g></svg>
+<figcaption>Figure 11.2 The water pushes harder at greater depth. Along a thin horizontal strip, the push per square meter is the same.</figcaption></figure>
+```
+
+Which way should you slice the wall? Along a vertical strip the push varies from top to bottom. Along a thin **horizontal** strip it is the same everywhere. The strip has area $2\,dy$, so it feels a force $10y\,(2\,dy)$.
+
+$$
+\int_0^{3}20\,y\,dy=\left[10y^2\right]_0^3=90\,\mathrm{kN}
+$$
+
+::: {.concept}
+**Slice so that the changing quantity is constant on each piece.**
+
+- If it varies along a length, use thin slices across that length.
+- If it varies with depth, use horizontal strips.
+- If it varies with the distance from a center, use thin rings of area $2\pi r\,dr$.
+:::
+
+### 11.3.2 Recognizing when to differentiate or integrate {#s11-3-2}
+
+Ask what you have and what you want.
+
+| You have | You want | Tool |
+|:--|:--|:--|
+| An amount | Its rate, or its slope | Differentiate |
+| A rate, or a density | The total amount | Integrate |
+| A quantity with one free choice | The best choice | Differentiate |
+| A rate that depends on the amount itself | The amount | Differential equation |
+| Several balances | Several unknowns | Linear equations |
+| A size and a direction | Its parts | Vectors |
+
+The units often decide. If your data are in meters per second and you want meters, you must multiply by time, so you integrate. If you want $\mathrm{m/s^2}$, you must divide by time, so you differentiate.
+
+```{=html}
+<div class="lab" id="tools">
+<b>Explore · Which tool fits?</b>
+<p id="ask11" style="font-size:19px;color:#102d43"></p>
+<div id="pick11" role="group" aria-label="Choose a tool" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div>
+<output id="tell11" aria-live="polite"></output><p id="why11"></p>
+<div class="bar"><span id="count11"></span><button type="button" id="next11">Next question</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'11'),C=['Vectors','Linear equations','Differentiate','Integrate','Differential equation'],Q=[
+['You know the depth of the water in a tank at every moment. How fast is it rising at noon?',2,'You have an amount and want its rate at one instant. See Section 8.1.'],
+['You know the flow into a tank at every moment. How much water came in during the morning?',3,'You have a rate and want a total. See Section 9.1.'],
+['A rope pulls a sled at an angle. How much of the pull acts along the ground?',0,'You want the part of a force in one direction. Take a dot product, as in Section 5.1.'],
+['A shelf hangs from two ropes. You know its weight and where it sits. How hard does each rope pull?',1,'Two unknown pulls and two balances give two equations. See Sections 2.3 and 6.2.'],
+['A cold drink warms at a rate that depends on its own temperature. When will it reach 15 °C?',4,'The unknown appears in the equation for its own rate. See Section 10.3.'],
+['A box must hold 2 liters. Which shape uses the least cardboard?',2,'At the smallest value inside the domain, the slope is zero. See Section 8.4.'],
+['Gravel lies unevenly on a plank. Where does it balance?',3,'Add up the turning effects of thin slices. See Section 9.3.'],
+['You know both ends of a cable and how hard it pulls. What force acts on the bolt?',0,'The ends give a direction, and the pull gives a size. See Section 4.3.']];
+let i=0,done=false,right=0;
+C.forEach((c,j)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{
+const ok=j===Q[i][1];if(!done&&ok)right++;done=true;
+g('tell').textContent=ok?'Yes. '+c+'.':'Not the best fit.';g('why').textContent=ok?Q[i][2]:'What do you know, and what do you want? Try another tool.';if(ok)[...g('pick').children].forEach((x,k)=>{x.style.background=k===j?'#006f69':'';x.style.color=k===j?'white':''});
+status()};g('pick').append(b)});
+function status(){g('count').textContent='Question '+(i+1)+' of '+Q.length+' · '+right+' right on the first try'}
+function show(){done=false;g('ask').textContent=Q[i][0];g('tell').textContent='';g('why').textContent='';[...g('pick').children].forEach(x=>{x.style.background='';x.style.color=''});g('next').textContent=i===Q.length-1?'Start again':'Next question';status()}
+g('next').onclick=()=>{i=(i+1)%Q.length;if(!i)right=0;show()};show();
+})();
+</script>
+```
 
 ## 11.4 Interpreting a solution {#s11-4}
 
-### 11.4.1 Checking dimensions {#s11-4-1}
+### 11.4.1 Checking dimensions {#s11-4-1}
 
-### 11.4.2 Examining limiting cases {#s11-4-2}
+For the wall, three students give three formulas for the total force. The pressure grows by $\gamma$ per meter of depth, with $\gamma$ in $\mathrm{kN/m^3}$. The width is $b$ and the depth is $h$.
 
-### 11.4.3 Interpreting negative solutions {#s11-4-3}
+$$
+\tfrac12\gamma bh,\qquad \tfrac12\gamma bh^2,\qquad \tfrac12\gamma b^2h^2
+$$
 
-### 11.4.4 Assessing the physical plausibility of results {#s11-4-4}
+A force must come out in kilonewtons. The units are $\mathrm{kN/m}$, $\mathrm{kN}$, and $\mathrm{kN\,m}$, so only the second can be right. With $\gamma=10$, $b=2$, and $h=3$ it gives 90 kN, as before. Units cannot confirm the factor $\tfrac12$. For that you need the integral or a special case.
 
+### 11.4.2 Examining limiting cases {#s11-4-2}
+
+Push a formula to an extreme where you already know the answer. Hang the lantern from two matching hooks, with each cord at an angle $\theta$ above the horizontal.
+
+$$
+T=\frac{W}{2\sin\theta}
+$$
+
+- **Cords straight up,** $\theta=90^\circ$. Then $T=W/2$. Each cord carries half, as it should.
+- **Cords nearly level,** $\theta\to0$. Then $\sin\theta\to0$, and $T$ grows without limit.
+
+At $\theta=5^\circ$ each cord pulls with about 287 N to hold a 50 N lantern. **No cord can hold a weight and be perfectly level.** A level cord has no upward part at all.
+
+```{=html}
+<div class="lab" id="lantern">
+<b>Explore · Move the hooks</b>
+<p>Lower both hooks until the cords are almost level. Predict what happens to the pulls first.</p>
+<svg viewBox="0 0 560 330" role="img" aria-label="A lantern hanging from two cords whose hooks can be moved. Thicker cords carry larger pulls.">
+<g id="cords11" stroke="#006f69" stroke-linecap="round"><path id="ca11"/><path id="cb11"/></g><g fill="#15374c"><circle id="ha11" r="7"/><circle id="hb11" r="7"/></g><path d="M280 250V264M266 272L280 262L294 272Z" stroke="#15374c" stroke-width="2.5" fill="#15374c"/><rect x="267" y="272" width="26" height="34" rx="4" fill="#ffd98a" stroke="#15374c" stroke-width="2.5"/><circle cx="280" cy="250" r="7" fill="white" stroke="#15374c" stroke-width="3"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text id="la11"></text><text id="lb11" text-anchor="end"></text><text x="302" y="298">50 N</text></g></svg>
+<div class="grid"><div><label for="a11">Hook A, distance left · <b id="av11"></b></label><input id="a11" type="range" min="1" max="5" step="0.5" value="4"></div><div><label for="p11">Hook A, height · <b id="pv11"></b></label><input id="p11" type="range" min="0.25" max="5" step="0.25" value="3"></div><div><label for="b11">Hook B, distance right · <b id="bv11"></b></label><input id="b11" type="range" min="1" max="5" step="0.5" value="3"></div><div><label for="q11">Hook B, height · <b id="qv11"></b></label><input id="q11" type="range" min="0.25" max="5" step="0.25" value="4"></div></div>
+<output id="pull11" for="a11 p11 b11 q11" aria-live="polite"></output><p id="chk11"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="flat11">Nearly level cords</button><button type="button" id="same11">Matching hooks</button><button type="button" id="reset11">Reset</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'11'),K=['a','p','b','q'];
+function draw(){
+const [a,p,b,q]=K.map(k=>+g(k).value),A=Math.hypot(a,p),B=Math.hypot(b,q),h=50/(p/a+q/b),TA=h*A/a,TB=h*B/b,x1=280-46*a,y1=250-46*p,x2=280+46*b,y2=250-46*q;
+K.forEach((k,i)=>g(k+'v').textContent=[a,p,b,q][i]+' m');
+g('ca').setAttribute('d','M'+x1+' '+y1+'L280 250');g('cb').setAttribute('d','M'+x2+' '+y2+'L280 250');
+g('ca').setAttribute('stroke-width',Math.min(14,2+TA/14).toFixed(1));g('cb').setAttribute('stroke-width',Math.min(14,2+TB/14).toFixed(1));
+g('ha').setAttribute('cx',x1);g('ha').setAttribute('cy',y1);g('hb').setAttribute('cx',x2);g('hb').setAttribute('cy',y2);
+g('la').setAttribute('x',Math.max(8,x1-16));g('la').setAttribute('y',Math.max(16,y1-14));g('la').textContent='A';g('lb').setAttribute('x',Math.min(552,x2+16));g('lb').setAttribute('y',Math.max(16,y2-14));g('lb').textContent='B';
+g('pull').textContent='Cord A pulls with '+TA.toFixed(1)+' N, cord B with '+TB.toFixed(1)+' N';
+g('chk').textContent='Upward parts '+(TA*p/A).toFixed(1)+' + '+(TB*q/B).toFixed(1)+' = 50.0 N. Sideways parts '+h.toFixed(1)+' N each, in opposite directions.';
+}
+const set=v=>{K.forEach((k,i)=>g(k).value=v[i]);draw()};
+K.forEach(k=>g(k).oninput=draw);g('flat').onclick=()=>set([5,0.25,5,0.25]);g('same').onclick=()=>set([3,4,3,4]);g('reset').onclick=()=>set([4,3,3,4]);draw();
+})();
+</script>
+```
+
+### 11.4.3 Interpreting negative solutions {#s11-4-3}
+
+A negative number is a message. What it says depends on the quantity.
+
+| Negative result | What it may mean |
+|:--|:--|
+| A force component | It points opposite to the positive direction |
+| A velocity | The object moves backward |
+| The pull in a rope | Impossible, since a rope cannot push. Change the model |
+| A time | Before the start. Often outside the domain |
+| A length or a mass | There is a mistake |
+
+A platform link in Section 6.2 could push **or** pull, so a negative value was acceptable there. A cord cannot push. The mathematics is the same, and the object decides.
+
+### 11.4.4 Assessing the physical plausibility of results {#s11-4-4}
+
+Keep a few familiar sizes in mind and compare.
+
+| Quantity | Typical size |
+|:--|:--|
+| Weight of an apple | 1 N |
+| Weight of an adult | 700 N |
+| Walking speed | 1.4 m/s |
+| Highway speed | 30 m/s |
+| Strain in a steel part in ordinary use | Below 0.002 |
+
+A result need not match exactly. If it is off by a factor of a thousand, look for a missing prefix.
+
+#### Resolving the opening question
+
+The pulls are 30 N and 40 N. They are positive, as pulls must be. Each is smaller than the weight, which makes sense because the cords are steep and share the load. The cord closer to vertical carries more. Check the sideways parts, $30\left(\tfrac45\right)=24$ and $40\left(\tfrac35\right)=24$. They cancel.
+
+**Yes, cords that hold 45 N are strong enough, but with little to spare in cord B.** A careful builder would choose stronger ones, since wind and movement add to the load.
+
+How did we decide which mathematics to use? The words “at rest” gave a vector equation. The sketch gave the directions. Two unknowns called for two equations. **The question and the sketch chose the tools.**
 
 ## 11.5 Short synthesis problems {#s11-5}
 
-### 11.5.1 Resolving a cable force from anchor coordinates {#s11-5-1}
+Each problem follows the six steps. Cover the solution and try each step yourself before you read on.
 
-### 11.5.2 Inferring displacement from a velocity graph {#s11-5-2}
+### 11.5.1 Resolving a cable force from anchor coordinates {#s11-5-1}
 
-### 11.5.3 Estimating axial strain from a measured extension {#s11-5-3}
+**The situation.** A steel cable steadies a pole. It runs from a bolt in the ground at $P=(6,3,0)$ to the top of the pole at $Q=(0,0,6)$, in meters, with $z$ upward. A gauge shows that the cable pulls with 1.8 kN. How hard does it try to lift the bolt out of the ground, and how hard does it drag the bolt sideways?
 
+**Sketch and name.** The bolt is pulled **toward** the top of the pole. The unknown is the force vector $\mathbf F$ on the bolt. Expect the signs $(-,-,+)$.
 
+**Write.** The direction is destination minus start.
+
+$$
+\mathbf r_{PQ}=(-6,\;-3,\;6)\,\mathrm m
+$$
+
+Its length is $\sqrt{36+9+36}=9$ meters.
+
+**Solve.** Multiply the unit direction by the pull.
+
+$$
+\mathbf F=\frac{1.8}{9}(-6,-3,6)=(-1.2,\,-0.6,\,1.2)\,\mathrm{kN}
+$$
+
+The upward part is 1.2 kN. The sideways part has size $\sqrt{1.2^2+0.6^2}\approx1.34$ kilonewtons.
+
+**Check.** The signs match the prediction. The three parts recover the pull, since $\sqrt{1.44+0.36+1.44}=1.8$.
+
+**Say.** The bolt must resist 1.2 kN of lifting, about the weight of a 120 kg mass, and a slightly larger sideways drag toward the pole.
+
+### 11.5.2 Inferring displacement from a velocity graph {#s11-5-2}
+
+**The situation.** The controller of an elevator records its velocity. Where does it end up relative to its starting point, and how far does it travel?
+
+```{=html}
+<figure><svg viewBox="0 0 560 210" role="img" aria-label="Velocity of an elevator. It rises to three meters per second in two seconds, holds until six, returns to zero at eight, rests until ten, drops to minus two at eleven, holds until fourteen, and returns to zero at fifteen.">
+<path d="M60 112L122 34H246L308 112Z" fill="#cfe8df"/><path d="M370 112L401 164H494L525 112Z" fill="#f3d9cc"/><path d="M60 18V178M60 112H540" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<path d="M60 112L122 34H246L308 112H370L401 164H494L525 112" fill="none" stroke="#15374c" stroke-width="4"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="70" y="20">Velocity (m/s), up is positive</text><g text-anchor="middle"><text x="44" y="40">3</text><text x="42" y="170">−2</text><text x="122" y="132">2</text><text x="246" y="132">6</text><text x="308" y="132">8</text><text x="370" y="104">10</text><text x="401" y="104">11</text><text x="494" y="104">14</text><text x="525" y="104">15</text><text x="215" y="200">Time (s)</text></g></g></svg>
+<figcaption>Figure 11.3 The motion of an elevator, read from its controller. Estimate the two shaded areas before you read on.</figcaption></figure>
+```
+
+**Sketch and name.** Up is positive. We have a rate and want a total, so we need areas. Above the axis the elevator rises. Below the axis it descends.
+
+**Write and solve.** Both shapes are trapezoids. Use half the sum of the parallel sides times the height.
+
+$$
+\tfrac12(8+4)(3)=18\,\mathrm m
+$$
+$$
+\tfrac12(5+3)(2)=8\,\mathrm m
+$$
+
+The displacement is $18-8=10$ meters upward. The distance traveled is $18+8=26$ meters.
+
+**Check.** The units are $(\mathrm{m/s})\,\mathrm s=\mathrm m$. A quick bound also helps. At 3 m/s for 8 s the elevator could rise at most 24 m, and 18 m is less. The steepest slopes are $2\,\mathrm{m/s^2}$, a fairly brisk start.
+
+**Say.** The elevator ends 10 m above its starting point, about three floors up, after riding 26 m in all.
+
+### 11.5.3 Estimating axial strain from a measured extension {#s11-5-3}
+
+**The situation.** A steel rod 2.5 m long and 10 mm in diameter holds up a balcony. When the balcony is loaded, the rod becomes 1.5 mm longer. What is its strain, and about how much load does it carry?
+
+**Sketch and name.** Strain compares the extension with the original length. Section 2.4.1 gave the rule for a uniform elastic rod. Stress, the force per unit area, equals Young's modulus $E$ times strain. For steel, $E$ is about $200\,000\,\mathrm{N/mm^2}$.
+
+**Write and solve.** Use millimeters for both lengths.
+
+$$
+\varepsilon=\frac{1.5}{2500}=0.0006
+$$
+
+The strain is 0.06%. The stress is $200\,000(0.0006)=120$ in $\mathrm{N/mm^2}$. The area is $\pi(10)^2/4\approx78.5\,\mathrm{mm^2}$, so the load is
+
+$$
+120\,(78.5)\approx9420\,\mathrm N.
+$$
+
+**Check.** The strain is below 0.002, which is plausible for steel in ordinary use. If the extension is measured to within 0.05 mm, then the strain and the load are uncertain by $0.05/1.5\approx3\%$.
+
+**Say.** The rod carries about 9.4 kN, roughly the weight of a small car. Reporting more digits than that would claim a precision that the measurement does not have.
+
+::: {.mechanics}
+**You are ready to begin.** Statics, Dynamics, and Mechanics of Solids will teach you new physical laws. The steps stay the same. Sketch, name, write, solve, check, and say what it means. When a calculation stalls, use the [readiness map](readiness.html) to find the section you need.
+:::
+
+## Check your readiness {#practice}
+
+Exercises 1 through 5 ask you to set up a problem or choose a tool. The others go all the way to an answer. Each one states the physical idea you need. Finish every problem with a check and a sentence.
+
+::: {.test-yourself}
+#### 1 · From words to equations
+
+Translate each statement into an equation.
+
+- The water level $h$ falls 3 cm every hour.
+- The speed $v$ of a coasting boat drops at a rate proportional to the speed.
+- The directions $\mathbf a$ and $\mathbf b$ of two poles are perpendicular.
+
+<details>
+<summary>Show solution</summary>
+
+The first is $dh/dt=-3$, in centimeters per hour. The second is $dv/dt=-k\,v$ with a positive constant $k$. The third is $\mathbf a\cdot\mathbf b=0$. The minus signs say that the quantities decrease.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · Name the tool
+
+Which tool answers each question?
+
+- A map gives the height of a trail at every point. Where is it steepest?
+- A gauge records rainfall in millimeters per hour all day. How much rain fell?
+- Three ropes hold a ring in space. You know their directions and the load. How hard does each pull?
+
+<details>
+<summary>Show solution</summary>
+
+For the trail, differentiate to get the slope. The steepest place is where the size of the slope is largest. For the rain, integrate the rate over the day. For the ring, write three balances, one for each direction in space, and solve three linear equations.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · Better axes
+
+A 200 N box rests on a ramp that rises 3 m over a horizontal run of 4 m. Choose axes that make it easy to find the parts of its weight along the ramp and into the ramp. Find both.
+
+<details>
+<summary>Show solution</summary>
+
+Take one axis along the ramp and one perpendicular to it. The ramp is 5 m long, so the sine of its angle is $\tfrac35$ and the cosine is $\tfrac45$. The part along the ramp is $200\left(\tfrac35\right)=120$ newtons, pointing downhill. The part into the ramp is $200\left(\tfrac45\right)=160$ newtons. Check that $120^2+160^2=200^2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Do the numbers match?
+
+A ring at rest is held by three cords that lie in one vertical plane, and a known weight hangs from it. How many unknown pulls are there? How many independent balances? What does the count tell you?
+
+<details>
+<summary>Show solution</summary>
+
+There are three unknown pulls and two independent balances. The balances alone cannot determine the pulls. You would need to know how the cords stretch, or remove one cord.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · Pulling a rope
+
+In the pulley example of Section 11.2.1 you pull the rope at 0.6 m/s. How fast does the load rise? How much rope must you pull to raise it 2 m?
+
+<details>
+<summary>Show solution</summary>
+
+The load rises at half the speed of the rope, 0.3 m/s. To raise it 2 m, both stretches of rope that hold it must shorten by 2 m, so you pull 4 m.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · A hammock
+
+A person who weighs 700 N lies in the middle of a hammock. The cords at both ends make an angle of $30^\circ$ with the horizontal. How hard does each cord pull? What if the angle is only $15^\circ$?
+
+<details>
+<summary>Show solution</summary>
+
+By symmetry the pulls are equal, and their upward parts add up to 700 N. So $T=700/(2\sin30^\circ)=700$ newtons. At $15^\circ$ the pull is $700/(2\sin15^\circ)\approx1350$ newtons. A flatter hammock pulls much harder on its hooks.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · Three proposals
+
+An object falls from rest through a height $h$. Three students propose $v=2gh$, $\;v=\sqrt{2gh}$, and $v=\sqrt{h/g}$ for its final speed. Which can be right? Test it with two simple cases.
+
+<details>
+<summary>Show solution</summary>
+
+The units of the three are $\mathrm{m^2/s^2}$, $\mathrm{m/s}$, and $\mathrm s$. Only the second is a speed. If $h=0$ it gives zero, as it should. If $h$ grows, so does the speed. Units alone cannot confirm the factor 2.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · A cord that pushes?
+
+Someone ties both cords of a 50 N lantern to hooks on the right side. The directions from the ring are $(3,4)/5$ and $(4,3)/5$. Solve for the two pulls and interpret the result.
+
+<details>
+<summary>Show solution</summary>
+
+The balances are $\tfrac35T_1+\tfrac45T_2=0$ and $\tfrac45T_1+\tfrac35T_2=50$. They give $T_1\approx143$ and $T_2\approx-107$ newtons. The second cord would have to push, which a cord cannot do. The lantern cannot rest there. It swings until it finds a position in which both cords pull or one of them goes slack.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · A smaller wall
+
+Water 2 m deep presses on a wall 4 m wide. The push per square meter is $10\,y$ in $\mathrm{kN/m^2}$ at depth $y$. Find the total force. At what depth would a single force have the same turning effect about the water line?
+
+<details>
+<summary>Show solution</summary>
+
+A horizontal strip has area $4\,dy$. The total is $\int_0^{2}40\,y\,dy=80$ kilonewtons. The turning effect about the water line is
+
+$$
+\int_0^2y\,(40\,y)\,dy=\frac{320}{3}\approx106.7.
+$$
+
+Dividing by 80 gives about 1.33 m, two thirds of the way down. The plank in Chapter 9 had the same two thirds.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · A tent line
+
+A line runs from a peg at $(2,-1,0)$ to a tent ring at $(0,1,1)$, in meters, and pulls with 600 N. Find the force on the peg and the part that lifts it.
+
+<details>
+<summary>Show solution</summary>
+
+The direction from the peg to the ring is $(-2,2,1)$, with length 3. The force is $200(-2,2,1)=(-400,400,200)$ newtons. The lifting part is 200 N. The squares give $400^2+400^2+200^2=600^2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Forward and back
+
+A cart moves at 4 m/s for 3 s. Its velocity then falls steadily and reaches $-4$ m/s after another 4 s. Find its displacement and the distance it travels.
+
+<details>
+<summary>Show solution</summary>
+
+The first part gives 12 m. The falling line crosses zero halfway, at 5 s. It gives a triangle of $+4$ m and one of $-4$ m. The displacement is 12 m, and the distance is $12+4+4=20$ meters.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · A suspicious strain
+
+An aluminum strip 1.2 m long stretches by 0.9 mm. One student reports a strain of 0.75 and another reports 0.00075. Which is right, and what went wrong?
+
+<details>
+<summary>Show solution</summary>
+
+In common units the strain is $0.9/1200=0.00075$, or 0.075%. The first student divided millimeters by meters. A strain of 0.75 would mean that the strip grew by three quarters of its length, which you would notice at once.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 13 · Challenge · How much does the lantern sag?
+
+Suppose cord B of the opening problem is a steel wire 5 m long and 2 mm in diameter. Use the pull we found and $E=200\,000\,\mathrm{N/mm^2}$ to estimate its stress, its strain, and its extension. Was it reasonable to treat the wire as having a fixed length?
+
+<details>
+<summary>Show solution</summary>
+
+The pull is 40 N and the area is $\pi(2)^2/4\approx3.14\,\mathrm{mm^2}$. The stress is about $12.7\,\mathrm{N/mm^2}$. The strain is
+
+$$
+\varepsilon=\frac{12.7}{200\,000}\approx0.000064.
+$$
+
+The extension is $0.000064(5000)\approx0.32$ millimeters. That is tiny compared with 5 m, so the directions of the cords hardly change. The assumption was reasonable.
+
+</details>
+
+:::
+
+::: {.note}
+**One last habit.** When you finish a problem, change one number and predict what will happen before you recalculate. If your prediction is right, you understand the problem. If it is wrong, you have found something worth learning. Good luck in your first mechanics course.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch10.html">← Chapter 10</a><a href="contents.html#ch11">Contents</a><a href="index.html">Home →</a></footer>
 ```
-

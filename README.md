@@ -12,8 +12,7 @@ A short engineering math primer by Kalyana B. Nakshatrala, University of Houston
 | Searchable contents | `contents.qmd` | Published |
 | Philosophy and readiness map | `philosophy.qmd`, `readiness.qmd` | Published |
 | Course guides for ENGR 2301, MECE 3336, and CIVE 2332 | `statics.qmd`, `dynamics.qmd`, `solids.qmd` | Published |
-| Chapters 1–10 | `ch01.qmd` to `ch10.qmd` | Published |
-| Chapter 11 | `ch11.qmd` | Outline |
+| Chapters 1–11 | `ch01.qmd` to `ch11.qmd` | Published |
 
 ## Build the site
 
@@ -29,7 +28,7 @@ The pages are written to `docs`. Open `docs/index.html` in a browser to view the
 
 `authoring.md` describes the teaching boxes and shows examples to copy. `reader.css` holds the shared chapter styling, `guides.css` styles the course guides and readiness map, and `mathpill-boxes.lua` adds the box labels.
 
-When an outline becomes a full chapter, also update its status in `contents.qmd`, `readiness.qmd`, the three course guides, and the table above.
+When you add or rename a section, also update its links in `contents.qmd` and the three course guides.
 
 ## Branches
 
