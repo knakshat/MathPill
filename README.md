@@ -1,23 +1,36 @@
-This book is titled Math Pill for Undergraduate Students. 
+# MathPill · Mathematics Before Mechanics
 
+A short engineering math primer by Kalyana B. Nakshatrala, University of Houston. It reviews the mathematics behind forces, motion, and deformation for undergraduate students in civil, environmental, mechanical, and aerospace engineering.
 
-Render locally with `bookdown::render_book("index.Rmd")'
+**Read it at <https://knakshat.github.io/MathPill/>**
 
-Use `browseURL("docs/index.html")' to view your book locally (or just open `index.html' in a browser)
+## What is here
 
-### Edit README
+| Part of the site | Source | Status |
+|:--|:--|:--|
+| Homepage | `index.qmd` | Published |
+| Searchable contents | `contents.qmd` | Published |
+| Philosophy and readiness map | `philosophy.qmd`, `readiness.qmd` | Published |
+| Course guides for ENGR 2301, MECE 3336, and CIVE 2332 | `statics.qmd`, `dynamics.qmd`, `solids.qmd` | Published |
+| Chapters 1–6 | `ch01.qmd` to `ch06.qmd` | Published |
+| Chapters 7–11 | `ch07.qmd` to `ch11.qmd` | Outlines |
 
-Once you've completed these steps, delete the content of this **README** and add a short description of your project with a link to the book URL. It would be appreciated if you add the following to the end:
+## Build the site
 
-*This repo was initially generated from a bookdown template available here: https://github.com/jtr13/bookdown-template.*
+Install [Quarto](https://quarto.org) (the site is built with version 1.7.32). From the project root, run
 
-(And starring the repo would be nice too so I can see if this is getting used or not!)
+```
+quarto render
+```
 
-### Demo Video
+The pages are written to `docs`. Open `docs/index.html` in a browser to view them. Commit the changed sources together with the matching files in `docs`.
 
-A demo video showing how to create a **bookdown book** following these instructions: http://bit.ly/fiveminutebookdown
+## Write or edit a chapter
 
-### Additional features
+`authoring.md` describes the teaching boxes and shows examples to copy. `reader.css` holds the shared chapter styling, `guides.css` styles the course guides and readiness map, and `mathpill-boxes.lua` adds the box labels.
 
-Please consult the official guide to **bookdown**: https://bookdown.org/yihui/bookdown
+When an outline becomes a full chapter, also update its status in `contents.qmd`, `readiness.qmd`, the three course guides, and the table above.
 
+## Branches
+
+Work happens on `quarto-site`. The earlier Bookdown version is kept on `main` and `bookdown-backup`. The `.Rmd` files and older pages in `docs` belong to that version.
