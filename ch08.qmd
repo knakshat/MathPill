@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,54 +17,836 @@ format:
 
 
 ```{=html}
-<article><small>Part III · Chapter 08</small><h1>Differential Calculus</h1><p>How can you find acceleration when speed is given as a function of position?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Velocity, acceleration, angular motion, strain, beam deflection, and optimization</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part III · Chapter 08</small><h1>Differential Calculus</h1>
+<div class="jump"><a href="#s8-1">8.1 Local change</a><a href="#s8-2">8.2 Rules</a><a href="#s8-3">8.3 Motion</a><a href="#s8-4">8.4 Shape</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A sled starts from rest and slides along a straight track. Signs beside the track show its speed as it passes. It moves at 2 m/s at the 1 m sign, 4 m/s at 4 m, 6 m/s at 9 m, and 8 m/s at 16 m. The signs follow the rule $v=2\sqrt{x}$.
+
+```{=html}
+<figure><svg viewBox="0 0 560 306" role="img" aria-label="A sled on a track with speed signs of 2, 4, 6, and 8 meters per second at 1, 4, 9, and 16 meters. Below, a graph of speed against position rises steeply and then more gently.">
+<defs><marker id="o8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker><marker id="t8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<path d="M50 84H520" stroke="#15374c" stroke-width="3"/><path d="M42.0 72H78.0Q88.0 72 86.0 62M50.0 72V62M70.0 72V62M44.0 60H78.0" fill="none" stroke="#b9481e" stroke-width="4" stroke-linecap="round" transform="translate(0 8)"/>
+<g stroke="#006f69" stroke-width="3"><path d="M91.5 84V52"/><path d="M174.0 84V52"/><path d="M311.5 84V52"/><path d="M504.0 84V52"/></g><g fill="#fffefa" stroke="#006f69" stroke-width="2.5"><circle cx="91.5" cy="36" r="17"/><circle cx="174.0" cy="36" r="17"/><circle cx="311.5" cy="36" r="17"/><circle cx="504.0" cy="36" r="17"/></g>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="91.5" y="42" font-weight="bold">2</text><text x="91.5" y="104">1 m</text><text x="174.0" y="42" font-weight="bold">4</text><text x="174.0" y="104">4 m</text><text x="311.5" y="42" font-weight="bold">6</text><text x="311.5" y="104">9 m</text><text x="504.0" y="42" font-weight="bold">8</text><text x="504.0" y="104">16 m</text></g>
+<path d="M64 132V262H530" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M64.0 262.0L64.3 259.0L65.1 255.9L66.6 252.9L68.5 249.8L71.1 246.8L74.2 243.7L77.9 240.7L82.2 237.6L87.0 234.6L92.4 231.5L98.3 228.5L104.8 225.4L111.9 222.4L119.6 219.3L127.8 216.3L136.6 213.3L146.0 210.2L155.9 207.2L166.4 204.1L177.4 201.1L189.1 198.0L201.3 195.0L214.0 191.9L227.3 188.9L241.2 185.8L255.7 182.8L270.7 179.7L286.3 176.7L302.5 173.7L319.2 170.6L336.5 167.6L354.4 164.5L372.8 161.5L391.8 158.4L411.4 155.4L431.5 152.3L452.2 149.3L473.5 146.2L495.3 143.2L517.8 140.1" fill="none" stroke="#006f69" stroke-width="4"/>
+<g fill="#b9481e"><circle cx="91.5" cy="232" r="5.5"/><circle cx="174.0" cy="202" r="5.5"/><circle cx="311.5" cy="172" r="5.5"/><circle cx="504.0" cy="142" r="5.5"/></g>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="48" y="208">4</text><text x="48" y="148">8</text><text x="64.0" y="282">0</text><text x="174.0" y="282">4</text><text x="311.5" y="282">9</text><text x="504.0" y="282">16</text><text x="311.5" y="302">Position x (m)</text><text x="74" y="136" text-anchor="start">Speed v (m/s)</text></g></svg>
+<figcaption>Figure 8.1 Each sign shows the speed of the sled, in meters per second, as it passes. The speed climbs quickly at first and then more slowly along the track.</figcaption></figure>
+```
+
+Acceleration tells you how quickly speed changes **with time**. But nobody carried a clock. **How can you find acceleration when speed is given as a function of position?** Look at the graph and guess first. Is the sled's acceleration growing, shrinking, or staying the same?
+
+::: {.note}
+**Before you begin.** This chapter introduces derivatives from the beginning, so it also works as a review. You need to be able to read slopes from a graph ([Section 7.3](ch07.html#s7-3)), work with composite functions ([Section 7.1](ch07.html#s7-1)), and use sines and cosines in radians ([Section 3.3](ch03.html#s3-3)). You do not need a mechanics course.
+
+**Choose your path.** Statics uses few derivatives, so Section 8.1 is enough to begin. Before Dynamics, read Sections 8.1 through 8.3. Before Mechanics of Solids, read Sections 8.1, 8.2, and 8.4.
+:::
 
 ## 8.1 Local change {#s8-1}
 
-### 8.1.1 Limits and rates of change {#s8-1-1}
+### 8.1.1 Limits and rates of change {#s8-1-1}
 
-### 8.1.2 Geometric interpretation of derivatives {#s8-1-2}
+Suppose someone does time the sled and finds that its position is $x=t^2$, in meters and seconds. How fast is it moving at exactly 3 s?
 
-### 8.1.3 Derivatives of elementary functions {#s8-1-3}
+Speed is distance divided by time, but at a single instant no time passes and no distance is covered. So begin with a short interval. From 3 s to 4 s the sled goes from 9 m to 16 m, and its average velocity is 7 m/s. Now shorten the interval.
 
+| Interval | Distance (m) | Average velocity (m/s) |
+|:--|--:|--:|
+| 3 s to 4 s | 7 | 7 |
+| 3 s to 3.1 s | 0.61 | 6.1 |
+| 3 s to 3.01 s | 0.0601 | 6.01 |
+
+The averages close in on 6 m/s. Algebra shows why. Over an interval of length $h$,
+
+$$
+\frac{(3+h)^2-3^2}{h}=\frac{6h+h^2}{h}=6+h.
+$$
+
+The cancellation is allowed because $h$ is not zero. As $h$ shrinks, the average velocity gets as close to 6 as you like.
+
+::: {.concept}
+The **limit** of an expression is the value it approaches as the input approaches some number. The input need not reach that number. The **derivative** of $f$ at $x$ is the limit of the average rate of change.
+
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+$$
+
+It gives the rate of change at a single point.
+:::
+
+At any time $t$, the same steps give $2t+h$ for the average velocity. The limit is $v=2t$. At 3 s the sled moves at 6 m/s, which agrees with the sign at 9 m.
+
+```{=html}
+<div class="lab" id="secant">
+<b>Explore · From an average to an instant</b>
+<p>The orange line joins two points on the graph of x = t². Shrink the gap h and watch it turn into the dashed tangent line.</p>
+<svg viewBox="0 0 520 300" role="img" aria-label="Graph of position t squared with a line through two points and the tangent line at the first point.">
+<defs><clipPath id="box8"><rect x="56" y="12" width="444" height="252"/></clipPath></defs>
+<path d="M56 12V264H500" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<g clip-path="url(#box8)" fill="none"><path id="par8" stroke="#006f69" stroke-width="4"/><path id="tan8" stroke="#15374c" stroke-width="2" stroke-dasharray="7 5"/><path id="sec8" stroke="#b9481e" stroke-width="3"/></g>
+<circle id="p8" r="6" fill="#15374c"/><circle id="q8" r="6" fill="#b9481e"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="66" y="24">Position x (m)</text><g text-anchor="middle"><text x="42" y="169">10</text><text x="42" y="69">20</text><text x="56" y="284">0</text><text x="144" y="284">1</text><text x="232" y="284">2</text><text x="320" y="284">3</text><text x="408" y="284">4</text><text x="480" y="284">t (s)</text></g></g></svg>
+<div class="grid"><div><label for="t8s">Time t · <b id="tv8"></b></label><input id="t8s" type="range" min="1" max="3" step="0.5" value="2"></div><div><label for="h8">Gap h · <b id="hv8"></b></label><input id="h8" type="range" min="0" max="5" step="1" value="0"></div></div>
+<output id="out8" for="t8s h8" aria-live="polite"></output><p id="say8"></p><button type="button" id="reset8">Reset</button></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),H=[1.5,1,0.5,0.1,0.01,0.001],X=t=>56+88*t,Y=x=>264-10*x;
+let d='';for(let i=0;i<=50;i++)d+=(i?'L':'M')+X(i/10).toFixed(1)+' '+Y(i*i/100).toFixed(1);g('par8').setAttribute('d',d);
+const line=(t,m)=>'M'+X(0)+' '+Y(t*t-m*t)+'L'+X(5)+' '+Y(t*t+m*(5-t));
+function draw(){
+const t=+g('t8s').value,h=H[+g('h8').value],m=2*t+h;
+g('tv8').textContent=t+' s';g('hv8').textContent=h+' s';
+g('tan8').setAttribute('d',line(t,2*t));g('sec8').setAttribute('d',line(t,m));
+g('p8').setAttribute('cx',X(t));g('p8').setAttribute('cy',Y(t*t));g('q8').setAttribute('cx',X(t+h));g('q8').setAttribute('cy',Y((t+h)*(t+h)));
+g('out8').textContent='Average velocity '+Number(m.toFixed(3))+' m/s';
+g('say8').textContent='From t = '+t+' s to '+Number((t+h).toFixed(3))+' s. The tangent line has slope '+2*t+' m/s.';
+}
+g('t8s').oninput=g('h8').oninput=draw;g('reset8').onclick=()=>{g('t8s').value=2;g('h8').value=0;draw()};draw();
+})();
+</script>
+```
+
+::: {.mistake}
+**Setting $h=0$ too early.** Putting $h=0$ into the original fraction gives $0/0$, which has no meaning. Simplify first, and then let $h$ approach zero.
+:::
+
+### 8.1.2 Geometric interpretation of derivatives {#s8-1-2}
+
+The average rate of change is the slope of a line through two points on the graph. As the points move together, the line settles into the **tangent line**. The derivative is its slope.
+
+::: {.geometry}
+**Zoom in.** Magnify a smooth curve near one point and it looks more and more like a straight line. The derivative is the slope of that line. Zoom in on a corner and it stays a corner, so there is no single slope and no derivative. The graph of the load on the plank in Section 7.4.1 has such a corner.
+:::
+
+The sign of the derivative describes the shape.
+
+- If $f'>0$, the graph rises from left to right.
+- If $f'<0$, the graph falls.
+- If $f'=0$, the tangent line is flat.
+
+The derivative is itself a function. For the ball of Chapter 2 with height $y=20t-5t^2$, read the slope at each time and plot it underneath.
+
+```{=html}
+<figure><svg viewBox="0 0 560 346" role="img" aria-label="Upper graph, height against time rises to twenty meters at two seconds and returns to zero at four seconds. Lower graph, velocity falls in a straight line from twenty to minus twenty and crosses zero at two seconds.">
+<path d="M70 22V150H510M70 206V328M70 270H510" fill="none" stroke="#7a9593" stroke-width="1.8"/><path d="M280 34V322" stroke="#78928b" stroke-dasharray="5 5"/>
+<path d="M70.0 150.0L80.5 138.7L91.0 128.0L101.5 117.8L112.0 108.2L122.5 99.2L133.0 90.8L143.5 83.0L154.0 75.8L164.5 69.1L175.0 63.0L185.5 57.5L196.0 52.6L206.5 48.2L217.0 44.4L227.5 41.2L238.0 38.6L248.5 36.6L259.0 35.2L269.5 34.3L280.0 34.0L290.5 34.3L301.0 35.2L311.5 36.6L322.0 38.6L332.5 41.2L343.0 44.4L353.5 48.2L364.0 52.6L374.5 57.5L385.0 63.0L395.5 69.1L406.0 75.8L416.5 83.0L427.0 90.8L437.5 99.2L448.0 108.2L458.5 117.8L469.0 128.0L479.5 138.7L490.0 150.0" fill="none" stroke="#006f69" stroke-width="4"/><path d="M70 218.0L490 322.0" stroke="#b9481e" stroke-width="4"/>
+<g stroke="#15374c" stroke-width="2.5"><path d="M138.25 83.3L211.75 42.7"/><path d="M232.75 34.0H327.25"/><path d="M348.25 42.7L421.75 83.3"/></g>
+<g fill="#15374c"><circle cx="175" cy="63.0" r="5"/><circle cx="280" cy="34.0" r="5"/><circle cx="385" cy="63.0" r="5"/><circle cx="175" cy="244.0" r="5"/><circle cx="280" cy="270.0" r="5"/><circle cx="385" cy="296.0" r="5"/></g>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="80" y="18">Height y (m)</text><text x="80" y="200">Velocity v (m/s)</text><text x="187" y="81.0">slope 10</text><text x="290" y="62.0">slope 0</text><text x="405" y="67.0">slope −10</text><text x="185" y="240.0">10</text><text x="395" y="292.0">−10</text><g text-anchor="middle"><text x="175" y="169">1</text><text x="268" y="169">2</text><text x="385" y="169">3</text><text x="490" y="169">4 s</text><text x="52" y="224.0">20</text><text x="48" y="328.0">−20</text></g></g></svg>
+<figcaption>Figure 8.2 The slope of the upper graph at each time is the height of the lower graph at that time. Where the ball is highest, the slope is zero.</figcaption></figure>
+```
+
+Several notations mean the same thing. For $y=f(x)$, you will see $f'(x)$ and $\dfrac{dy}{dx}$. For a function of time, engineers often write a dot above the letter, as in *ẏ* for $\dfrac{dy}{dt}$. The notation $dy/dx$ reminds you of the units. They are the units of $y$ divided by the units of $x$.
+
+### 8.1.3 Derivatives of elementary functions {#s8-1-3}
+
+You do not need to take a limit every time. A short table covers most of what you will meet.
+
+| Function | Derivative | In words |
+|:--|:--|:--|
+| $c$ (constant) | $0$ | No change |
+| $x^n$ | $n\,x^{n-1}$ | Bring down the power and lower it by one |
+| $e^x$ | $e^x$ | Its slope equals its height |
+| $\ln x$ | $1/x$ | Steep at first, then flatter |
+| $\sin x$ | $\cos x$ | Angles in radians |
+| $\cos x$ | $-\sin x$ | Note the minus sign |
+
+Constants multiply through, and sums are differentiated term by term. For the ball,
+
+$$
+\frac{dy}{dt}=20(1)-5(2t)=20-10t.
+$$
+
+At 1 s the velocity is 10 m/s upward. At 3 s it is $-10$ m/s, so the ball is coming down.
+
+The power rule works for any constant power. Write a root as a fractional power first.
+
+$$
+\frac{d}{dx}\sqrt{x}=\frac{d}{dx}x^{1/2}=\frac12x^{-1/2}=\frac{1}{2\sqrt x}\quad(x>0)
+$$
+
+::: {.mistake}
+**Using the power rule on an exponential.** In $x^3$ the variable is in the base, and the derivative is $3x^2$. In $e^x$ the variable is in the exponent, and the derivative is $e^x$. It is not $x\,e^{x-1}$.
+:::
 
 ## 8.2 Differentiation rules {#s8-2}
 
-### 8.2.1 Product and quotient rules {#s8-2-1}
+### 8.2.1 Product and quotient rules {#s8-2-1}
 
-### 8.2.2 Chain rule {#s8-2-2}
+A metal plate is heated, and both its length $u$ and its width $v$ grow. How fast does its area $uv$ grow?
 
-### 8.2.3 Implicit differentiation {#s8-2-3}
+```{=html}
+<figure><svg viewBox="0 0 560 226" role="img" aria-label="A rectangle grows on its top and right sides. The two added strips have areas u times change in v and v times change in u. A tiny corner is left over.">
+<g stroke="#15374c" stroke-width="2"><rect x="80" y="66" width="250" height="126" fill="#c4e2d9"/><rect x="80" y="32" width="250" height="34" fill="#f3d9cc"/><rect x="330" y="66" width="46" height="126" fill="#f3d9cc"/><rect x="330" y="32" width="46" height="34" fill="#fffefa" stroke-dasharray="4 3"/></g>
+<g font-family="Arial" font-size="17" fill="#15374c" text-anchor="middle"><text x="205" y="135">Original area u v</text><text x="205" y="55">u Δv</text><text x="353" y="134">v Δu</text><text x="205" y="214">u</text><text x="353" y="214">Δu</text><text x="62" y="135">v</text><text x="58" y="55">Δv</text><text x="466" y="40">Corner Δu Δv</text><text x="466" y="62">is negligible</text></g></svg>
+<figcaption>Figure 8.3 When both sides grow a little, almost all of the new area lies in the two strips.</figcaption></figure>
+```
 
-### 8.2.4 Higher-order derivatives {#s8-2-4}
+::: {.concept}
+**Product rule.** Each factor takes a turn at changing while the other stays put.
 
+$$
+(uv)'=u'v+uv'
+$$
+
+**Quotient rule.** For $v\ne0$,
+
+$$
+\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}.
+$$
+:::
+
+#### Worked example · A growing rectangle
+
+A rectangle has sides $u=3+t$ and $v=2+2t$, in centimeters with $t$ in seconds. At $t=0$ the sides are 3 and 2, and they grow at 1 and 2 cm/s. The area grows at $1(2)+3(2)=8$ square centimeters per second.
+
+Check by expanding. The area is $(3+t)(2+2t)=6+8t+2t^2$, with derivative $8+4t$. At $t=0$ this is 8.
+
+For a quotient, take $y=x/(x+1)$. With $u=x$ and $v=x+1$,
+
+$$
+y'=\frac{1(x+1)-x(1)}{(x+1)^2}=\frac{1}{(x+1)^2}.
+$$
+
+::: {.mistake}
+**Multiplying the derivatives.** The derivative of a product is not the product of the derivatives. Test the claim on $x\cdot x$. The derivative of $x^2$ is $2x$, while the product of the separate derivatives is $1(1)=1$.
+:::
+
+### 8.2.2 Chain rule {#s8-2-2}
+
+The tank in Chapter 7 fills so that its depth rises 5 cm every minute. Each centimeter of depth holds 3 liters. How fast does the volume grow? You probably see it at once. It grows at $3(5)=15$ liters per minute. **Rates along a chain multiply.**
+
+::: {.concept}
+If $y$ depends on $u$, and $u$ depends on $x$, then
+
+$$
+\frac{dy}{dx}=\frac{dy}{du}\,\frac{du}{dx}.
+$$
+
+In words, differentiate the outer function, keep its inside unchanged, and multiply by the derivative of the inside.
+:::
+
+Let the units guide you. Here, liters per centimeter times centimeters per minute gives liters per minute.
+
+#### Worked example · A bobbing weight
+
+In Section 7.2.4 a weight on a spring had position $x=3\cos(\pi t)$ in centimeters. How fast does it move? The outer function is $3\cos u$ and the inner function is $u=\pi t$.
+
+$$
+v=\frac{dx}{dt}=-3\sin(\pi t)\cdot\pi=-3\pi\sin(\pi t)
+$$
+
+At the top, $t=0$, the velocity is zero. At $t=0.5$ the weight passes the middle at $-3\pi\approx-9.42$ cm/s, its greatest speed.
+
+The same rule handles the decaying exponential from Section 7.2.3.
+
+$$
+\frac{d}{dt}e^{-t/\tau}=-\frac1\tau\,e^{-t/\tau}
+$$
+
+The rate of loss is proportional to what is left. When half remains, the loss is half as fast.
+
+::: {.mistake}
+**Forgetting the inside.** The derivative of $\cos(\pi t)$ is not $-\sin(\pi t)$. The factor $\pi$ from the inside is missing. The units show the error too, since a velocity needs a factor with units of one over time.
+:::
+
+### 8.2.3 Implicit differentiation {#s8-2-3}
+
+A 5 m ladder leans against a wall. Its foot is $x$ meters from the wall and its top is $y$ meters up, so
+
+$$
+x^2+y^2=25.
+$$
+
+The foot slides away from the wall at 0.4 m/s. How fast does the top come down when the foot is 3 m out?
+
+You could solve for $y$ first. It is easier to differentiate the equation as it stands. Both $x$ and $y$ depend on time, so the chain rule adds a factor to each term.
+
+$$
+2x\frac{dx}{dt}+2y\frac{dy}{dt}=0
+$$
+$$
+\frac{dy}{dt}=-\frac xy\,\frac{dx}{dt}
+$$
+
+At $x=3$ the height is $y=4$. The top moves at $-\tfrac34(0.4)=-0.3$ meters per second. The minus sign says that it moves down, as it should.
+
+::: {.concept}
+**Implicit differentiation** means differentiating both sides of an equation that links several variables, without solving for one of them first. Use the chain rule for every variable that depends on something else.
+:::
+
+::: {.mistake}
+**Substituting numbers too soon.** If you put $x=3$ and $y=4$ into $x^2+y^2=25$ before differentiating, only constants remain and every derivative is zero. Differentiate first, and then substitute.
+:::
+
+### 8.2.4 Higher-order derivatives {#s8-2-4}
+
+Differentiate a derivative and you get the **second derivative**, written $f''(x)$ or $\dfrac{d^2y}{dx^2}$. For position, the first derivative is velocity and the second is acceleration.
+
+For the ball, $y=20t-5t^2$ has first derivative $20-10t$ and second derivative $-10$. Its acceleration is $-10\,\mathrm{m/s^2}$ the whole time, even at the top, where its velocity is zero.
+
+For the bobbing weight,
+
+$$
+a=\frac{dv}{dt}=-3\pi^2\cos(\pi t)=-\pi^2x.
+$$
+
+The acceleration always points opposite to the displacement. Above the middle it points down, and below the middle it points up. That is why the weight keeps coming back.
+
+::: {.mechanics}
+**The shape of a bent ruler.** Let $y(x)$ describe the shape of a gently bent ruler. The first derivative gives its slope. The second derivative tells you how sharply it is bent. In Mechanics of Solids you will connect that bending to the loads on a beam.
+:::
 
 ## 8.3 Describing motion {#s8-3}
 
-### 8.3.1 Velocity and acceleration as time derivatives {#s8-3-1}
+### 8.3.1 Velocity and acceleration as time derivatives {#s8-3-1}
 
-### 8.3.2 Acceleration from velocity as a function of position {#s8-3-2}
+::: {.concept}
+For motion along a line with position $x(t)$,
 
-### 8.3.3 Derivatives of vector-valued functions {#s8-3-3}
+$$
+v=\frac{dx}{dt},\qquad a=\frac{dv}{dt}=\frac{d^2x}{dt^2}.
+$$
 
+The sign of $v$ gives the direction of motion. The **speed** is $|v|$. An object speeds up when $v$ and $a$ have the same sign and slows down when their signs differ.
+:::
+
+#### Worked example · Back and forth
+
+A cart has position $x=t^3-6t^2+9t$ in meters for the first 4 seconds. Then
+
+$$
+v=3t^2-12t+9=3(t-1)(t-3),
+$$
+$$
+a=6t-12.
+$$
+
+The velocity is zero at 1 s and 3 s. It is positive before 1 s, negative between 1 s and 3 s, and positive afterward. So the cart moves forward, turns back, and turns forward again.
+
+| Time (s) | 0 | 1 | 3 | 4 |
+|:--|--:|--:|--:|--:|
+| Position (m) | 0 | 4 | 0 | 4 |
+
+It ends 4 m from where it began, but it has traveled $4+4+4=12$ meters. Find the turning points first when you need a distance.
+
+::: {.mistake}
+**Reading negative acceleration as slowing down.** At 1.5 s, $v=-2.25$ m/s and $a=-3\,\mathrm{m/s^2}$. Both are negative, so the cart is **speeding up** in the backward direction.
+:::
+
+### 8.3.2 Acceleration from velocity as a function of position {#s8-3-2}
+
+Return to the sled. We know $v$ as a function of $x$, and $x$ changes with time. That is a chain, so rates multiply.
+
+$$
+a=\frac{dv}{dt}=\frac{dv}{dx}\,\frac{dx}{dt}
+$$
+
+The last factor is the velocity itself.
+
+::: {.concept}
+When velocity is known as a differentiable function of position,
+
+$$
+a=v\,\frac{dv}{dx}.
+$$
+
+The slope $dv/dx$ tells you how much the velocity changes per meter. The factor $v$ tells you how many meters go by each second.
+:::
+
+#### Resolving the opening question
+
+For $v=2\sqrt x$ the slope is $dv/dx=1/\sqrt x$. Multiply.
+
+$$
+a=2\sqrt x\cdot\frac{1}{\sqrt x}=2\,\mathrm{m/s^2}
+$$
+
+**The acceleration is constant.** The graph flattens out along the track, which suggests that the sled is gaining speed less and less quickly. But farther along, the sled also covers more meters every second. The two effects cancel exactly.
+
+| Position (m) | 1 | 4 | 9 | 16 |
+|:--|--:|--:|--:|--:|
+| $v$ (m/s) | 2 | 4 | 6 | 8 |
+| $dv/dx$ (1/s) | 1 | 0.5 | 0.333 | 0.25 |
+| $v\,dv/dx$ ($\mathrm{m/s^2}$) | 2 | 2 | 2 | 2 |
+
+Check with the timed motion of Section 8.1.1. From $x=t^2$ we get $v=2t$ and $a=2$. The two routes agree.
+
+```{=html}
+<div class="lab" id="track">
+<b>Explore · Speed along a track</b>
+<p>Choose a speed rule and move along the track. Compare the slope dv/dx with the acceleration.</p>
+<svg viewBox="0 0 540 268" role="img" aria-label="Graph of speed against position with a tangent line at a movable point.">
+<defs><clipPath id="vx8"><rect x="56" y="12" width="460" height="222"/></clipPath></defs>
+<path d="M56 12V234H516" fill="none" stroke="#7a9593" stroke-width="1.8"/>
+<g clip-path="url(#vx8)" fill="none"><path id="vc8" stroke="#006f69" stroke-width="4"/><path id="vt8" stroke="#b9481e" stroke-width="3" stroke-dasharray="7 5"/></g><circle id="vp8" r="7" fill="#15374c"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="66" y="24">Speed v (m/s)</text><g text-anchor="middle"><text x="42" y="139">4</text><text x="42" y="39">8</text><text x="56" y="254">0</text><text x="164" y="254">4</text><text x="272" y="254">8</text><text x="380" y="254">12</text><text x="480" y="254">16 m</text></g></g></svg>
+<div role="group" aria-label="Speed rule" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" data-r8="0" aria-pressed="true">Sled, v = 2√x</button><button type="button" data-r8="1" aria-pressed="false">v = x/2</button><button type="button" data-r8="2" aria-pressed="false">Braking, v = 2√(16 − x)</button></div>
+<label for="px8">Position x · <b id="pxv8"></b></label><input id="px8" type="range" min="0.5" max="15.5" step="0.5" value="4">
+<output id="acc8" for="px8" aria-live="polite"></output><p id="parts8"></p><p id="note8"></p></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k),R=[[x=>2*Math.sqrt(x),x=>1/Math.sqrt(x),'The slope shrinks as the speed grows, and their product stays at 2. The acceleration is constant.'],[x=>x/2,()=>0.5,'The slope is constant, but the acceleration grows because the speed does.'],[x=>2*Math.sqrt(16-x),x=>-1/Math.sqrt(16-x),'The speed falls along the track, so the slope and the acceleration are negative.']],X=x=>56+27*x,Y=v=>234-25*v,f=n=>(+n.toFixed(2)).toString().replace('-','−'),B=[...document.querySelectorAll('[data-r8]')];
+let r=0;
+function draw(){
+const x=+g('px8').value,[v,m,note]=R[r],V=v(x),M=m(x);
+let d='';for(let i=0;i<=160;i++)d+=(i?'L':'M')+X(i/10).toFixed(1)+' '+Y(v(i/10)).toFixed(1);
+g('vc8').setAttribute('d',d);g('vt8').setAttribute('d','M'+X(x-6)+' '+Y(V-6*M)+'L'+X(x+6)+' '+Y(V+6*M));
+g('vp8').setAttribute('cx',X(x));g('vp8').setAttribute('cy',Y(V));g('pxv8').textContent=x+' m';
+g('acc8').textContent='Acceleration v dv/dx ≈ '+f(V*M)+' m/s²';
+g('parts8').textContent='Speed v ≈ '+f(V)+' m/s · Slope dv/dx ≈ '+f(M)+' (m/s) per m';g('note8').textContent=note;
+B.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===r));b.style.background=i===r?'#006f69':'';b.style.color=i===r?'white':''});
+}
+B.forEach((b,i)=>b.onclick=()=>{r=i;draw()});g('px8').oninput=draw;draw();
+})();
+</script>
+```
+
+::: {.mistake}
+**Calling $dv/dx$ the acceleration.** Its units are $(\mathrm{m/s})/\mathrm m=1/\mathrm s$. Acceleration needs $\mathrm{m/s^2}$. The missing factor is the velocity. Take care where $v=0$ as well. At the starting point of the sled the slope is infinite, and the product formula cannot be used there.
+:::
+
+### 8.3.3 Derivatives of vector-valued functions {#s8-3-3}
+
+When an object moves in a plane, its position is a vector that changes with time. As long as the axes stay fixed, differentiate each component separately.
+
+The ball of Section 7.4.3 has position $\mathbf r=(6t,\;10t-5t^2)$ in meters. Therefore
+
+$$
+\mathbf v=(6,\;10-10t),\qquad \mathbf a=(0,\;-10).
+$$
+
+At 0.5 s the velocity is $(6,5)$ m/s and the speed is $\sqrt{6^2+5^2}\approx7.81$ m/s. The horizontal velocity never changes. Only the vertical part does.
+
+::: {.geometry}
+The velocity vector is always tangent to the path. It points where the object is heading at that instant.
+:::
+
+#### Worked example · Moving in a circle
+
+A point moves around a circle of radius $R$ at a steady angular rate $\omega$, in radians per second.
+
+$$
+\mathbf r=R\,(\cos\omega t,\;\sin\omega t)
+$$
+$$
+\mathbf v=R\omega\,(-\sin\omega t,\;\cos\omega t)
+$$
+$$
+\mathbf a=-R\omega^2\,(\cos\omega t,\;\sin\omega t)
+$$
+
+```{=html}
+<figure><svg viewBox="0 0 560 280" role="img" aria-label="A point on a circle. The position arrow runs from the center to the point, the velocity arrow is tangent to the circle, and the acceleration arrow points from the point back toward the center.">
+<circle cx="230" cy="142" r="108" fill="none" stroke="#78928b" stroke-width="2" stroke-dasharray="6 5"/><path d="M230 142L312.7 72.6" stroke="#15374c" stroke-width="3"/>
+<path d="M312.7 72.6l-61.1 -72.8" stroke="#006f69" stroke-width="5" marker-end="url(#t8)"/><path d="M312.7 72.6l-44.4 37.3" stroke="#b9481e" stroke-width="6" marker-end="url(#o8)"/>
+<path d="M264 142A34 34 0 0 0 256.0 120.1" fill="none" stroke="#15374c" stroke-width="2"/><path d="M230 142H338" stroke="#78928b" stroke-width="1.5"/><circle cx="230" cy="142" r="5" fill="#15374c"/><circle cx="312.7" cy="72.6" r="7" fill="#15374c"/>
+<g font-family="Arial" font-size="17" fill="#15374c"><text x="272" y="132">ωt</text><text x="216" y="166">O</text><text x="244" y="22" text-anchor="end" fill="#006f69">Velocity</text><text x="238" y="104" text-anchor="end" fill="#b9481e">Acceleration</text><text x="327" y="67">Moving point</text></g></svg>
+<figcaption>Figure 8.4 On a circular path at constant speed, the velocity points along the circle and the acceleration points toward the center.</figcaption></figure>
+```
+
+The dot product $\mathbf r\cdot\mathbf v$ is zero, so the velocity is perpendicular to the radius. The speed $R\omega$ never changes. Yet the acceleration is not zero, because the **direction** of the velocity keeps changing. It points toward the center and has magnitude $R\omega^2$. For $R=2\,\mathrm m$ and $\omega=3$ radians per second, the speed is 6 m/s and the acceleration is $18\,\mathrm{m/s^2}$.
+
+::: {.mechanics}
+**Turning a corner.** In a car that rounds a bend at constant speed, the seat and the door push you toward the inside of the bend. That push gives you the acceleration you just calculated. In Dynamics you will use axes that turn with the motion, and you will have to differentiate the directions of the axes as well.
+:::
 
 ## 8.4 Shape and approximation {#s8-4}
 
-### 8.4.1 Maxima and minima {#s8-4-1}
+### 8.4.1 Maxima and minima {#s8-4-1}
 
-### 8.4.2 Concavity and inflection points {#s8-4-2}
+You have a sheet of metal 40 cm wide. Fold up a strip of width $x$ along each side to make a rain gutter. Which $x$ lets the gutter carry the most water?
 
-### 8.4.3 Taylor expansions and linearization {#s8-4-3}
+The bottom is $40-2x$ wide and the sides are $x$ high, so the cross section has area
 
-### 8.4.4 Differentials and approximations {#s8-4-4}
+$$
+A(x)=x(40-2x)=40x-2x^2.
+$$
 
-### 8.4.5 Introduction to partial derivatives {#s8-4-5}
+The domain is $0\leq x\leq20$, because the two strips cannot use more than the whole sheet.
 
+If $x$ is tiny, the gutter is too shallow. If $x$ is near 20, it is too narrow. The best choice lies in between, where the graph of $A$ is flat.
 
+$$
+A'(x)=40-4x=0\quad\Longrightarrow\quad x=10
+$$
+
+The largest area is $10(20)=200$ square centimeters. At both ends of the domain the area is zero.
+
+::: {.concept}
+A **critical point** is a point inside the domain where $f'=0$ or $f'$ does not exist. On an interval with its endpoints included, a continuous function takes its largest and smallest values at critical points or at endpoints. Evaluate all of them and compare.
+:::
+
+::: {.mistake}
+**Assuming that a flat tangent means a maximum or minimum.** For $y=x^3$ the derivative is zero at $x=0$, but the graph rises on both sides of that point. And the largest value may lie at an endpoint, where the derivative is not zero.
+:::
+
+### 8.4.2 Concavity and inflection points {#s8-4-2}
+
+The first derivative says whether a graph rises or falls. The second derivative says which way it bends.
+
+::: {.geometry}
+**Cup or cap.** Where $f''>0$, the slope increases and the graph opens upward like a cup. Where $f''<0$, the slope decreases and the graph opens downward like a cap. An **inflection point** is where the bending switches from one to the other.
+:::
+
+This gives a quick test. If $f'=0$ and $f''>0$, the point is a local minimum. If $f'=0$ and $f''<0$, it is a local maximum. For the gutter, $A''=-4$, so $x=10$ is a maximum. If $f''=0$, the test says nothing.
+
+For the cart of Section 8.3.1, $x''=6t-12$ changes sign at 2 s. The graph of position is a cap before 2 s and a cup afterward. The inflection point is at $(2,2)$.
+
+::: {.mistake}
+**Looking only for $f''=0$.** For $y=x^4$ the second derivative $12x^2$ is zero at $x=0$, but it is positive on both sides. The graph is a cup everywhere, and there is no inflection point. The sign must **change**.
+:::
+
+::: {.mechanics}
+**Sagging and arching.** Set a loaded plank on supports at its two ends, and it sags like a cup. Let it stick out past a support with a load at the tip, and it arches over that support like a cap. In Mechanics of Solids, the inflection points show where the bending changes direction.
+:::
+
+### 8.4.3 Taylor expansions and linearization {#s8-4-3}
+
+Can you find $\sqrt{1.1}$ without a calculator? Near $x=1$ the graph of $\sqrt x$ is almost its tangent line. The line has height 1 and slope $1/(2\sqrt1)=0.5$ there. A step of 0.1 raises it by 0.05, so $\sqrt{1.1}\approx1.05$. The exact value is about 1.0488.
+
+::: {.concept}
+The **linearization** of $f$ near $x=a$ replaces the graph by its tangent line.
+
+$$
+f(x)\approx f(a)+f'(a)(x-a)
+$$
+
+A **Taylor expansion** adds terms that match the higher derivatives as well.
+
+$$
+f(x)\approx f(a)+f'(a)(x-a)
+$$
+$$
+{}+\tfrac12f''(a)(x-a)^2+\cdots
+$$
+
+The closer $x$ is to $a$, the better the approximation.
+:::
+
+For the square root, $f''(1)=-\tfrac14$. The next term is $-\tfrac18(0.1)^2=-0.00125$, which improves the estimate to 1.04875.
+
+Around $x=0$, three expansions appear again and again.
+
+$$
+\sin x\approx x-\frac{x^3}{6}
+$$
+$$
+\cos x\approx1-\frac{x^2}{2}
+$$
+$$
+e^x\approx1+x+\frac{x^2}{2}
+$$
+
+The first terms are the small-angle approximations of Section 3.4.2. Now you can see where they come from and what they leave out. For an angle of 0.2 radians, the sine is 0.19867. The first term alone gives 0.2, and two terms give 0.19867.
+
+### 8.4.4 Differentials and approximations {#s8-4-4}
+
+If $x$ changes by a small amount $dx$, the tangent line changes by
+
+$$
+dy=f'(x)\,dx.
+$$
+
+The quantities $dx$ and $dy$ are called **differentials**. They turn a derivative into an estimate of a small change.
+
+#### Worked example · How much does a measuring error matter?
+
+A round rod has diameter $D=20\,\mathrm{mm}$, measured to within $0.1\,\mathrm{mm}$. How uncertain is its area $A=\pi D^2/4$? The derivative is $\pi D/2$.
+
+$$
+dA=\frac{\pi D}{2}\,dD=\frac{\pi(20)}{2}(0.1)\approx3.14\,\mathrm{mm^2}
+$$
+
+The area itself is about $314\,\mathrm{mm^2}$, so the uncertainty is about 1%. Dividing the two formulas shows a general pattern.
+
+$$
+\frac{dA}{A}=2\,\frac{dD}{D}
+$$
+
+**The percentage error in the area is twice the percentage error in the diameter.** In Section 1.4.1 a 1% error in the diameter gave a 2.01% error in the area. The differential gives 2% almost at once and leaves out only the tiny remainder.
+
+### 8.4.5 Introduction to partial derivatives {#s8-4-5}
+
+Many quantities depend on more than one input. The volume of a round tank depends on its radius and its height, $V=\pi r^2h$. How fast does the volume change? You must say **which** input you are changing.
+
+::: {.concept}
+A **partial derivative** measures the rate of change with respect to one input while every other input is held fixed. It is written with a rounded symbol, as in $\dfrac{\partial V}{\partial r}$.
+:::
+
+There is nothing new to learn about the calculation. Treat the other inputs as constants.
+
+$$
+\frac{\partial V}{\partial r}=2\pi rh,\qquad \frac{\partial V}{\partial h}=\pi r^2
+$$
+
+::: {.geometry}
+**Standing on a hillside.** The height of the ground depends on how far east and how far north you are. Face east and you feel one slope. Face north and you feel another. Those are the two partial derivatives at the spot where you stand.
+:::
+
+#### Worked example · Which dimension matters more?
+
+A tank has $r=10\,\mathrm{cm}$ and $h=30\,\mathrm{cm}$. The rates are $\partial V/\partial r=600\pi\approx1885$ and $\partial V/\partial h=100\pi\approx314$, both in cubic centimeters per centimeter. A small change in the radius matters six times as much as the same change in the height.
+
+If both inputs change a little, add the two effects.
+
+$$
+dV=\frac{\partial V}{\partial r}\,dr+\frac{\partial V}{\partial h}\,dh
+$$
+
+Increase each dimension by 0.1 cm. The estimate is $188.5+31.4\approx220$ cubic centimeters. The exact change is about 221.5.
+
+::: {.mistake}
+**Forgetting what is held fixed.** Suppose a tank must keep its height at three times its radius. Then changing $r$ changes $h$ as well, and $\partial V/\partial r$ alone does not give the full rate. Substitute $h=3r$ first, and then differentiate $V=3\pi r^3$.
+:::
+
+::: {.mechanics}
+**Where you will meet these ideas.** In Dynamics, you will move between position, velocity, and acceleration, and the chain rule will tell you how. In Mechanics of Solids, derivatives connect the load on a beam to its bent shape. In every course, a quick linear estimate will tell you whether an answer is reasonable.
+:::
+
+## Check your readiness {#practice}
+
+Exercises 1 through 8 practice the mathematics alone. The others put it to work, and each one states the physical idea you need. Check the sign and the units of every rate.
+
+::: {.test-yourself}
+#### 1 · From the definition
+
+Use the definition of the derivative to find the slope of $f(x)=x^2+3x$ at $x=2$.
+
+<details>
+<summary>Show solution</summary>
+
+Here $f(2)=10$ and $f(2+h)=(2+h)^2+3(2+h)=10+7h+h^2$. The average rate of change is
+
+$$
+\frac{7h+h^2}{h}=7+h.
+$$
+
+The limit is 7. The rules give $2x+3=7$ at $x=2$, which agrees.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · The basic table
+
+Differentiate $4x^3-2x+5$, $\;3/x^2$, and $2\sin x+e^x$.
+
+<details>
+<summary>Show solution</summary>
+
+The first derivative is $12x^2-2$. Write the second function as $3x^{-2}$ to get $-6x^{-3}=-6/x^3$. The third derivative is $2\cos x+e^x$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · Products and quotients
+
+Differentiate $x^2e^x$ and $(\sin x)/x$.
+
+<details>
+<summary>Show solution</summary>
+
+The product rule gives $2xe^x+x^2e^x=(2x+x^2)e^x$. The quotient rule gives $(x\cos x-\sin x)/x^2$ for $x\ne0$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Chains
+
+Differentiate $(3x+1)^4$, $\cos5t$, and $e^{-2t}$.
+
+<details>
+<summary>Show solution</summary>
+
+Multiply by the derivative of the inside each time. The results are $4(3x+1)^3(3)=12(3x+1)^3$, $\;-5\sin5t$, and $-2e^{-2t}$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · A tangent without solving
+
+The point $(1,2)$ lies on the curve $x^2+xy+y^2=7$. Find the slope of the curve there.
+
+<details>
+<summary>Show solution</summary>
+
+Differentiate each term with respect to $x$. The product $xy$ needs the product rule.
+
+$$
+2x+y+xy'+2yy'=0
+$$
+
+At $(1,2)$ this reads $4+5y'=0$, so the slope is $-0.8$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · Largest and smallest
+
+Find the largest and smallest values of $f(x)=x^3-3x$ for $0\leq x\leq2$.
+
+<details>
+<summary>Show solution</summary>
+
+The derivative $3x^2-3$ is zero at $x=1$ inside the interval. Compare the candidates. The values are $f(0)=0$, $f(1)=-2$, and $f(2)=2$. The smallest value is $-2$ at $x=1$. The largest is 2, at the endpoint $x=2$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · A quick estimate
+
+Use a tangent line to estimate $\sqrt{9.3}$.
+
+<details>
+<summary>Show solution</summary>
+
+Near $x=9$ the root is 3 and the slope is $1/(2\sqrt9)=1/6$. The estimate is $3+0.3/6=3.05$. The exact value is about 3.0496.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · Two inputs
+
+For $f(x,y)=x^2y+3y$, find both partial derivatives and evaluate them at $(1,2)$.
+
+<details>
+<summary>Show solution</summary>
+
+Hold $y$ fixed to get $\partial f/\partial x=2xy$. Hold $x$ fixed to get $\partial f/\partial y=x^2+3$. At $(1,2)$ both equal 4.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · Turning around
+
+A cart has position $x=t^2-6t+5$, in meters and seconds. When and where does it turn around? Is it speeding up or slowing down at 1 s?
+
+<details>
+<summary>Show solution</summary>
+
+The velocity $2t-6$ is zero at 3 s, where $x=9-18+5=-4$ meters. It changes from negative to positive there, so the cart turns around. At 1 s the velocity is $-4$ m/s and the acceleration is $+2\,\mathrm{m/s^2}$. The signs differ, so the cart is slowing down.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · Speed signs on a road
+
+A braking car passes speed signs that follow $v^2=400-8x$, in meters and seconds. Find its acceleration and where it stops.
+
+<details>
+<summary>Show solution</summary>
+
+Differentiate both sides with respect to $x$. The chain rule gives
+
+$$
+2v\frac{dv}{dx}=-8.
+$$
+
+So $a=v\,dv/dx=-4\,\mathrm{m/s^2}$, the same everywhere. The car stops where $v=0$, at $x=50$ meters.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Filling a balloon
+
+Air enters a round balloon at $100\,\mathrm{cm^3/s}$. How fast does the radius grow when it is 5 cm? The volume of a sphere is $V=\tfrac43\pi r^3$.
+
+<details>
+<summary>Show solution</summary>
+
+The chain rule gives
+
+$$
+\frac{dV}{dt}=4\pi r^2\,\frac{dr}{dt}.
+$$
+
+At $r=5$ the factor is $100\pi$ square centimeters. Hence $dr/dt=100/(100\pi)\approx0.318$ centimeters per second. The larger the balloon, the more slowly its radius grows.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · A spinning wheel
+
+A point on the rim of a wheel is 0.3 m from the center. The wheel turns steadily at 10 radians per second. Find the speed and the acceleration of the point.
+
+<details>
+<summary>Show solution</summary>
+
+The speed is $R\omega=0.3(10)=3$ meters per second, directed along the rim. The acceleration is $R\omega^2=0.3(100)=30$ in $\mathrm{m/s^2}$, directed toward the center.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 13 · A vibrating machine part
+
+A part vibrates with $x=4\cos5t$, in millimeters and seconds. Find its greatest speed and greatest acceleration. How is the acceleration related to the position?
+
+<details>
+<summary>Show solution</summary>
+
+Differentiating twice gives $v=-20\sin5t$ and $a=-100\cos5t$. The greatest speed is 20 mm/s, at the middle. The greatest acceleration is $100\,\mathrm{mm/s^2}$, at the ends. At every instant $a=-25x$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 14 · Challenge · The least metal
+
+A closed can must hold $1000\,\mathrm{cm^3}$. Which radius uses the least metal? The volume is $\pi r^2h$ and the total surface area is $2\pi r^2+2\pi rh$.
+
+<details>
+<summary>Show solution</summary>
+
+The volume gives $h=1000/(\pi r^2)$. Substitute it into the area.
+
+$$
+S(r)=2\pi r^2+\frac{2000}{r}
+$$
+$$
+S'(r)=4\pi r-\frac{2000}{r^2}=0
+$$
+
+So $r^3=500/\pi$ and $r\approx5.42$ centimeters. The height is $h\approx10.84$ centimeters, exactly twice the radius. The second derivative $4\pi+4000/r^3$ is positive, so this is a minimum.
+
+</details>
+
+:::
+
+::: {.note}
+**Before you differentiate**, ask which variable is changing and which one you are dividing by. A rate per second and a rate per meter are different quantities, even when they describe the same sled. In Chapter 9 we run the process backward. Given a rate, we will find the total change.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch07.html">← Chapter 7</a><a href="contents.html#ch8">Contents</a><a href="ch09.html">Chapter 9 →</a></footer>
 ```
-
