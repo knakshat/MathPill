@@ -40,6 +40,7 @@ ul.task-list li input[type="checkbox"] {
 @media(max-width:970px){.hero,.cards{grid-template-columns:1fr}nav{height:66px}nav a,nav button:not(.outline){display:none}nav .outline{margin:0;font-size:13px}h1{font-size:10vw}.hero{padding:36px 0 20px;gap:20px}article p{font-size:17px}article button.primary,article button.outline{padding:13px 12px;font-size:14px;gap:5px}h2{font-size:31px}footer{display:block;line-height:2}}
 @media(min-width:971px) and (max-width:1140px){nav a,nav button,nav .outline{margin-left:15px;font-size:14px}}
 .mobilelinks{display:none}
+article button.outline{margin-left:0}article button.primary{margin-left:10px}
 @media(max-width:970px){footer span,footer button{display:block}}
 .dedication{width:min(88%,1190px);margin:auto;padding:34px 0 8px;text-align:center;font:italic 23px/1.45 Georgia,serif;color:#2a4959}
 @media(max-width:970px){.mobilelinks{display:flex;width:88%;margin:0 auto 12px;justify-content:space-between;gap:6px;flex-wrap:wrap;font:bold 13px Arial}}
@@ -51,7 +52,7 @@ ul.task-list li input[type="checkbox"] {
 <section class="hero"><article><small>An engineering math primer</small>
 <h1>Mathematics<br><em>Before Mechanics</em></h1>
 <p>You know the math. Learn when to use it, before your first mechanics course. Guess, move a slider, and see what a triangle, a slope, or an area can tell you.</p>
-<button class="primary" onclick="lesson(0)">Start reading <span>→</span></button><button class="outline" onclick="contents()">View contents</button>
+<button class="outline" onclick="lesson(0)">Start reading</button><button class="primary" onclick="contents()">View contents <span>→</span></button>
 </article>
 <figure>
 <svg viewbox="0 0 580 416" role="img" aria-label="Side view of a lattice crane with a suspended load and boom angle measured above horizontal">
