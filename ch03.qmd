@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,52 +17,567 @@ format:
 
 
 ```{=html}
-<article><small>Part I · Chapter 03</small><h1>Geometry and Trigonometry</h1><p>When the boom of a crane rises, how much horizontal reach does it lose?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Inclined forces, trusses, cables, rotations, stress transformation, and Mohr’s circle</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part I · Chapter 03</small><h1>Geometry and Trigonometry</h1>
+<div class="jump"><a href="#s3-1">3.1 Coordinates</a><a href="#s3-2">3.2 Triangles</a><a href="#s3-3">3.3 Angles</a><a href="#s3-4">3.4 Rotations</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A crane operator raises a rigid, 10 m boom from $30^\circ$ to $60^\circ$ above the horizontal. The tip rises. **How far does it move back toward the crane?** A second question is easy to overlook. How far does the tip actually travel?
+
+```{=html}
+<figure><svg viewBox="0 0 520 320" role="img" aria-label="Boom rotating counterclockwise from 30 to 60 degrees about O. The two tip positions A and B are connected by a straight chord and a circular arc.">
+<g fill="none" stroke="#193c50" stroke-width="2"><path d="M30 270H478M68 295V14"/><path stroke="#869eaa" stroke-dasharray="5 5" d="M68 145H284.506V270M68 53.494H193V270"/><path d="M68 270L284.506 145" stroke-width="6"/><path stroke="#00766e" stroke-width="6" d="M68 270L193 53.494"/><path stroke="#c14c23" stroke-width="4" d="M284.506 145A250 250 0 0 0 193 53.494"/><path stroke-dasharray="6 4" d="M284.506 145L193 53.494"/><path d="M125 270A57 57 0 0 0 117.36 241.5M109.57 246A48 48 0 0 0 92 228.43"/></g>
+<g fill="#14344a"><circle cx="68" cy="270" r="7"/><circle cx="284.506" cy="145" r="5"/><circle cx="193" cy="53.494" r="5"/></g>
+<g font-family="Georgia" font-size="18" fill="#14344a"><text x="42" y="291">O</text><text x="298" y="153">A</text><text x="176" y="39">B</text><text x="487" y="276">x</text><text x="46" y="22">y</text><text x="133" y="259">30°</text><text x="110" y="220">30°</text><text x="326" y="87" fill="#b3441d">Tip path</text><text x="328" y="217">Boom length</text><text x="328" y="241">10 m</text><text x="190" y="295">5</text><text x="263" y="295">8.66</text><text x="31" y="151">5</text><text x="15" y="59">8.66</text></g><path d="M315 82L240 89" stroke="#b3441d" fill="none"/></svg>
+<figcaption>Figure 3.1 The tip moves from A to B. The horizontal projections, the dashed chord AB, and the orange arc measure three different distances. Axis labels are in meters.</figcaption></figure>
+```
+
+We will answer both questions and find the straight-line distance between the endpoints. Along the way, you will learn to recover angles from coordinates, identify the correct direction of a cable force, and judge when a short arc can be treated as a straight segment.
 
 ## 3.1 Coordinates and lines {#s3-1}
 
 ### 3.1.1 Cartesian coordinate systems {#s3-1-1}
 
+Before measuring anything, choose an origin, positive directions, and a unit of length. In Figure 3.1 the origin $O$ is the pivot, the positive $x$ axis points right, and the positive $y$ axis points up. The axes are perpendicular and use the same length unit. Unless stated otherwise, angles are measured counterclockwise from the positive $x$ axis.
+
+A point $P=(x_P,y_P)$ gives two signed coordinates. The point $(3,-2)$ lies three units to the right of the origin and two below it. The order matters. In three dimensions we add a perpendicular $z$ axis. For the axes in the figure, the right-handed choice makes positive $z$ point out of the page toward you.
+
+#### Worked example · Moving the origin
+
+Two supports are at $C=(2,1)$ and $D=(8,4)$ in meters. Move the origin to C without rotating the axes. The new coordinates of D are $(8-2,4-1)=(6,3)$. The supports themselves have not moved. The coordinate differences stay the same in both descriptions.
+
+::: {.note}
+**A drawing habit.** Mark the positive axes on the sketch before writing equations. If an elevation drawing uses height above ground while a problem gives height above a hinge, account for the hinge elevation exactly once.
+:::
+
 ### 3.1.2 Distance between two points {#s3-1-2}
+
+To go from C to D, first calculate the signed changes using **destination minus starting point**.
+
+$$
+\Delta x=x_D-x_C,\qquad \Delta y=y_D-y_C.
+$$
+
+These are the legs of a right triangle. The length of the straight segment is
+
+$$
+d_{CD}=\sqrt{(\Delta x)^2+(\Delta y)^2}.
+$$
+
+The supports above are $\sqrt{6^2+3^2}=\sqrt{45}\approx6.71$ m apart. Reversing the trip changes both signs but leaves the distance unchanged. A cable pulling from C toward D and one pulling from D toward C have opposite directions even though the cable length is the same.
+
+In space, first find the distance in the horizontal plane and then include the elevation difference. If a straight, taut guy wire runs from $(3,4,0)$ to $(0,0,12)$ in meters, its horizontal projection is $5\,\mathrm{m}$. Its length is
+
+$$
+\sqrt{(-3)^2+(-4)^2+12^2}=13
+$$
+
+in meters. A sagging cable with the same endpoints would be longer.
 
 ### 3.1.3 Equations of straight lines {#s3-1-3}
 
+A straight member from C to D rises 3 m over a horizontal run of 6 m. Every part of it has the same ratio of rise to run. For any point $(x,y)$ on the line, the **point–slope form** is
+
+$$
+y-y_C=m(x-x_C),\qquad
+m=\frac{y_D-y_C}{x_D-x_C}.
+$$
+
+Using meters for both coordinates gives $y-1=\tfrac12(x-2)$, or $y=x/2$. The line extends indefinitely. The physical member occupies only $2\leq x\leq8$. A point can satisfy the line equation and still lie outside the member.
+
+A vertical member has $x_D=x_C$. Its equation is simply $x=x_C$. The general form $ax+by=c$, with $a$ and $b$ not both zero, covers vertical as well as inclined lines.
+
 ### 3.1.4 Slopes and intercepts {#s3-1-4}
 
+In $y=mx+b$, the slope $m$ gives the change in $y$ per unit increase in $x$, and $b$ gives the value at $x=0$. The horizontal intercept is $-b/m$ when $m\ne0$.
+
+#### Worked example · A drainage channel
+
+A channel bottom drops from elevation $102.4\,\mathrm{m}$ to $101.2\,\mathrm{m}$ over a horizontal distance of $60\,\mathrm{m}$. Take $x$ positive downstream and elevation positive upward.
+
+$$
+m=\frac{101.2-102.4}{60}=-0.020.
+$$
+
+The signed grade is $-2\%$. The bottom falls 2 cm per horizontal meter. At $x=15\,\mathrm{m}$ the elevation is $102.4-0.020(15)=102.1\,\mathrm{m}$. The percent grade refers to horizontal run. A $2\%$ grade does not mean an angle of $2^\circ$.
+
+For a physical line in a drawing, slope is dimensionless if both axes use the same length units. On a graph of force versus extension, the slope carries units of force per length. The apparent steepness on the page also depends on the plotting scales.
 
 ## 3.2 Triangles and similarity {#s3-2}
 
 ### 3.2.1 Similar triangles {#s3-2-1}
 
+Triangles with two corresponding angles equal have the same shape. Corresponding lengths share a common scale factor. To pair the sides correctly, match the angles first.
+
+Consider a straight roof brace that rises $3\,\mathrm{m}$ over a run of $8\,\mathrm{m}$. A vertical post is placed $5\,\mathrm{m}$ horizontally from its lower end. How tall should the post be if its base is level with the lower end?
+
+```{=html}
+<figure><svg viewBox="0 0 520 240" role="img" aria-label="A right triangle with horizontal base eight meters and height three meters. A post at five meters forms a smaller similar triangle.">
+<path d="M44 177L284 87V177Z" fill="#d5ede5"/><path d="M44 177H428V33Z" stroke="#15374c" stroke-width="3" fill="none"/><path d="M284 87V177" stroke="#bd4b20" stroke-width="5"/><path d="M269 177V162H284M413 177V162H428M44 191V226M284 191V210M428 191V226M44 204H284M44 222H428" fill="none" stroke="#15374c"/>
+<g font-family="Arial" font-size="18" fill="#15374c"><text x="295" y="134" fill="#bd4b20">h</text><text x="443" y="111">3 m</text><text x="142" y="199">5 m</text><text x="324" y="217">8 m</text><text x="109" y="113">Brace</text></g></svg><figcaption>Figure 3.2 Both triangles have a right angle and share the angle at the lower end of the brace.</figcaption></figure>
+```
+
+Match vertical sides with vertical sides and horizontal sides with horizontal sides. With lengths in meters,
+
+$$
+\frac{h}{3}=\frac{5}{8}
+\quad\Longrightarrow\quad h=1.875.
+$$
+
+The post reaches five eighths of the full height because it lies five eighths of the way along the horizontal run. This argument also gives the intensity at any point on a triangular distributed-load diagram.
+
 ### 3.2.2 Pythagorean theorem {#s3-2-2}
+
+For a right triangle with legs $a,b$ and hypotenuse $c$,
+
+$$
+a^2+b^2=c^2.
+$$
+
+To see why, arrange four copies of the triangle inside a square of side $a+b$ with their right angles at the corners. Their hypotenuses enclose a tilted square of side $c$. Subtracting the four triangular areas gives $c^2=(a+b)^2-4(ab/2)$.
+
+The brace in Figure 3.2 has length $\sqrt{8^2+3^2}=\sqrt{73}\approx8.54\,\mathrm{m}$. The answer must exceed the longer leg, 8 m, and be shorter than the 11 m route along both legs. These bounds catch many input errors.
+
+::: {.note .warn}
+**Check the angle first.** In Figure 3.1 both boom positions have length 10 m, but the angle between them is only $30^\circ$. Adding their squared lengths would give the wrong chord. We need a relationship that includes the angle.
+:::
 
 ### 3.2.3 Law of sines and law of cosines {#s3-2-3}
 
+In a triangle with vertices A, B, and C, label the side opposite A by $a$, and similarly for $b$ and $c$. A capital letter in a trigonometric function denotes the angle at that vertex.
+
+**Law of cosines.** When two sides and the included angle are known, the third side satisfies
+
+$$
+c^2=a^2+b^2-2ab\cos C.
+$$
+
+Place side $a$ along a horizontal axis starting at C. The endpoint of side $b$ then has coordinates $(b\cos C,b\sin C)$. The squared distance between the endpoints is $(a-b\cos C)^2+(b\sin C)^2$. Expanding and using $\sin^2 C+\cos^2 C=1$ gives the formula. At $C=90^\circ$ it reduces to the Pythagorean theorem.
+
+For the boom, the included angle is $60^\circ-30^\circ=30^\circ$. The straight-line distance from A to B, in meters, is
+
+$$
+AB=\sqrt{200-200\cos30^\circ}\approx5.176.
+$$
+
+**Law of sines.** When a side and its opposite angle are known, this relationship often gives a shorter route.
+
+$$
+\frac{a}{\sin A}=\frac{b}{\sin B}
+=\frac{c}{\sin C}.
+$$
+
+An altitude drawn from C to the line through AB has length $b\sin A=a\sin B$. Dividing by $\sin A\sin B$ gives the first equality. Drawing an altitude from another vertex gives the other one.
+
+#### Worked example · Locating a point across a river
+
+Two survey stations A and B are 40 m apart. A target C is sighted at interior angles $A=50^\circ$ and $B=70^\circ$. The remaining angle is $60^\circ$. The sight distance AC lies opposite the $70^\circ$ angle.
+
+$$
+AC=40\,\mathrm{m}\frac{\sin70^\circ}{\sin60^\circ}
+\approx43.4\,\mathrm{m}.
+$$
+
+If the baseline runs along a straight bank, the perpendicular distance from C to that bank is $AC\sin50^\circ\approx33.2\,\mathrm{m}$. A sight distance and a perpendicular distance answer different questions.
 
 ## 3.3 Angles and direction {#s3-3}
 
 ### 3.3.1 Degrees and radians {#s3-3-1}
 
+A full turn measures $360^\circ$. A radian measures the angle subtended by an arc whose length equals the radius. For an arc of length $s$ on a circle of radius $r$, the magnitude of the angle in radians is $s/r$. Since a full circumference is $2\pi r$, a full turn is $2\pi$ radians.
+
+$$
+30^\circ\frac{\pi\,\mathrm{rad}}{180^\circ}
+=\frac{\pi}{6}\,\mathrm{rad}.
+$$
+
+The ratio of two lengths is dimensionless. Writing “rad” helps identify the quantity as an angle. Before using a calculator, check that $\sin30^\circ$ in degree mode and $\sin(\pi/6)$ in radian mode both return $0.5$.
+
 ### 3.3.2 Trigonometric functions {#s3-3-2}
+
+Let a segment of length $r>0$ extend from the origin to $(x,y)$ at angle $\theta$ from the positive horizontal axis. Its signed projections give the definitions
+
+$$
+\cos\theta=\frac{x}{r},\qquad
+\sin\theta=\frac{y}{r},
+$$
+
+$$
+\tan\theta=\frac{y}{x}\quad(x\ne0).
+$$
+
+For an acute angle, the horizontal leg is adjacent and the vertical leg is opposite. If the given angle is measured from the vertical, the roles interchange. When in doubt, set the angle to zero and check which component should vanish.
+
+| Angle | Radians | Cosine | Sine |
+|:--|:--|:--|:--|
+| $0^\circ$ | $0$ | $1$ | $0$ |
+| $30^\circ$ | $\pi/6$ | $\sqrt{3}/2$ | $1/2$ |
+| $45^\circ$ | $\pi/4$ | $\sqrt{2}/2$ | $\sqrt{2}/2$ |
+| $60^\circ$ | $\pi/3$ | $1/2$ | $\sqrt{3}/2$ |
+| $90^\circ$ | $\pi/2$ | $0$ | $1$ |
+
+You can reconstruct the middle rows. Bisect an equilateral triangle of side 2 to obtain a right triangle with legs 1 and $\sqrt{3}$. For $45^\circ$, use a square of side 1 with diagonal $\sqrt{2}$.
+
+#### Returning to the crane
+
+At $30^\circ$ the tip coordinates in meters are $A=(5\sqrt{3},5)$. At $60^\circ$ they are $B=(5,5\sqrt{3})$. Thus
+
+$$
+\Delta x=5-5\sqrt{3}\approx-3.660,
+$$
+$$
+\Delta y=5\sqrt{3}-5\approx+3.660.
+$$
+
+The tip **loses 3.66 m of horizontal reach** while gaining the same height. The distance formula gives $\sqrt{(\Delta x)^2+(\Delta y)^2}\approx5.176\,\mathrm{m}$, confirming the cosine-law result. We still need the distance along the arc.
 
 ### 3.3.3 Inverse trigonometric functions {#s3-3-3}
 
+An inverse trigonometric function returns one principal angle. The chosen range makes the inverse single-valued.
+
+| Function | Real input | Principal angle |
+|:--|:--|:--|
+| $\arcsin u$ | $-1\le u\le1$ | $[-90^\circ,90^\circ]$ |
+| $\arccos u$ | $-1\le u\le1$ | $[0^\circ,180^\circ]$ |
+| $\arctan u$ | Any real $u$ | $(-90^\circ,90^\circ)$ |
+
+For instance, $\arcsin(0.5)=30^\circ$, yet $\sin150^\circ$ also equals $0.5$. A calculated sine alone cannot tell you which way the boom leans. Check the sign of its horizontal projection.
+
+::: {.note}
+**Two possible triangles.** Suppose $A=30^\circ$, $a=5$ and $b=8$ in common length units. The sine law gives $\sin B=0.8$. Both $B\approx53.13^\circ$ and $B\approx126.87^\circ$ leave a positive third angle. Two triangles fit the data. A sketch or another measurement may be needed to select one.
+:::
+
+The notation $\sin^{-1}u$ usually means $\arcsin u$. The reciprocal of $\sin u$ is $1/\sin u$, also written $\csc u$.
+
 ### 3.3.4 Quadrants and the signs of trigonometric functions {#s3-3-4}
+
+The signs of cosine and sine are the signs of $x$ and $y$. The sign of tangent follows from their ratio.
+
+| Quadrant | Cosine | Sine | Tangent |
+|:--|:--:|:--:|:--:|
+| I · upper right | + | + | + |
+| II · upper left | − | + | − |
+| III · lower left | − | − | + |
+| IV · lower right | + | − | − |
+
+On a coordinate axis, one component is zero. A vertical direction has a well-defined angle even though its tangent is undefined.
+
+#### Worked example · A cable pulling up and left
+
+A cable runs from a joint to an anchor 4 m to the left and 3 m above it. Its length is 5 m. The cable pulls the joint toward the anchor with a tension of $10\,\mathrm{kN}$. Scaling each coordinate difference by the cable length gives
+
+$$
+F_x=10\left(-\frac45\right)=-8\,\mathrm{kN},
+$$
+$$
+F_y=10\left(\frac35\right)=6\,\mathrm{kN}.
+$$
+
+The tension is positive. The negative horizontal component tells us that the cable pulls left. The component magnitudes satisfy $8^2+6^2=10^2$.
 
 ### 3.3.5 The two-argument arctangent, atan2 {#s3-3-5}
 
+The cable has slope $3/(-4)=-0.75$. A calculator returns $\arctan(-0.75)\approx-36.87^\circ$, a direction pointing down and right. The ratio has lost the separate signs of the two coordinates.
+
+Use the two-argument function with the convention **vertical change first, horizontal change second**.
+
+$$
+\theta=\operatorname{atan2}(\Delta y,\Delta x).
+$$
+
+For the cable, $\operatorname{atan2}(3,-4)\approx143.13^\circ$. Reversing the endpoints gives $\operatorname{atan2}(-3,4)\approx-36.87^\circ$. The directions differ by half a turn. In software, check the argument order and the returned angle unit. Here angles are displayed in degrees, with a full turn added to negative values for the angle measured counterclockwise from positive $x$.
+
+```{=html}
+<div class="lab" id="direction">
+<b>Explore · Same slope, opposite pull</b>
+<p>Reverse the cable direction. Which values stay the same? Then move the anchor onto the vertical axis.</p>
+<svg viewBox="0 0 420 328" role="img" aria-label="Coordinate plane with an adjustable arrow from the origin to the cable anchor and dashed horizontal and vertical projections.">
+<defs><marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker><pattern id="squares3" x="14" y="24" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fffefa" stroke="#d9e5df"/></pattern></defs>
+<rect x="42" y="24" width="336" height="280" fill="url(#squares3)"/>
+<path d="M26 164H394M210 9V319" stroke="#17384b" stroke-width="1.6"/><g fill="#15374c" font-family="Georgia" font-size="17"><text x="398" y="159">x</text><text x="218" y="16">y</text><text x="192" y="183">O</text></g>
+<path id="legs3" stroke="#ba4a22" stroke-dasharray="5 4" stroke-width="2.5" fill="none"/><path id="wire3" stroke="#006f69" stroke-width="5" marker-end="url(#arrow3)"/><circle cx="210" cy="164" r="4" fill="#16384c"/></svg>
+<div class="grid"><div><label for="dx3">Δx · <b id="vx3"></b></label><input type="range" min="-5" max="5" id="dx3" value="-4"></div><div><label for="dy3">Δy · <b id="vy3"></b></label><input type="range" min="-5" max="5" id="dy3" value="3"></div></div>
+<output id="angle3" for="dx3 dy3"></output><p id="read3"></p><button id="rev3">Reverse direction</button> <button id="reset3">Reset</button></div>
+<script>
+(()=>{
+const g=i=>document.getElementById(i+'3'),round=a=>Number(a.toFixed(2)),dx=g('dx'),dy=g('dy');
+function draw(){
+let x=+dx.value,y=+dy.value,r=Math.hypot(x,y),a=Math.atan2(y,x)*180/Math.PI,X=210+28*x,Y=164-28*y;
+g('vx').textContent=x+' m';g('vy').textContent=y+' m';
+g('legs').setAttribute('d','M210 164H'+X+'V'+Y);
+g('wire').setAttribute('d',r?'M210 164L'+X+' '+Y:'');
+g('angle').textContent=r?'atan2 = '+round(a)+'°'+(a<0?'  ('+round(a+360)+'°)':''):'Direction undefined';
+g('read').textContent=r?'Length '+round(r)+' m  ·  Slope '+(x?round(y/x):'undefined')+'  ·  For 10 kN tension, (Fₓ, Fᵧ) = ('+round(10*x/r)+', '+round(10*y/r)+') kN.':'The endpoints coincide. There is no line of action.';
+}
+dx.oninput=dy.oninput=draw;g('rev').onclick=()=>{dx.value=-dx.value;dy.value=-dy.value;draw()};g('reset').onclick=()=>{dx.value=-4;dy.value=3;draw()};draw();
+})();
+</script>
+```
+
+At $(0,0)$ the two endpoints coincide. There is no direction to determine, even if a software function returns a numerical value.
 
 ## 3.4 Rotations and measurement {#s3-4}
 
 ### 3.4.1 Double-angle and half-angle identities {#s3-4-1}
 
+Why does an angle $2\theta$ appear so often in mechanics? Start with a segment of unit length. After one counterclockwise rotation through $\theta$, its horizontal and vertical components are $\cos\theta$ and $\sin\theta$. Rotate those two components through the same angle again. The original horizontal component contributes $\cos^2\theta$ to the new horizontal projection. The original vertical component now contributes $-\sin^2\theta$. Adding the projections gives
+
+$$
+\cos 2\theta=\cos^2\theta-\sin^2\theta.
+$$
+
+The two contributions to the vertical projection are equal, giving
+
+$$
+\sin 2\theta=2\sin\theta\cos\theta.
+$$
+
+Combine the cosine identity with $\cos^2\theta+\sin^2\theta=1$ to isolate the squares.
+
+$$
+\cos^2\theta=\frac{1+\cos 2\theta}{2},
+\qquad
+\sin^2\theta=\frac{1-\cos 2\theta}{2}.
+$$
+
+Replacing $\theta$ by $\alpha/2$ and taking square roots gives the half-angle formulas.
+
+$$
+\cos\frac{\alpha}{2}=\pm\sqrt{\frac{1+\cos\alpha}{2}},
+$$
+$$
+\sin\frac{\alpha}{2}=\pm\sqrt{\frac{1-\cos\alpha}{2}}.
+$$
+
+Choose each sign from the quadrant of **the half-angle**. For example, half of $240^\circ$ is $120^\circ$. The cosine is negative and the sine is positive.
+
+#### Mechanics connection · An inclined cut
+
+Imagine a bar under uniform uniaxial tension $\sigma$ along $x$. Let $\theta$ be the angle between the normal to a cut and the $x$ axis. For $0\leq\theta<90^\circ$, an inclined cut of area $A_s$ has projected area $A_s\cos\theta$. The axial force is therefore $\sigma A_s\cos\theta$. Projecting this force onto the cut normal introduces a second factor of $\cos\theta$. Dividing by $A_s$ gives the normal stress
+
+$$
+\sigma_n=\sigma\cos^2\theta
+=\frac{\sigma}{2}(1+\cos 2\theta).
+$$
+
+For $\sigma=80\,\mathrm{MPa}$ and $\theta=60^\circ$, the normal stress is $20\,\mathrm{MPa}$. At $45^\circ$ it is $40\,\mathrm{MPa}$. This double-angle dependence helps explain why a physical rotation through $\theta$ corresponds to an angular change of magnitude $2\theta$ on Mohr's circle.
+
 ### 3.4.2 Small-angle approximations {#s3-4-2}
+
+A short rotation of a long arm can produce a measurable tip displacement. If the arm starts horizontal, its vertical displacement is $L\sin\theta$ and the loss of horizontal reach is $L(1-\cos\theta)$.
+
+For small $\theta$ **in radians**, useful approximations are
+
+$$
+\sin\theta\approx\theta,\qquad
+\tan\theta\approx\theta,\qquad
+\cos\theta\approx1-\frac{\theta^2}{2}.
+$$
+
+The vertical displacement is proportional to the angle to first order. The loss of reach is proportional to the square of the angle to leading order. Double a small rotation and the rise roughly doubles while the loss of reach roughly quadruples.
+
+| Rotation | Exact sine, rounded | Angle in radians | Relative error using the angle |
+|:--|--:|--:|--:|
+| 5° | 0.08716 | 0.08727 | 0.13% |
+| 10° | 0.17365 | 0.17453 | 0.51% |
+| 20° | 0.34202 | 0.34907 | 2.06% |
+| 30° | 0.50000 | 0.52360 | 4.72% |
+
+Here the relative error is $|\theta-\sin\theta|/|\sin\theta|$, evaluated before rounding. Whether an angle is small enough depends on which quantity you need and how much error you can tolerate.
+
+#### Worked example · A rotating arm
+
+A horizontal arm of length 2 m rotates upward through $5^\circ$, or approximately $0.08727$ rad. The exact rise is about $174.31\,\mathrm{mm}$. The estimate $L\theta$ gives $174.53\,\mathrm{mm}$, a difference of about $0.22\,\mathrm{mm}$.
+
+For the same motion the exact loss of reach is about $7.61\,\mathrm{mm}$. Setting $\cos\theta$ equal to 1 would erase that entire displacement. The estimate $L\theta^2/2$ gives $7.62\,\mathrm{mm}$. A term that seems small in one calculation may be the entire effect of interest in another.
 
 ### 3.4.3 Areas, volumes, and arc lengths {#s3-4-3}
 
+The length of a curve, the area of a surface, and the volume of a solid scale differently. If all linear dimensions increase by a factor $\lambda>0$, lengths scale by $\lambda$, areas by $\lambda^2$, and volumes by $\lambda^3$.
 
+| Geometry | Measure | Meaning of symbols |
+|:--|:--|:--|
+| Triangle | $A=bh/2$ | Base and perpendicular height |
+| Triangle | $A=ab\sin C/2$ | Two sides and included angle |
+| Trapezoid | $A=(a+b)h/2$ | Parallel sides and their separation |
+| Circular disk | $A=\pi r^2$ | Radius |
+| Circular sector | $A=r^2\theta/2$ | Radius and angle in radians |
+| Straight prism | $V=A L$ | Uniform cross section and perpendicular length |
+| Cylinder | $V=\pi r^2 L$ | Radius and axial length |
+| Cone | $V=\pi r^2 h/3$ | Base radius and perpendicular height |
+
+The two triangle formulas agree because $h=b\sin C$ when side $a$ is the base. For a circular sector, the fraction of a full disk is $\theta/(2\pi)$ for $0\leq\theta\leq2\pi$. Multiplying by $\pi r^2$ gives the sector area. Multiplying the same fraction by the circumference gives the arc length $s=r\theta$.
+
+#### Worked example · Volume of an excavated channel
+
+A 30 m long straight channel has a uniform trapezoidal cross section. The bottom width is 2 m, the top width is 5 m, and the vertical depth is 1.5 m. The cross-sectional area is $(2+5)(1.5)/2=5.25\,\mathrm{m^2}$. The excavation volume is $157.5\,\mathrm{m^3}$. Using the sloping bank length in place of the depth would overestimate the volume.
+
+#### Completing the crane calculation
+
+The boom rotates through $\Delta\theta=\pi/6$ rad. Its tip travels along a circular path of radius 10 m. The length of this path is
+
+$$
+s=10\frac{\pi}{6}\,\mathrm{m}\approx5.236\,\mathrm{m}.
+$$
+
+The straight chord can also be found by bisecting the isosceles triangle OAB. Each half has a hypotenuse of length $r$ and a side opposite the half-angle of length $AB/2$. Thus $AB=2r\sin(\Delta\theta/2)$.
+
+```{=html}
+<div class="lab" id="boom">
+<b>Explore · Arc, chord, and reach</b>
+<p>Start at 30°. Raise the boom toward vertical and compare the three distances. Then try a rotation of just 5°.</p>
+<svg viewBox="0 0 440 280" role="img" aria-label="A ten meter boom rotates upward from thirty degrees. An orange circular arc and a dashed chord connect the two tip positions.">
+<path d="M22 239H412M55 256V10" stroke="#59747e" stroke-width="1.5"/>
+<path d="M55 239L245.526 129" stroke="#15374c" stroke-width="5"/>
+<path id="proj" fill="none" stroke="#8b9c9c" stroke-dasharray="5 4"/>
+<path id="newarm" stroke="#006f69" stroke-width="5"/>
+<path id="arc3" fill="none" stroke="#c84e1d" stroke-width="4"/>
+<path id="chord3" stroke="#15374c" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="55" cy="239" r="6" fill="#15374c"/><circle id="end3" r="5" fill="#006f69"/>
+<g font-size="17" font-family="Arial" fill="#15374c"><text x="30" y="261">O</text><text x="257" y="139">A</text><text id="lbl3" fill="#006f69">B</text><text x="309" y="40" fill="#b2411e">Arc</text><text x="309" y="68">Chord</text><text x="309" y="96" fill="#006f69">Final boom</text></g>
+<path d="M273 34H301" stroke="#c84e1d" stroke-width="4"/><path d="M273 62H301" stroke="#15374c" stroke-width="3" stroke-dasharray="5 4"/><path d="M273 90H301" stroke="#006f69" stroke-width="4"/></svg>
+<label for="final3">Final angle · <b id="deg3"></b></label><input type="range" id="final3" min="30" max="90" value="60">
+<output id="dist3" for="final3"></output><p id="other3"></p><button id="home3">Reset</button></div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),slider=el('final3'),path=(id,d)=>el(id).setAttribute('d',d);
+function update(){
+const t=+slider.value*Math.PI/180,u=t-Math.PI/6,x=55+220*Math.cos(t),y=239-220*Math.sin(t),pt=x+' '+y,s=10*u,c=20*Math.sin(u/2),a=55+110*Math.sqrt(3);
+path('newarm','M55 239L'+pt);path('proj','M'+a+' 129V239M'+pt+'V239');
+path('arc3',u?'M'+a+' 129A220 220 0 0 0 '+pt:'');path('chord3',u?'M'+a+' 129L'+pt:'');
+el('end3').setAttribute('cx',x);el('end3').setAttribute('cy',y);el('lbl3').setAttribute('x',x+9);el('lbl3').setAttribute('y',y-3);
+el('deg3').textContent=slider.value+'°  (rotation '+(slider.value-30)+'°)';
+el('dist3').textContent='Arc '+s.toFixed(3)+' m  ·  Chord '+c.toFixed(3)+' m';
+el('other3').textContent='Loss of reach '+((a-x)/22).toFixed(3)+' m  ·  Rise '+((129-y)/22).toFixed(3)+' m  ·  Arc minus chord '+((s-c)*1000).toFixed(2)+' mm';
+}
+slider.oninput=update;el('home3').onclick=()=>{slider.value=60;update()};update();
+})();
+</script>
+```
+
+**Which distance belongs in the answer?** A clearance calculation needs the horizontal change of 3.660 m. The magnitude of the tip displacement is the 5.176 m chord. The distance traveled is the 5.236 m arc. An instrument measuring travel along the path would register about 60 mm more than a straight tape stretched from A to B.
+
+## Check your readiness {#practice}
+
+Sketch the geometry first. Mark the known distances, the reference direction for each angle, and the quantity you are trying to find. Estimate its sign and size before using a calculator.
+
+#### 1 · A sloping member
+
+A member joins $P=(-2,5)$ to $Q=(4,-3)$ in meters. Find its length, slope, and intersection with the horizontal axis. Does the intersection lie on the member?
+
+<details>
+<summary>Show solution</summary>
+
+The coordinate changes are 6 and $-8$, so the length is 10 m and the slope is $-4/3$. Setting $y=0$ in $y-5=-(4/3)(x+2)$ gives $x=1.75\,\mathrm{m}$. This is between $-2$ and 4, so the intersection lies on the member.
+
+</details>
+
+#### 2 · A cable in space
+
+A straight cable connects a mast top at $(0,0,8)$ to an anchor at $(6,3,0)$ in meters. Find the cable length and its acute angle above the horizontal as seen from the anchor.
+
+<details>
+<summary>Show solution</summary>
+
+The horizontal projection is $\sqrt{45}\,\mathrm{m}$. The cable length is $\sqrt{109}\approx10.44\,\mathrm{m}$. The elevation angle is $\arctan(8/\sqrt{45})\approx50.0^\circ$.
+
+</details>
+
+#### 3 · A triangular load diagram
+
+A load intensity varies linearly from zero at the left end of a 6 m beam to $12\,\mathrm{kN/m}$ at the right. Find the intensity 1.5 m from the left end and the area under the entire diagram.
+
+<details>
+<summary>Show solution</summary>
+
+Similarity gives $w/12=1.5/6$, so $w=3\,\mathrm{kN/m}$. The triangle has area $(6)(12)/2=36\,\mathrm{kN}$. The area has units of force and gives the magnitude of the resultant for parallel loads acting in the same direction.
+
+</details>
+
+#### 4 · An inaccessible span
+
+Two survey lines of lengths 7 m and 9 m meet at $60^\circ$. Find the distance between their other ends and the enclosed area.
+
+<details>
+<summary>Show solution</summary>
+
+The cosine law gives $\sqrt{49+81-126\cos60^\circ}=\sqrt{67}\approx8.19\,\mathrm{m}$. The area is $(7)(9)\sin60^\circ/2\approx27.28\,\mathrm{m^2}$.
+
+</details>
+
+#### 5 · A missing side
+
+A triangle has $A=35^\circ$, $B=65^\circ$, and $a=12\,\mathrm{m}$. Find $b$ and check that the relative sizes of the sides make sense.
+
+<details>
+<summary>Show solution</summary>
+
+The sine law gives $b=12\sin65^\circ/\sin35^\circ\approx18.96\,\mathrm{m}$. Side $b$ is longer because it lies opposite the larger angle.
+
+</details>
+
+#### 6 · A force measured from the vertical
+
+A 15 kN force points down and to the right, $20^\circ$ away from the downward vertical. Find its signed components with right and up positive.
+
+<details>
+<summary>Show solution</summary>
+
+The vertical component is adjacent to the given angle. Hence $F_y=-15\cos20^\circ\approx-14.10\,\mathrm{kN}$ and $F_x=15\sin20^\circ\approx5.13\,\mathrm{kN}$. As the angle tends to zero, the force becomes vertical and downward.
+
+</details>
+
+#### 7 · Which quadrant?
+
+A directed segment has coordinate changes $(-3,-4)$. Find its angle measured counterclockwise from positive $x$ in the range $0^\circ$ to $360^\circ$. Why is the ordinary arctangent misleading?
+
+<details>
+<summary>Show solution</summary>
+
+Both coordinates are negative. The direction lies in quadrant III. The two-argument arctangent gives approximately $-126.87^\circ$, equivalent to $233.13^\circ$. The ratio $4/3$ alone would suggest $53.13^\circ$, the opposite direction.
+
+</details>
+
+#### 8 · Normal stress on an inclined cut
+
+A bar carries a uniform uniaxial tensile stress of $120\,\mathrm{MPa}$. At what acute angle between the cut normal and the bar axis is the normal stress $30\,\mathrm{MPa}$? Find the acute angle between the cut plane and the axis as well.
+
+<details>
+<summary>Show solution</summary>
+
+The ratio is $\cos^2\theta=30/120=1/4$. The acute angle has positive cosine, so $\theta=60^\circ$. The plane is perpendicular to its normal and makes an angle of $30^\circ$ with the bar axis.
+
+</details>
+
+#### 9 · A rotation tolerance
+
+A horizontal arm of length 1 m rotates upward by $10^\circ$. Is the estimate $L\theta$ for the vertical displacement accurate to within 1 mm?
+
+<details>
+<summary>Show solution</summary>
+
+The estimate is $1000(\pi/18)\approx174.53\,\mathrm{mm}$. The exact rise is $1000\sin10^\circ\approx173.65\,\mathrm{mm}$. The error is approximately $0.885\,\mathrm{mm}$, within the stated tolerance. For a 2 m arm the absolute error would double.
+
+</details>
+
+#### 10 · A rotating blade
+
+A point 3 m from the hub rotates through $90^\circ$. Find its travel distance, displacement magnitude, and the area swept by the radial segment.
+
+<details>
+<summary>Show solution</summary>
+
+The rotation is $\pi/2$ radians. Travel is $3\pi/2\approx4.71\,\mathrm{m}$. The chord is $2(3)\sin45^\circ=3\sqrt{2}\approx4.24\,\mathrm{m}$. The swept sector area is $9\pi/4\approx7.07\,\mathrm{m^2}$.
+
+</details>
+
+::: {.note}
+**Before leaving the sketch**, identify the endpoints, the reference axis for each angle, and the distinction between a projection, a straight distance, and a path length. In Chapter 4 we will combine signed coordinate differences into a single object, a vector, and use it to describe displacements and forces.
+:::
 
 ```{=html}
 </article></main><footer><a href="ch02.html">← Chapter 2</a><a href="contents.html#ch3">Contents</a><a href="ch04.html">Chapter 4 →</a></footer>
