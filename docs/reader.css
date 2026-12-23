@@ -1,2 +1,61 @@
 *{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#102d43;font:16px/1.55 Arial,sans-serif;--t:#006f69;--o:#b54721}nav,main,footer{width:min(92%,980px);margin:auto}nav,footer,.tools,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,footer{padding:21px 0;border-bottom:1px solid #cad4cf}nav strong{font:bold 29px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:8px;color:#102d43}nav svg{width:39px}a,button,summary{cursor:pointer;color:var(--t);font-weight:bold;text-decoration:none}a:hover,button:hover,summary:hover{color:var(--o)}button,input{background:#fffefa;border:1px solid #b6c8c4;border-radius:6px;padding:13px 16px;font-size:15px}input{width:min(65%,480px)}main{padding:50px 0}small,.part h2{font:bold 12px Arial;letter-spacing:1.8px;text-transform:uppercase;color:var(--t)}small:before{content:'';display:inline-block;vertical-align:middle;width:28px;border-top:2px solid var(--o);margin-right:10px}h1,h2{font:normal clamp(36px,5vw,64px)/1.07 Georgia;letter-spacing:-.035em;margin:16px 0}em{color:var(--t)}p{color:#465e6a;font-size:18px;max-width:740px}.tools{margin:30px 0 10px}.part{margin:34px 0}.part h2{border-bottom:1px solid #c9d4d1;padding-bottom:12px;font-size:14px;line-height:1.5}.part h2 span{color:var(--o);margin-right:16px}details{border:1px solid #d3dcd7;border-radius:9px;background:#fffefb;margin:10px 0}summary{list-style:none;display:flex;align-items:center;gap:18px;padding:18px 24px;font:normal 25px Georgia;color:#102d43}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--t);margin-left:auto}details[open]>summary:after{content:'−'}summary b{font: bold 15px Arial;color:var(--t)}details[open]{border-color:#84aaa6}details div{padding:0 24px 20px 60px}details details{border:0;border-radius:0;border-top:1px solid #dae2de;margin:0}details details summary{font:bold 16px Arial;padding:14px 0}details details a{display:block;padding:5px 0 8px 22px;font-weight:400}details p{margin-top:0;font-size:16px}.go{display:inline-block;margin:14px 0 0}footer{border-top:1px solid #cad4cf;border-bottom:0;margin-bottom:30px}article{max-width:800px;margin:auto}article h2{font-size:30px;margin:42px 0 16px;border-top:1px solid #c9d4d1;padding-top:24px}article h3{font:normal 18px/1.45 Arial;margin:0;padding:10px;color:#224555}article h3:target,article h2:target{background:#ffebcf;border-left:4px solid var(--o)}:target{scroll-margin-top:36px}.note{padding:14px 18px;background:#e8f1eb;border-left:3px solid var(--t);margin:26px 0}.note p{font-size:16px;margin:4px} .bar{font-size:14px} [hidden]{display:none!important}
 @media(max-width:600px){nav,footer{font-size:13px}nav strong{font-size:23px}nav svg{width:28px}main{padding:32px 0}summary{padding:14px 12px;gap:10px;font-size:20px}details div{padding:0 12px 12px}input,button{font-size:14px;padding:11px 8px}.part h2 span{display:block}article h2{font-size:25px}article h3{font-size:16px}}
+
+/* MathPill teaching boxes. Labels are inserted by mathpill-boxes.lua. */
+.mp-box.concept { --ink:#18549a; --tint:#eff6ff; --rule:#377bc3; --symbol:"∑"; }
+.mp-box.geometry { --ink:#14613d; --tint:#edf8ef; --rule:#288555; --symbol:"△"; }
+.mp-box.mechanics { --ink:#914000; --tint:#fff4e4; --rule:#d36c17; --symbol:"↗"; }
+.mp-box.mistake { --ink:#9d2532; --tint:#fff0ef; --rule:#c83f47; --symbol:"!"; }
+.mp-box.test-yourself { --ink:#633899; --tint:#f6f1fd; --rule:#8250bf; --symbol:"?"; }
+.mp-box {
+  background:var(--tint);
+  border-left:4px solid var(--rule);
+  border-radius:4px 12px 12px 4px;
+  margin:26px 0;
+  padding:clamp(14px,2vw,23px);
+  color:#17364a;
+  overflow-wrap:break-word;
+}
+.mp-box > .mp-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 12px;
+  color:var(--ink);
+  font:700 14px/1.35 Arial,sans-serif;
+  letter-spacing:.035em;
+  break-after:avoid;
+}
+.mp-label::before {
+  content:var(--symbol);
+  content:var(--symbol) / "";
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:26px;
+  height:26px;
+  font:bold 17px/1 Georgia,serif;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+}
+.mp-box > p,.mp-box li {color:#234052;line-height:1.58;font-size:17px}
+.mp-box > p {margin:10px 0}
+.mp-box > :last-child {margin-bottom:0}
+.mp-box > h4 {margin:0 0 10px;font:bold 21px/1.3 Georgia,serif;letter-spacing:-.015em}
+.mp-box details {padding:0;margin:16px 0 0;background:transparent;border:0;border-top:1px solid #653c922e;border-radius:0}
+.mp-box details summary {font:700 16px/1.5 Arial,sans-serif;color:var(--ink);padding:13px 0 0;gap:8px}
+.mp-box details summary:after {color:inherit}
+.mp-box details summary:hover {text-decoration:underline}
+.mp-box summary:focus-visible {outline:2px solid var(--ink);outline-offset:4px}
+.mp-box math[display=block] {max-width:100%;overflow-x:auto}
+@media(max-width:520px){
+  .mp-box {padding:14px 12px;margin:20px 0}
+  .mp-box > .mp-label {font-size:13px;letter-spacing:0}
+  .mp-box math[display=block] {font-size:.89em}
+}
+@media print {
+  .mp-box {break-inside:avoid;background:white;border:1px solid #888;border-left:4px solid var(--ink)}
+  .mp-box details > * {display:block}
+  .mp-box details::details-content {content-visibility:visible}
+  .mp-box summary::after {display:none}
+}
