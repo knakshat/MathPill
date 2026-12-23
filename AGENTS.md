@@ -1,0 +1,5 @@
+# MathPill
+Work on quarto-site. Preserve main and bookdown-backup. Keep the homepage crane, course guides, sample lessons and readiness check working.
+Edit the .qmd sources. Run quarto render from the project root and commit the sources and corresponding docs output. Preserve unrelated legacy Bookdown files in docs. The homepage is index.qmd. The searchable outline is contents.qmd. Keep its links synchronized with chapter headings. Preserve stable anchors when expanding the text.
+Write for undergraduate civil, environmental, mechanical and aerospace engineers. Begin with a physical question. Define symbols, units, reference axes, assumptions and sign conventions. Use LaTeX for equations, bold vectors and upright units. Verify dimensions, numerical values, limiting cases and sources. Flag uncertain transcriptions for author review. Never invent references.
+Use the reusable patterns in authoring.md. Include geometric intuition, a worked example, common errors, course connections and practice with solutions. Label unfinished chapters honestly. Check navigation, rendering, keyboard controls and mobile layouts before publication.

@@ -1,0 +1,63 @@
+---
+pagetitle: "Vector Products and Projections · MathPill"
+format:
+  html:
+    theme: none
+    minimal: true
+    css: reader.css
+    section-divs: false
+---
+
+
+```{=html}
+<nav><a href="index.html"><strong><svg viewBox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"/><circle cx="21" cy="5" r="5" fill="#d55727"/></svg>MathPill</strong></a><a href="contents.html#ch5">All chapters →</a></nav><main>
+```
+
+
+
+```{=html}
+<article><small>Part II · Chapter 05</small><h1>Vector Products and Projections</h1><p>Which component of a force turns a wrench, and which does work as the handle moves?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Moments, work, power, torque, and perpendicular distances</p></div>
+```
+
+
+## 5.1 Projections and angles {#s5-1}
+
+### 5.1.1 Dot product {#s5-1-1}
+
+### 5.1.2 Angle between two vectors {#s5-1-2}
+
+### 5.1.3 Scalar and vector projections {#s5-1-3}
+
+### 5.1.4 Orthogonal decomposition {#s5-1-4}
+
+
+## 5.2 Oriented area and moments {#s5-2}
+
+### 5.2.1 Cross product {#s5-2-1}
+
+### 5.2.2 Right-hand rule {#s5-2-2}
+
+### 5.2.3 Geometric interpretation of the cross product {#s5-2-3}
+
+
+## 5.3 Products of three vectors {#s5-3}
+
+### 5.3.1 Scalar triple product {#s5-3-1}
+
+### 5.3.2 Vector triple product {#s5-3-2}
+
+### 5.3.3 Common vector identities {#s5-3-3}
+
+
+## 5.4 Distances in space {#s5-4}
+
+### 5.4.1 Distance from a point to a line {#s5-4-1}
+
+### 5.4.2 Distance from a point to a plane {#s5-4-2}
+
+
+
+```{=html}
+</article></main><footer><a href="ch04.html">← Chapter 4</a><a href="contents.html#ch5">Contents</a><a href="ch06.html">Chapter 6 →</a></footer>
+```
+

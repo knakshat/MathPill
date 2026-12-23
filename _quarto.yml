@@ -1,3 +1,7 @@
 project:
   type: default
-  render: [index.qmd]
+  output-dir: docs
+  render:
+    - index.qmd
+    - contents.qmd
+    - ch*.qmd

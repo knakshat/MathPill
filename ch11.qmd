@@ -1,0 +1,76 @@
+---
+pagetitle: "From Mathematical Concepts to Mechanics Problems · MathPill"
+format:
+  html:
+    theme: none
+    minimal: true
+    css: reader.css
+    section-divs: false
+---
+
+
+```{=html}
+<nav><a href="index.html"><strong><svg viewBox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"/><circle cx="21" cy="5" r="5" fill="#d55727"/></svg>MathPill</strong></a><a href="contents.html#ch11">All chapters →</a></nav><main>
+```
+
+
+
+```{=html}
+<article><small>Part IV · Chapter 11</small><h1>From Mathematical Concepts to Mechanics Problems</h1><p>How do you decide which mathematics to use when the problem gives you only a sketch and a few measurements?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Integrated problems in statics, dynamics, and mechanics of solids</p></div>
+```
+
+
+## 11.1 Formulating a problem {#s11-1}
+
+### 11.1.1 Translating physical statements into mathematical equations {#s11-1-1}
+
+### 11.1.2 Identifying knowns and unknowns {#s11-1-2}
+
+### 11.1.3 Selecting coordinate systems {#s11-1-3}
+
+### 11.1.4 Establishing sign conventions {#s11-1-4}
+
+
+## 11.2 Recognizing constraints {#s11-2}
+
+### 11.2.1 Identifying geometric constraints {#s11-2-1}
+
+### 11.2.2 Counting equations and unknowns {#s11-2-2}
+
+### 11.2.3 Distinguishing independent and dependent equations {#s11-2-3}
+
+### 11.2.4 Exploiting symmetry {#s11-2-4}
+
+
+## 11.3 Choosing a method {#s11-3}
+
+### 11.3.1 Selecting appropriate differential elements {#s11-3-1}
+
+### 11.3.2 Recognizing when to differentiate or integrate {#s11-3-2}
+
+
+## 11.4 Interpreting a solution {#s11-4}
+
+### 11.4.1 Checking dimensions {#s11-4-1}
+
+### 11.4.2 Examining limiting cases {#s11-4-2}
+
+### 11.4.3 Interpreting negative solutions {#s11-4-3}
+
+### 11.4.4 Assessing the physical plausibility of results {#s11-4-4}
+
+
+## 11.5 Short synthesis problems {#s11-5}
+
+### 11.5.1 Resolving a cable force from anchor coordinates {#s11-5-1}
+
+### 11.5.2 Inferring displacement from a velocity graph {#s11-5-2}
+
+### 11.5.3 Estimating axial strain from a measured extension {#s11-5-3}
+
+
+
+```{=html}
+</article></main><footer><a href="ch10.html">← Chapter 10</a><a href="contents.html#ch11">Contents</a><a href="index.html">Home →</a></footer>
+```
+
