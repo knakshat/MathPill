@@ -1,6 +1,6 @@
 # MathPill · Mathematics Before Mechanics
 
-A short engineering math primer by Kalyana B. Nakshatrala, University of Houston. It reviews the mathematics behind forces, motion, and deformation for undergraduate students in civil, environmental, mechanical, and aerospace engineering.
+A short engineering math primer by Kalyana B. Nakshatrala, University of Houston. It reviews the mathematics behind forces, motion, and deformation for undergraduate students in Civil and Environmental Engineering and in Mechanical and Aerospace Engineering, before they take Statics, Dynamics, and Mechanics of Solids.
 
 **Read it at <https://knakshat.github.io/MathPill/>**
 
