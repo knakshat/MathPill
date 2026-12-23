@@ -20,7 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -36,24 +35,508 @@ ul.task-list li input[type="checkbox"] {
 
 
 <nav><a href="index.html"><strong><svg viewbox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"></path><circle cx="21" cy="5" r="5" fill="#d55727"></circle></svg>MathPill</strong></a><a href="contents.html#ch4">All chapters →</a></nav><main>
-<article><small>Part II · Chapter 04</small><h1>Vectors and Their Representations</h1><p>How do two anchor coordinates determine the direction of a cable force?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Forces, velocities, accelerations, and three-dimensional cable systems</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part II · Chapter 04</small><h1>Vectors and Their Representations</h1>
+<div class="jump"><a href="#s4-1">4.1 Describing a vector</a><a href="#s4-2">4.2 Combining vectors</a><a href="#s4-3">4.3 Direction</a><a href="#s4-4">4.4 Choosing a basis</a><a href="#practice">Practice ↓</a></div>
+<p>A surveyor gives you the coordinates of the two ends of a straight, taut cable. A load cell reads <strong>26 kN</strong>. How much of that pull lifts the lower fitting? How much pulls it sideways?</p>
+<p>In Chapter 3 we found the direction of a cable in a plane. This time the upper anchor is offset in <strong>two</strong> horizontal directions. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> positive east, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> positive north, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> positive upward. In meters, the lower fitting is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(1,2,0)</annotation></semantics></math> and the upper anchor is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(4,-2,12)</annotation></semantics></math>.</p>
+<figure><svg viewbox="0 0 550 343" role="img" aria-label="Cable from A to B. The point directly below B is C, three meters east and four meters south of A. B is twelve meters above C.">
+<defs><marker id="pull4" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#b9481e"></path></marker></defs>
+<path d="M38 260L170 323 349 242 217 179Z" fill="#e2efe9" stroke="#a0bfb6"></path>
+<path d="M100 265L160 292 240 256Z" fill="#b2dacf" stroke="#006f69" stroke-width="2"></path>
+<path d="M100 265L240 256 240 52Z" fill="#c0dde5" opacity=".5"></path>
+<path d="M100 265L240 256V52" stroke="#234b5a" fill="none" stroke-dasharray="6 4" stroke-width="2"></path>
+<path d="M100 265L240 52" stroke="#15374c" stroke-width="4"></path>
+<path d="M100 265L171 157" stroke="#b9481e" stroke-width="5" marker-end="url(#pull4)"></path>
+<g fill="#15374c"><circle cx="100" cy="265" r="6"></circle><circle cx="240" cy="52" r="6"></circle><circle cx="240" cy="256" r="4"></circle></g>
+<g font-family="Arial" font-size="18" fill="#15374c"><text x="73" y="264">A</text><text x="253" y="49">B</text><text x="252" y="267">C</text><text x="263" y="153">12 m</text><text x="66" y="168" fill="#b9481e">26 kN</text><text x="14" y="310">3 m east</text><text x="218" y="307">4 m south</text><text x="372" y="210">C lies directly</text><text x="372" y="234">below B.</text></g>
+<path d="M100 302L130 279M224 288L200 274M364 227L265 253" stroke="#516775" fill="none"></path>
+</svg><figcaption>Figure 4.1 The cable pulls the fitting at A toward B. The shaded triangle on the ground locates the horizontal projection AC. Distances are given by the coordinates, not by the perspective drawing.</figcaption></figure>
+<p>Before calculating, predict the signs. From A to B we move east, south, and up. The force components should therefore have signs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>+</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+,-,+)</annotation></semantics></math>. We will use that prediction to check the answer.</p>
 <h2 id="s4-1">4.1 Describing a vector</h2>
 <h3 id="s4-1-1">4.1.1 Scalars and vectors</h3>
+<p>A car travels east at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">15\,\mathrm{m/s}</annotation></semantics></math>, turns around, and travels west at the same speed. A speedometer gives identical readings on the two straight portions. A person tracking the car on a map needs to distinguish them.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>scalar</strong> is specified by a number and, when appropriate, a unit. A <strong>vector</strong> in ordinary physical space has a magnitude and, when nonzero, a direction. We use bold symbols such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐯</mi><annotation encoding="application/x-tex">\mathbf v</annotation></semantics></math> for vectors and write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐯</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">v=\|\mathbf v\|</annotation></semantics></math> for the magnitude.</p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scalar</th>
+<th style="text-align: left;">Related vector</th>
+<th style="text-align: left;">What the direction tells us</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Speed</td>
+<td style="text-align: left;">Velocity</td>
+<td style="text-align: left;">Which way a particle moves</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distance traveled</td>
+<td style="text-align: left;">Displacement</td>
+<td style="text-align: left;">Where the endpoint lies relative to the start</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cable tension</td>
+<td style="text-align: left;">Cable force on a fitting</td>
+<td style="text-align: left;">Which way the cable pulls that fitting</td>
+</tr>
+</tbody>
+</table>
+<p>Distance traveled can exceed the magnitude of displacement. A runner who completes a lap has covered a positive distance and has zero displacement. A zero vector has all components zero and no unique direction.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Using a sign to classify a quantity.</strong> A temperature of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mn>5</mn><mo>∘</mo></msup><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">-5^\circ\mathrm{C}</annotation></semantics></math> is a scalar. The number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">-5\,\mathrm{m/s}</annotation></semantics></math> could be the signed horizontal component of a velocity. The minus sign has a meaning only after we say what the number measures and what reference we chose.</p>
+</div>
 <h3 id="s4-1-2">4.1.2 Geometric and algebraic representations</h3>
+<p>Draw an arrow from a tail to a head. Its length, interpreted through a scale, gives the magnitude. Its orientation and arrowhead specify the direction. For example, at a scale of 1 cm per 2 kN, a 5 cm arrow represents a force of 10 kN.</p>
+<p>To record the same information algebraically, choose two mutually perpendicular unit arrows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mi>x</mi></msub><annotation encoding="application/x-tex">\mathbf e_x</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\mathbf e_y</annotation></semantics></math>. In a plane we write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>=</mo><msub><mi>a</mi><mi>x</mi></msub><msub><mi>𝐞</mi><mi>x</mi></msub><mo>+</mo><msub><mi>a</mi><mi>y</mi></msub><msub><mi>𝐞</mi><mi>y</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf a=a_x\mathbf e_x+a_y\mathbf e_y.
+</annotation></semantics></math></p>
+<p>The pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>x</mi></msub><mo>,</mo><msub><mi>a</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a_x,a_y)</annotation></semantics></math> lists the components in that order. Throughout this chapter a tuple representing a vector refers to the stated axes. A point such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(1,2)</annotation></semantics></math> specifies a location. An arrow with components <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math> describes a change that can start at many different locations.</p>
+<figure><svg viewbox="0 0 540 225" role="img" aria-label="A displacement arrow goes four meters right and three meters up. Three translated arrows show the same displacement.">
+<defs><marker id="vec4" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"></path></marker></defs>
+<path d="M27 178H246M43 195V15" stroke="#16384c" stroke-width="2"></path><path d="M43 178H203V58" fill="none" stroke="#b9481e" stroke-width="2.5" stroke-dasharray="6 4"></path>
+<g stroke="#006f69" stroke-width="4.5" marker-end="url(#vec4)"><path d="M43 178L203 58"></path><path d="M295 143L455 23"></path><path d="M320 178L480 58"></path><path d="M345 213L505 93"></path></g>
+<g font-size="18" fill="#14344a" font-family="Arial"><text x="107" y="203">4 m</text><text x="210" y="126">3 m</text><text x="93" y="102">5 m</text><text x="251" y="184">x</text><text x="25" y="22">y</text><text x="192" y="44">(4, 3)</text></g></svg>
+<figcaption>Figure 4.2 Left, a displacement and its signed components. Right, three arrows with the same length and direction. Translating a displacement arrow leaves the displacement unchanged.</figcaption></figure>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Where a force acts matters.</strong> Push a door near its hinge and then near its handle with the same force perpendicular to the door. The turning effects differ. The force vector alone does not specify its point of application. Keep the line of action on the free-body diagram even when you copy arrows elsewhere to add them.</p>
+</div>
 <h3 id="s4-1-3">4.1.3 Magnitude and direction</h3>
+<p>In perpendicular Cartesian axes the Pythagorean theorem gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>𝐚</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><msqrt><mrow><msubsup><mi>a</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mi>y</mi><mn>2</mn></msubsup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|\mathbf a\|=\sqrt{a_x^2+a_y^2}.
+</annotation></semantics></math></p>
+<p>For a nonzero vector the direction angle from positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mo>atan2</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>y</mi></msub><mo>,</mo><msub><mi>a</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\theta=\operatorname{atan2}(a_y,a_x)</annotation></semantics></math>. Going in the opposite direction, from a magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> to components, gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>x</mi></msub><mo>=</mo><mi>a</mi><mo>cos</mo><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mi>a</mi><mo>sin</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a_x=a\cos\theta,\qquad a_y=a\sin\theta.
+</annotation></semantics></math></p>
+<p>For Figure 4.2, the displacement magnitude is 5 m and the direction is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>36.87</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">36.87^\circ</annotation></semantics></math> above the positive horizontal axis. The arrow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(-4,3)\,\mathrm{m}</annotation></semantics></math> has the same magnitude and a direction of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>143.13</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">143.13^\circ</annotation></semantics></math>. Length alone cannot distinguish them.</p>
 <h3 id="s4-1-4">4.1.4 Physical dimensions of vectors</h3>
+<p>The basis vectors describe directions and are dimensionless. Each component and the magnitude carry the dimensions of the physical vector. For example, every component of acceleration has dimensions of length divided by time squared.</p>
+<p>A proposed equation for displacement over a time interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>𝐫</mi><mo>=</mo><msub><mi>𝐯</mi><mn>0</mn></msub><mi>Δ</mi><mi>t</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>𝐚</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\mathbf r=\mathbf v_0\Delta t+
+\tfrac12\mathbf a(\Delta t)^2.
+</annotation></semantics></math></p>
+<p>The velocity term has units <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi mathvariant="normal">s</mi><mo>=</mo><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(\mathrm{m/s})\mathrm{s}=\mathrm m</annotation></semantics></math>. The acceleration term has units <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup><mo>=</mo><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(\mathrm{m/s^2})\mathrm{s^2}=\mathrm m</annotation></semantics></math>. The dimensions agree. The formula applies when acceleration is constant during the interval.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Mixing units in a component list.</strong> A displacement of 3 m east and 400 mm north has components <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0.4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(3,0.4)\,\mathrm m</annotation></semantics></math>. Its length is about 3.03 m. Convert to a common unit before combining the numerical values.</p>
+</div>
 <h2 id="s4-2">4.2 Combining vectors</h2>
 <h3 id="s4-2-1">4.2.1 Vector addition and subtraction</h3>
+<p>To add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐛</mi><annotation encoding="application/x-tex">\mathbf b</annotation></semantics></math>, place the tail of a copy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐛</mi><annotation encoding="application/x-tex">\mathbf b</annotation></semantics></math> at the head of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math>. The arrow from the first tail to the final head is the sum. Algebraically, add corresponding components in the <strong>same basis</strong>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>+</mo><mi>𝐛</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>x</mi></msub><mo>+</mo><msub><mi>b</mi><mi>x</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>y</mi></msub><mo>+</mo><msub><mi>b</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf a+\mathbf b=(a_x+b_x,\ a_y+b_y).
+</annotation></semantics></math></p>
+<p>Subtraction reverses the second arrow before adding it. The difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>−</mo><mi>𝐛</mi></mrow><annotation encoding="application/x-tex">\mathbf a-\mathbf b</annotation></semantics></math> must satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐛</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐚</mi><mo>−</mo><mi>𝐛</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝐚</mi></mrow><annotation encoding="application/x-tex">\mathbf b+(\mathbf a-\mathbf b)=\mathbf a</annotation></semantics></math>.</p>
+<div class="geometry mp-box">
+<div class="mp-label">
+<strong>Geometric interpretation</strong>
+</div>
+<p>Draw both arrows from a common tail. The diagonal of their parallelogram from that tail is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>+</mo><mi>𝐛</mi></mrow><annotation encoding="application/x-tex">\mathbf a+\mathbf b</annotation></semantics></math>. The arrow <strong>from the head of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐛</mi><annotation encoding="application/x-tex">\mathbf b</annotation></semantics></math> to the head of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math></strong> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>−</mo><mi>𝐛</mi></mrow><annotation encoding="application/x-tex">\mathbf a-\mathbf b</annotation></semantics></math>. Reversing the order reverses the difference.</p>
+</div>
+<h4 id="worked-example-a-boat-in-a-current">Worked example · A boat in a current</h4>
+<p>Take east and north as positive. A boat moves due north at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">4\,\mathrm{m/s}</annotation></semantics></math> relative to the water. The water moves east at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">3\,\mathrm{m/s}</annotation></semantics></math> relative to the bank. The boat’s velocity relative to the bank is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐯</mi><mrow><mi>B</mi><mi>/</mi><mi>G</mi></mrow></msub><mo>=</mo><msub><mi>𝐯</mi><mrow><mi>B</mi><mi>/</mi><mi>W</mi></mrow></msub><mo>+</mo><msub><mi>𝐯</mi><mrow><mi>W</mi><mi>/</mi><mi>G</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf v_{B/G}=\mathbf v_{B/W}+\mathbf v_{W/G}.
+</annotation></semantics></math></p>
+<p>Here B, W, and G stand for boat, water, and ground. The components are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(0,4)+(3,0)=(3,4)</annotation></semantics></math> in meters per second. A person on the bank sees a speed of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">5\,\mathrm{m/s}</annotation></semantics></math>. Across a 40 m wide channel the boat takes 10 s and drifts 30 m downstream, assuming constant velocities.</p>
+<p>Now use the same geometry for two forces applied to a ring. Predict what happens to their sum as the angle between them approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math>.</p>
+<div class="lab" id="resultant">
+<b>Explore · Two pulls on a ring</b>
+<p>Force A is 4 kN to the right. Change the magnitude and direction of B. Switch to subtraction and watch where the orange arrow starts.</p>
+<svg viewbox="0 0 520 314" role="img" aria-label="Vector parallelogram with the selected sum or difference shown in orange.">
+<defs>
+<marker id="nav4" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="4" markerheight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15374c"></path></marker>
+<pattern id="grid4" width="31" height="31" x="12" y="16" patternunits="userSpaceOnUse"><rect width="31" height="31" fill="#fffefa" stroke="#d7e7df"></rect></pattern></defs>
+<rect x="12" y="16" width="496" height="279" fill="url(#grid4)"></rect>
+<path d="M12 233H508M198 16V295" stroke="#99aaa9"></path>
+<path id="para4" fill="#006f690a" stroke="#78938e" stroke-width="2" stroke-dasharray="6 5"></path>
+<path d="M198 233H322" stroke="#15374c" stroke-width="5" marker-end="url(#nav4)"></path>
+<path id="b4" stroke="#006f69" stroke-width="5" marker-end="url(#vec4)"></path>
+<path id="r4" stroke="#b9481e" stroke-width="3.5" marker-end="url(#pull4)"></path>
+<circle cx="198" cy="233" r="5" fill="#15374c"></circle>
+<g font-size="17" font-family="Arial"><text x="30" y="44" fill="#15374c">1 square = 1 kN</text><text x="246" y="258" fill="#15374c">A</text><text id="bl4" fill="#006f69">B</text><text x="26" y="285" fill="#ab401b" id="op4"></text></g>
+</svg>
+<div class="grid"><div><label for="mag4">B · <b id="mv4"></b></label><input type="range" min="0" max="5" step="0.5" value="3" id="mag4"></div>
+<div><label for="angle4">Angle from +x · <b id="av4"></b></label><input type="range" min="0" max="180" value="90" id="angle4"></div></div>
+<label style="display:block;margin:10px 0"><input type="checkbox" id="sub4" style="width:auto"> Show A − B</label>
+<output id="sum4" for="mag4 angle4 sub4"></output><p id="dir4"></p><button id="reset4">Reset</button></div>
+<script>
+(()=>{
+const g=id=>document.getElementById(id+'4'),n=x=>Number(x.toFixed(2));
+function draw(){
+const m=+g('mag').value,d=+g('angle').value,t=d*Math.PI/180,s=g('sub').checked?-1:1;
+const u=m*Math.cos(t),v=m*Math.sin(t),x=198+31*u,y=233-31*v,X=4+s*u,Y=s*v,r=Math.hypot(X,Y),zero=r<1e-9;
+g('para').setAttribute('d','M198 233H322L'+(x+124)+' '+y+'H'+x+'Z');
+g('b').setAttribute('d',m?'M198 233L'+x+' '+y:'');
+g('r').setAttribute('d',zero?'':s===1?'M198 233L'+(x+124)+' '+y:'M'+x+' '+y+'L322 233');
+g('bl').setAttribute('x',x-5);g('bl').setAttribute('y',y-10);g('bl').textContent=m?'B':'';
+g('op').textContent=zero?'Zero vector':s===1?'Orange: A + B':'Orange: A − B';
+g('mv').textContent=m+' kN';g('av').textContent=d+'°';
+g('sum').textContent='Components ('+n(X)+', '+n(Y)+') kN';
+g('dir').textContent='Magnitude '+n(r)+' kN · '+(zero?'Direction undefined':'Direction '+n(Math.atan2(Y,X)*180/Math.PI)+'° from +x');
+}
+for(const id of ['mag','angle','sub'])g(id).oninput=draw;
+g('reset').onclick=()=>{g('mag').value=3;g('angle').value=90;g('sub').checked=false;draw()};draw();
+})();
+</script>
+<p>At the initial setting the resultant is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(4,3)\,\mathrm{kN}</annotation></semantics></math>. Its magnitude is 5 kN. If B turns to point left, the magnitude drops to 1 kN. Set B to 4 kN in that direction to see complete cancellation. When arrows lie on the same line, parts of them overlap.</p>
 <h3 id="s4-2-2">4.2.2 Scalar multiplication</h3>
+<p>Multiplying a vector by a real number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> multiplies every component by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Its length changes by a factor of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>c</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|c|</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>c</mi><mi>𝐚</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>c</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">∥</mo><mi>𝐚</mi><mo stretchy="false" form="postfix">∥</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|c\mathbf a\|=|c|\,\|\mathbf a\|.
+</annotation></semantics></math></p>
+<p>A positive factor preserves direction, a negative one reverses it, and zero gives the zero vector. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">\mathbf a=(4,3)\,\mathrm{kN}</annotation></semantics></math>, the vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>𝐚</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">-\tfrac12\mathbf a=(-2,-1.5)\,\mathrm{kN}</annotation></semantics></math> points in the opposite direction and has magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">2.5\,\mathrm{kN}</annotation></semantics></math>.</p>
+<p>A scalar can itself carry units. For a particle of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi></mrow></mrow><annotation encoding="application/x-tex">2\,\mathrm{kg}</annotation></semantics></math> with acceleration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">(3,-4)\,\mathrm{m/s^2}</annotation></semantics></math> in an inertial frame, the net force is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>𝐚</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">m\mathbf a=(6,-8)\,\mathrm N</annotation></semantics></math>. Multiplication by mass changes the physical dimensions.</p>
 <h3 id="s4-2-3">4.2.3 Position and displacement vectors</h3>
+<p>A position vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐫</mi><mi>P</mi></msub><annotation encoding="application/x-tex">\mathbf r_P</annotation></semantics></math> runs from the chosen origin to point P. If the origin changes, so does the position vector. A displacement compares two positions.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>𝐫</mi><mo>=</mo><msub><mi>𝐫</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>−</mo><msub><mi>𝐫</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\mathbf r=\mathbf r_{\mathrm{final}}-\mathbf r_{\mathrm{initial}}.
+</annotation></semantics></math></p>
+<p>Suppose a sensor moves from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(8,4)</annotation></semantics></math> in meters. The displacement is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(6,3)\,\mathrm m</annotation></semantics></math>. Shift the origin to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,2)</annotation></semantics></math> while keeping the axes parallel. The new positions are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-3,-1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>. Subtracting again gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(6,3)\,\mathrm m</annotation></semantics></math>. The common shift cancels.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>A change in direction is a change in velocity.</strong> A cart enters a bend at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">(5,0)\,\mathrm{m/s}</annotation></semantics></math> and leaves at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">(0,5)\,\mathrm{m/s}</annotation></semantics></math>. Its speed is unchanged, yet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>𝐯</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta\mathbf v=(-5,5)\,\mathrm{m/s}</annotation></semantics></math>. If the turn takes 2 s, the average acceleration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2.5</mn><mo>,</mo><mn>2.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">(-2.5,2.5)\,\mathrm{m/s^2}</annotation></semantics></math>. The acceleration at a particular instant can differ from this average.</p>
+</div>
 <h3 id="s4-2-4">4.2.4 Vectors connecting two points</h3>
+<p>For two fixed points we use the same subtraction even if nothing moves. The subscripts on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐫</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf r_{AB}</annotation></semantics></math> say “start at A and end at B.”</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐫</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>𝐫</mi><mi>B</mi></msub><mo>−</mo><msub><mi>𝐫</mi><mi>A</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf r_{AB}=\mathbf r_B-\mathbf r_A.
+</annotation></semantics></math></p>
+<p>For the cable in Figure 4.1 the coordinate changes in meters are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.278em"></mspace><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="0.278em"></mspace><mn>12</mn><mo>−</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(4-1,\;-2-2,\;12-0)=(3,-4,12).
+</annotation></semantics></math></p>
+<p>The horizontal projection is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">5\,\mathrm m</annotation></semantics></math> long. The full length is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>12</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>13</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\sqrt{5^2+12^2}=13\,\mathrm m</annotation></semantics></math>. The vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐫</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf r_{BA}</annotation></semantics></math> has all three signs reversed. To check the order, add the proposed connecting vector to the starting position. You should recover the destination.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Using the anchor’s position as the cable direction.</strong> The vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(4,-2,12)\,\mathrm m</annotation></semantics></math> points to B from the origin. The fitting is at A. Using the anchor coordinates alone would give the wrong horizontal pull even though the height happens to be correct.</p>
+</div>
 <h2 id="s4-3">4.3 Specifying direction</h2>
 <h3 id="s4-3-1">4.3.1 Unit vectors</h3>
+<p>A cable may carry a different tension tomorrow while its anchors remain in the same positions. We can calculate its direction once and reuse it for every tension.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p>A <strong>unit vector</strong> has magnitude one. For any nonzero vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐚</mi><annotation encoding="application/x-tex">\mathbf a</annotation></semantics></math>, its unit direction is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝐚</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mi>𝐚</mi><mrow><mo stretchy="false" form="postfix">∥</mo><mi>𝐚</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat{\mathbf a}=\frac{\mathbf a}{\|\mathbf a\|}.
+</annotation></semantics></math></p>
+<p>This operation is called normalization. Dividing by a positive magnitude preserves direction. The units cancel, and the resulting vector is dimensionless.</p>
+</div>
+<p>For the cable we obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐞</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>13</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf e_{AB}=\frac{1}{13}(3,-4,12).
+</annotation></semantics></math></p>
+<p>A quick check gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>144</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>169</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(9+16+144)/169=1</annotation></semantics></math> for the squared magnitude. A common error is to divide by the squared length, 169, instead of the length, 13. The resulting components would fail both the unit check and the magnitude check.</p>
+<p>If A and B coincide, the connecting vector is zero. No unique cable direction can be inferred from those coordinates.</p>
 <h3 id="s4-3-2">4.3.2 Cartesian components</h3>
+<p>Use an orthonormal basis, a set of mutually perpendicular unit vectors spanning the space. In three dimensions, the force is the sum of three vectors parallel to the axes.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐅</mi><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><msub><mi>𝐞</mi><mi>x</mi></msub><mo>+</mo><msub><mi>F</mi><mi>y</mi></msub><msub><mi>𝐞</mi><mi>y</mi></msub><mo>+</mo><msub><mi>F</mi><mi>z</mi></msub><msub><mi>𝐞</mi><mi>z</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf F=F_x\mathbf e_x+F_y\mathbf e_y+F_z\mathbf e_z.
+</annotation></semantics></math></p>
+<p>The signed scalar <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>x</mi></msub><annotation encoding="application/x-tex">F_x</annotation></semantics></math> and the vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><msub><mi>𝐞</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">F_x\mathbf e_x</annotation></semantics></math> carry different information. The first gives the signed amount along the chosen axis. The second includes the axis direction. You will also see <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐢</mi><mo>,</mo><mi>𝐣</mi><mo>,</mo><mi>𝐤</mi></mrow><annotation encoding="application/x-tex">\mathbf i,\mathbf j,\mathbf k</annotation></semantics></math> used for the three basis vectors.</p>
+<h4 id="resolving-the-opening-question">Resolving the opening question</h4>
+<p>For a straight cable of negligible weight in static equilibrium, take the tension to be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>26</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">T=26\,\mathrm{kN}</annotation></semantics></math>. The force exerted by the cable on fitting A points toward B.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐅</mi><mi>A</mi></msub><mo>=</mo><mi>T</mi><msub><mi>𝐞</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mn>26</mn><mn>13</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf F_A=T\mathbf e_{AB}
+=\frac{26}{13}(3,-4,12)\,\mathrm{kN}.
+</annotation></semantics></math></p>
+<p>Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐅</mi><mi>A</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">\mathbf F_A=(6,-8,24)\,\mathrm{kN}</annotation></semantics></math>. The signs agree with the prediction. The force lifts the fitting with <strong>24 kN upward</strong>. Its horizontal part is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(6,-8,0)\,\mathrm{kN}</annotation></semantics></math>, a pull of <strong>10 kN</strong> directed about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>53.13</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">53.13^\circ</annotation></semantics></math> south of east. The two perpendicular parts recover the measured tension.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>10</mn><mn>2</mn></msup><mo>+</mo><msup><mn>24</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>26</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sqrt{10^2+24^2}=26.
+</annotation></semantics></math></p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Which body are you isolating?</strong> The same cable pulls on the upper anchor B with force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mi>−</mi><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(-6,8,-24)\,\mathrm{kN}</annotation></semantics></math> under the assumptions above. The two cable forces act on different fittings. Draw only the force on A when isolating A. The force paired with it by Newton’s third law is the force that A exerts on the cable.</p>
+</div>
+<h4 id="worked-example-balancing-a-ring">Worked example · Balancing a ring</h4>
+<p>A cable pulls a ring with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(6,-8,24)\,\mathrm{kN}</annotation></semantics></math> while a vertical load applies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(0,0,-24)\,\mathrm{kN}</annotation></semantics></math>. The sum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(6,-8,0)\,\mathrm{kN}</annotation></semantics></math>. Vertical forces balance, but the ring still has a horizontal resultant. One additional force of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(-6,8,0)\,\mathrm{kN}</annotation></semantics></math> would bring the ring into equilibrium. For a particle, all three component sums must vanish.</p>
 <h3 id="s4-3-3">4.3.3 Direction cosines</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta,\gamma</annotation></semantics></math> be the angles a nonzero vector makes with the positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math> axes, respectively. Each lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">0^\circ</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>180</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math>. The cosines of these angles are the Cartesian components of the unit vector along the given direction.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>α</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>x</mi></msub><mi>F</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mo>cos</mo><mi>β</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>y</mi></msub><mi>F</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mo>cos</mo><mi>γ</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>z</mi></msub><mi>F</mi></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\cos\alpha=\frac{F_x}{F},\quad
+\cos\beta=\frac{F_y}{F},\quad
+\cos\gamma=\frac{F_z}{F},
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐅</mi><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">F=\|\mathbf F\|</annotation></semantics></math>. Squaring and adding gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>cos</mo><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mo>cos</mo><mn>2</mn></msup><mi>β</mi><mo>+</mo><msup><mo>cos</mo><mn>2</mn></msup><mi>γ</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.
+</annotation></semantics></math></p>
+<p>For the cable at A the direction cosines are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>13</mn><mo>,</mo><mi>−</mi><mn>4</mn><mi>/</mi><mn>13</mn><mo>,</mo><mn>12</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">3/13,-4/13,12/13</annotation></semantics></math>. Taking inverse cosines gives approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>76.66</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">76.66^\circ</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>107.92</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">107.92^\circ</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>22.62</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">22.62^\circ</annotation></semantics></math>. The angle with positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is obtuse because the anchor lies south of the fitting.</p>
+<div class="geometry mp-box">
+<div class="mp-label">
+<strong>Geometric interpretation</strong>
+</div>
+<p><strong>Two measurements can leave a choice.</strong> Suppose you know only the first two direction cosines, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">3/13</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">-4/13</annotation></semantics></math>. The remaining one is either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">12/13</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>12</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">-12/13</annotation></semantics></math>. Reflecting the cable through the horizontal plane interchanges these possibilities. The statement “the anchor is above the fitting” selects the positive sign.</p>
+</div>
+<p>The angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is measured from the vertical. The elevation measured up from the horizontal plane is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>90</mn><mo>∘</mo></msup><mo>−</mo><mi>γ</mi><mo>≈</mo><msup><mn>67.38</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">90^\circ-\gamma\approx67.38^\circ</annotation></semantics></math>. Always name the reference for a three-dimensional angle.</p>
 <h2 id="s4-4">4.4 Choosing a basis</h2>
 <h3 id="s4-4-1">4.4.1 Two-dimensional and three-dimensional vectors</h3>
+<p>A two-dimensional calculation is appropriate when the relevant vectors lie in a common plane. The plane need not coincide with a coordinate plane. In the crane example of Chapter 3, the boom moved in a vertical plane. In the cable problem here, the vertical plane through A and B is oblique to both horizontal axes.</p>
+<p>Choose a horizontal unit vector from A toward C in Figure 4.1.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐞</mi><mi>h</mi></msub><mo>=</mo><mfrac displaystyle="false"><mn>3</mn><mn>5</mn></mfrac><msub><mi>𝐞</mi><mi>x</mi></msub><mo>−</mo><mfrac displaystyle="false"><mn>4</mn><mn>5</mn></mfrac><msub><mi>𝐞</mi><mi>y</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf e_h=\tfrac35\mathbf e_x-\tfrac45\mathbf e_y.
+</annotation></semantics></math></p>
+<p>The cable force now has a simple description in the vertical plane spanned by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mi>h</mi></msub><annotation encoding="application/x-tex">\mathbf e_h</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mi>z</mi></msub><annotation encoding="application/x-tex">\mathbf e_z</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐅</mi><mi>A</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><msub><mi>𝐞</mi><mi>h</mi></msub><mo>+</mo><mn>24</mn><msub><mi>𝐞</mi><mi>z</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf F_A=(10\mathbf e_h+24\mathbf e_z)\,\mathrm{kN}.
+</annotation></semantics></math></p>
+<p>Substitute the formula for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐞</mi><mi>h</mi></msub><annotation encoding="application/x-tex">\mathbf e_h</annotation></semantics></math> and the original three components reappear. We reduced the number of components by aligning the axes with the geometry. Dropping the original <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> component would have removed an 8 kN contribution.</p>
+<div class="mistake mp-box">
+<div class="mp-label">
+<strong>Common mistake</strong>
+</div>
+<p><strong>Combining numbers from different bases.</strong> The first entry of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo>,</mo><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(10,24)</annotation></semantics></math> in the cable plane is directed southeast. The first entry of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,-8,24)</annotation></semantics></math> in the original frame is directed east. Before adding forces from several cables, express them all in one common basis.</p>
+</div>
 <h3 id="s4-4-2">4.4.2 Change of orthonormal basis</h3>
+<p>Consider a fixed force in the plane. Rotate the coordinate axes counterclockwise by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> about the same origin. Use primes to denote the rotated axes. The new positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x'</annotation></semantics></math> axis makes angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> axis is a further quarter-turn counterclockwise.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐞</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mo>=</mo><mo>cos</mo><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>𝐞</mi><mi>x</mi></msub><mo>+</mo><mo>sin</mo><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>𝐞</mi><mi>y</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mathbf e_{x'}=\cos\theta\,\mathbf e_x+\sin\theta\,\mathbf e_y,
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐞</mi><mrow><mi>y</mi><mi>′</mi></mrow></msub><mo>=</mo><mi>−</mi><mo>sin</mo><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>𝐞</mi><mi>x</mi></msub><mo>+</mo><mo>cos</mo><mi>θ</mi><mspace width="0.167em"></mspace><msub><mi>𝐞</mi><mi>y</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf e_{y'}=-\sin\theta\,\mathbf e_x+\cos\theta\,\mathbf e_y.
+</annotation></semantics></math></p>
+<p>How do we find the new components? Suppose the force has magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> and makes angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math> with the original positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> axis. Its angle from the new <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x'</annotation></semantics></math> axis is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\phi-\theta</annotation></semantics></math>. Expand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo>−</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F\cos(\phi-\theta)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ϕ</mi><mo>−</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F\sin(\phi-\theta)</annotation></semantics></math> using the angle-difference identities. Recognizing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>F</mi><mo>cos</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">F_x=F\cos\phi</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>F</mi><mo>sin</mo><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">F_y=F\sin\phi</annotation></semantics></math> gives the two formulas below.</p>
+<div class="concept mp-box">
+<div class="mp-label">
+<strong>Mathematical concept</strong>
+</div>
+<p><strong>Fixed vector, rotating axes.</strong> For a counterclockwise rotation of the axes through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><mo>cos</mo><mi>θ</mi><mo>+</mo><msub><mi>F</mi><mi>y</mi></msub><mo>sin</mo><mi>θ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+F_{x'}=F_x\cos\theta+F_y\sin\theta,
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>y</mi><mi>′</mi></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>F</mi><mi>x</mi></msub><mo>sin</mo><mi>θ</mi><mo>+</mo><msub><mi>F</mi><mi>y</mi></msub><mo>cos</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_{y'}=-F_x\sin\theta+F_y\cos\theta.
+</annotation></semantics></math></p>
+<p>To convert back, replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">-\theta</annotation></semantics></math> and interchange the primed and unprimed roles. The magnitude is unchanged because both bases are orthonormal.</p>
+</div>
+<p>Try this with the force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(4,3)\,\mathrm{kN}</annotation></semantics></math>. When the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x'</annotation></semantics></math> axis points along the force, the entire 5 kN should appear in the first component. What do you expect after another quarter-turn?</p>
+<div class="lab" id="basis">
+<b>Explore · One force, two coordinate systems</b>
+<p>The orange force stays fixed. The dashed lines indicate its perpendicular projections onto the rotating axes.</p>
+<svg viewbox="0 0 420 340" role="img" aria-label="Fixed four by three kilonewton force resolved onto orthogonal axes that rotate together.">
+<circle cx="210" cy="170" r="115" fill="#ffffffa0" stroke="#b7d2c9" stroke-dasharray="3 4"></circle>
+<path d="M19 170H399M210 20V320" stroke="#91aaa7" stroke-width="1.5"></path>
+<g fill="#465e6a" font-size="17" font-family="Georgia"><text x="401" y="176">x</text><text x="218" y="20">y</text></g>
+<g id="axes4"><path d="M80 170H345M210 300V35" stroke="#006f69" stroke-width="2" marker-end="url(#vec4)" fill="none"></path></g>
+<path id="proj4" fill="none" stroke="#576c80" stroke-width="1.8" stroke-dasharray="6 4"></path>
+<path id="part4" fill="none" stroke="#006f69" stroke-width="5"></path>
+<path d="M210 170L302 101" stroke="#b9481e" stroke-width="4.5" marker-end="url(#pull4)"></path>
+<circle cx="210" cy="170" r="4" fill="#15374c"></circle>
+<g fill="#00655f" font-family="Georgia" text-anchor="middle" font-size="20"><text id="xp4">x′</text><text id="yp4">y′</text></g>
+<text x="258" y="110" fill="#a74519" font-family="Georgia" font-size="18">F</text></svg>
+<label for="theta4">Rotation of axes · <b id="tv4"></b></label><input type="range" id="theta4" min="0" max="360" step="0.01" value="25">
+<output id="pair4" for="theta4"></output><p id="norm4"></p>
+<div style="display:flex;flex-wrap:wrap;gap:7px"><button id="align4">Align x′ with F</button><button id="quarter4">Turn 90°</button><button id="zero4">Original axes</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'4'),slider=g('theta'),n=x=>Number(x.toFixed(2));
+function draw(){
+let d=+slider.value,t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t),u=4*c+3*s,v=-4*s+3*c;
+const p=(x,y)=>(210+23*x)+' '+(170-23*y),a=p(u*c,u*s),b=p(-v*s,v*c);
+g('axes').setAttribute('transform','rotate('+(-d)+' 210 170)');
+g('proj').setAttribute('d','M'+a+'L302 101L'+b);
+g('part').setAttribute('d','M'+a+'L210 170L'+b);
+for(let [id,x,y] of [['xp',c,s],['yp',-s,c]]){g(id).setAttribute('x',210+152*x);g(id).setAttribute('y',176-152*y)}
+g('tv').textContent=d+'°';g('pair').textContent='(Fₓ′, Fᵧ′) ≈ ('+n(u)+', '+n(v)+') kN';
+g('norm').textContent='Original components (4, 3) kN · Magnitude '+n(Math.hypot(u,v))+' kN';
+}
+slider.oninput=draw;g('align').onclick=()=>{slider.value=36.87;draw()};g('quarter').onclick=()=>{slider.value=(+slider.value+90)%360;draw()};g('zero').onclick=()=>{slider.value=0;draw()};draw();
+})();
+</script>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta=90^\circ</annotation></semantics></math> the new positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x'</annotation></semantics></math> axis points up and the new positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> axis points left. The components must be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(3,-4)\,\mathrm{kN}</annotation></semantics></math>. This check also catches the common error of rotating the force counterclockwise while holding the axes fixed. That different operation would give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(-3,4)\,\mathrm{kN}</annotation></semantics></math> in the original basis.</p>
+<h4 id="worked-example-weight-on-an-incline">Worked example · Weight on an incline</h4>
+<p>A block weighs 600 N. The incline rises to the right at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>30</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">30^\circ</annotation></semantics></math> above horizontal. Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x'</annotation></semantics></math> uphill and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> perpendicular to the surface pointing outward. Weight has original components <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>600</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">(0,-600)\,\mathrm N</annotation></semantics></math>. Apply the change of basis.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>600</mn><mo>sin</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mn>300</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+W_{x'}=-600\sin30^\circ=-300\,\mathrm N,
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>y</mi><mi>′</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>600</mn><mo>cos</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>≈</mo><mi>−</mi><mn>520</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W_{y'}=-600\cos30^\circ\approx-520\,\mathrm N.
+</annotation></semantics></math></p>
+<p>Both signs have physical meaning. Gravity pulls downhill and into the surface. If we flatten the incline, the downhill component vanishes and the inward component approaches the full weight.</p>
+<div class="mechanics mp-box">
+<div class="mp-label">
+<strong>Mechanics connection</strong>
+</div>
+<p><strong>Choosing convenient axes.</strong> In statics, axes along and normal to a surface simplify contact forces. In dynamics, axes tangent and normal to a trajectory help separate changes in speed from changes in direction. In mechanics of solids, resolving a force along and across a member helps distinguish axial and transverse loading.</p>
+</div>
+<h2 id="practice">Check your readiness</h2>
+<p>State the directions of your axes and keep the units on each vector. Before opening a solution, check the signs and estimate the magnitude.</p>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-round-trip">1 · A round trip</h4>
+<p>A student walks 60 m east and then 80 m north in a total of 100 s. Find the distance traveled, displacement, average speed, and average velocity.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Take east and north as positive. Distance is 140 m. Displacement is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>80</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(60,80)\,\mathrm m</annotation></semantics></math>, of magnitude 100 m. Average speed is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">1.4\,\mathrm{m/s}</annotation></semantics></math>. Average velocity is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">(0.6,0.8)\,\mathrm{m/s}</annotation></semantics></math>, of magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">1.0\,\mathrm{m/s}</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="direction-from-components">2 · Direction from components</h4>
+<p>A force has components <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>,</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(-5,12)\,\mathrm{kN}</annotation></semantics></math>. Determine its magnitude and direction measured counterclockwise from positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The magnitude is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>25</mn><mo>+</mo><mn>144</mn></mrow></msqrt><mo>=</mo><mn>13</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">\sqrt{25+144}=13\,\mathrm{kN}</annotation></semantics></math>. The force points into quadrant II. The angle is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>180</mn><mo>∘</mo></msup><mo>−</mo><mo>arctan</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mi>/</mi><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><msup><mn>112.62</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">180^\circ-\arctan(12/5)\approx112.62^\circ</annotation></semantics></math>.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-balancing-force">3 · A balancing force</h4>
+<p>Two forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6,-2)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,7)</annotation></semantics></math> in newtons act at a joint. Find the third force needed for equilibrium and its magnitude.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The sum of the first two is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">(5,5)\,\mathrm N</annotation></semantics></math>. The balancing force is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>5</mn><mo>,</mo><mi>−</mi><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">(-5,-5)\,\mathrm N</annotation></semantics></math>, with magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">5\sqrt{2}\,\mathrm N</annotation></semantics></math>. All three forces sum to zero.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="relative-velocity">4 · Relative velocity</h4>
+<p>Two aircraft have ground velocities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>180</mn><mo>,</mo><mn>40</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(180,40)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>150</mn><mo>,</mo><mi>−</mi><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(150,-20)</annotation></semantics></math> in meters per second, in the same east–north axes. What velocity does the first aircraft have relative to the second?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Subtract the observer’s velocity. The result is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>30</mn><mo>,</mo><mn>60</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">(30,60)\,\mathrm{m/s}</annotation></semantics></math> with magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><msqrt><mn>5</mn></msqrt><mo>≈</mo><mn>67.1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">30\sqrt{5}\approx67.1\,\mathrm{m/s}</annotation></semantics></math>. Adding the second aircraft’s ground velocity recovers the first.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="finding-a-point-on-a-member">5 · Finding a point on a member</h4>
+<p>A member runs from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=(1,-2,3)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=(7,4,0)</annotation></semantics></math> in meters. Find the point one third of the way from P to Q.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The connecting vector is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(6,6,-3)\,\mathrm m</annotation></semantics></math>. One third of it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(2,2,-1)\,\mathrm m</annotation></semantics></math>. Add this increment to the starting position to obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,0,2)</annotation></semantics></math> in meters.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-unit-direction">6 · A unit direction</h4>
+<p>A line follows the direction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,-1,2)</annotation></semantics></math>. Find both unit vectors parallel to the line. Which one points downward if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is positive upward?</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The length of the given triple is 3. The two unit vectors are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\pm(2,-1,2)/3</annotation></semantics></math>. The downward one is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(-2,1,-2)/3</annotation></semantics></math>, with negative third component.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-cable-force-in-space">7 · A cable force in space</h4>
+<p>A cable connects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P=(2,1,6)</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mi>−</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=(-1,5,-6)</annotation></semantics></math> in meters. Its tension is 39 kN. Find the force on P and the magnitude of its horizontal projection.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The change from P to Q is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(-3,4,-12)\,\mathrm m</annotation></semantics></math> with length 13 m. Multiplying its unit vector by 39 kN gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>9</mn><mo>,</mo><mn>12</mn><mo>,</mo><mi>−</mi><mn>36</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">(-9,12,-36)\,\mathrm{kN}</annotation></semantics></math>. The horizontal magnitude is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>81</mn><mo>+</mo><mn>144</mn></mrow></msqrt><mo>=</mo><mn>15</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">\sqrt{81+144}=15\,\mathrm{kN}</annotation></semantics></math>. The downward sign agrees with Q lying below P.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="are-these-direction-cosines-possible">8 · Are these direction cosines possible?</h4>
+<p>Can <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo>,</mo><mn>0.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.6,0.8,0.2)</annotation></semantics></math> be the direction cosines of a nonzero vector? If the first two values are correct, determine the third.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The squares sum to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.36</mn><mo>+</mo><mn>0.64</mn><mo>+</mo><mn>0.04</mn><mo>=</mo><mn>1.04</mn></mrow><annotation encoding="application/x-tex">0.36+0.64+0.04=1.04</annotation></semantics></math>, so the proposed triple is impossible. The first two squares already sum to one, forcing the third component to be zero. The vector lies in the horizontal plane.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-rotated-frame">9 · A rotated frame</h4>
+<p>A displacement is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(8,6)\,\mathrm m</annotation></semantics></math>. Rotate the axes counterclockwise by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math> without moving the displacement arrow. Find its new components and check the length.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The new axes point along positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and negative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, respectively. The pair becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">(6,-8)\,\mathrm m</annotation></semantics></math>. Its magnitude is 10 m in either basis.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="a-force-along-a-ramp">10 · A force along a ramp</h4>
+<p>A horizontal force of 200 N acts to the right on a block on a ramp that rises to the right at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>30</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">30^\circ</annotation></semantics></math>. Find its components along the uphill and outward normal directions.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The uphill component is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>cos</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>≈</mo><mn>173.2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">200\cos30^\circ\approx173.2\,\mathrm N</annotation></semantics></math>. The outward normal component is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>200</mn><mo>sin</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mi>−</mi><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi></mrow><annotation encoding="application/x-tex">-200\sin30^\circ=-100\,\mathrm N</annotation></semantics></math>. The negative sign means the horizontal push presses the block into the ramp.</p>
+</details>
+</div>
+<div class="test-yourself mp-box">
+<div class="mp-label">
+<strong>Test yourself</strong>
+</div>
+<h4 id="two-cables-and-a-suspended-load">11 · Two cables and a suspended load</h4>
+<p>A ring at the origin supports a downward force of 24 kN. Two straight cables run to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(-3,0,4)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(3,0,4)</annotation></semantics></math> in meters. Find each tension for equilibrium. Assume positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> points upward.</p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>The two directions are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">(-3,0,4)/5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">(3,0,4)/5</annotation></semantics></math>. Horizontal equilibrium requires equal tensions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>. Vertical equilibrium gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi><mo>=</mo><mn>24</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">N</mi></mrow></mrow><annotation encoding="application/x-tex">2(4/5)T=24\,\mathrm{kN}</annotation></semantics></math>, so each tension is 15 kN. The horizontal components are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">-9</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">+9</annotation></semantics></math> kN and the vertical components are 12 kN each.</p>
+</details>
+</div>
+<p><strong>Before you combine vectors</strong>, name the object, identify the direction of each arrow, and express all components in the same basis and units. Check that a change of orthonormal basis preserves the magnitude. Chapter 5 develops a direct way to find how much of a vector lies along any chosen line.</p>
 </article></main><footer><a href="ch03.html">← Chapter 3</a><a href="contents.html#ch4">Contents</a><a href="ch05.html">Chapter 5 →</a></footer>
 
 
