@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,44 +17,659 @@ format:
 
 
 ```{=html}
-<article><small>Part II · Chapter 05</small><h1>Vector Products and Projections</h1><p>Which component of a force turns a wrench, and which does work as the handle moves?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Moments, work, power, torque, and perpendicular distances</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part II · Chapter 05</small><h1>Vector Products and Projections</h1>
+<div class="jump"><a href="#s5-1">5.1 Projections</a><a href="#s5-2">5.2 Moments</a><a href="#s5-3">5.3 Triple products</a><a href="#s5-4">5.4 Distances</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A wrench extends 0.30 m to the right of a bolt. You pull on its end with a force of 50 N at an angle of $60^\circ$ above the handle. **Which part of your pull turns the bolt?** If the bolt is stuck, are you transferring mechanical energy to the wrench?
+
+```{=html}
+<figure><svg viewBox="0 0 540 252" role="img" aria-label="Wrench from O to A with a force at 60 degrees above the handle, resolved into a horizontal component of 25 newtons and vertical component of 43.3 newtons.">
+<defs><marker id="f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker><marker id="v5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<g stroke="#18394e" stroke-width="2" fill="#c1dfd9"><rect x="64" y="169" width="260" height="22" rx="10"/><circle cx="64" cy="180" r="28"/><path d="M48 180L56 166H72L80 180L72 194H56Z" fill="white"/><path d="M64 213V236M312 202V236M64 228H312" fill="none"/></g>
+<path d="M312 32.78H397V180" stroke="#78928b" stroke-dasharray="5 4" fill="none"/>
+<g fill="none" stroke="#006f69" stroke-width="3" marker-end="url(#v5)"><path d="M312 180H397"/><path d="M312 180V32.78"/></g>
+<path d="M312 180L397 32.78" stroke="#b9481e" stroke-width="4" marker-end="url(#f5)"/>
+<path d="M352 180A40 40 0 0 0 332 145.36" fill="none" stroke="#16384c"/>
+<g fill="#15374c" font-family="Arial" font-size="18" text-anchor="middle"><text x="65" y="142">O</text><text x="299" y="160">A</text><text x="187" y="222">0.30 m</text><text x="360" y="207" fill="#006f69">25 N</text><text x="263" y="86" fill="#006f69">43.3 N</text><text x="371" y="152">60°</text><text x="435" y="35" fill="#b9481e">50 N</text></g></svg>
+<figcaption>Figure 5.1 The orange arrow is the applied force. The green arrows are its components. The bolt axis passes through O perpendicular to the page.</figcaption></figure>
+```
+
+Take $x$ to the right, $y$ upward, and $z$ out of the page. We will use two products of vectors to answer the questions. The dot product measures alignment. The cross product measures oriented area. In mechanics, the distinction often comes down to **which direction matters**.
 
 ## 5.1 Projections and angles {#s5-1}
 
 ### 5.1.1 Dot product {#s5-1-1}
 
+Suppose a cart moves 4 m along a horizontal track. A constant 50 N force pulls it at $60^\circ$ above the track. Only the horizontal component of this force acts along the displacement. The work done by the pull is $(50\cos60^\circ)(4)=100\,\mathrm J$. The track guides the motion, so the upward component has no displacement along which to do work.
+
+::: {.concept}
+For two nonzero vectors $\mathbf a$ and $\mathbf b$ separated by the angle $\theta$ between 0 and $\pi$, the **dot product** is the scalar
+
+$$
+\mathbf a\cdot\mathbf b
+=\|\mathbf a\|\,\|\mathbf b\|\cos\theta.
+$$
+
+In a common orthonormal Cartesian basis,
+
+$$
+\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y+a_zb_z.
+$$
+
+If either vector is zero, the product is zero even though the angle is undefined.
+:::
+
+Why are the two formulas equivalent? Draw both vectors from a common tail. The segment joining their heads has length $\|\mathbf a-\mathbf b\|$. Write $a=\|\mathbf a\|$ and $b=\|\mathbf b\|$. The law of cosines gives
+
+$$
+\|\mathbf a-\mathbf b\|^2=a^2+b^2-2ab\cos\theta.
+$$
+
+The same squared distance is the sum of $(a_i-b_i)^2$ over the coordinate directions. Expanding those squares gives $a^2+b^2-2\sum_i a_i b_i$. Comparing the two expressions establishes the component formula.
+
+#### Worked example · A force that removes energy
+
+A constant force $\mathbf F=(6,-8)\,\mathrm N$ acts through a displacement $\Delta\mathbf r=(2,3)\,\mathrm m$. Its work is
+
+$$
+W=\mathbf F\cdot\Delta\mathbf r
+=6(2)-8(3)=-12\,\mathrm J.
+$$
+
+The horizontal contribution is $+12\,\mathrm J$, and the vertical contribution is $-24\,\mathrm J$. This particular force removes mechanical energy from the moving particle. Other forces may also do work.
+
+::: {.mechanics}
+**Work and power.** For a constant force, work is $W=\mathbf F\cdot\Delta\mathbf r$. Instantaneous power is $\mathcal P=\mathbf F\cdot\mathbf v$, where $\mathbf v$ is the velocity of the point where the force acts. If the wrench and its point of application remain motionless, the applied force delivers zero mechanical power to the wrench, even if holding it takes effort.
+:::
+
 ### 5.1.2 Angle between two vectors {#s5-1-2}
+
+For nonzero vectors, solve the geometric definition for the angle.
+
+$$
+\theta=\arccos\left(\frac{\mathbf a\cdot\mathbf b}
+{\|\mathbf a\|\,\|\mathbf b\|}\right).
+$$
+
+Often the sign alone answers the question.
+
+| Dot product | Angle | Interpretation for a force and velocity |
+|:--|:--|:--|
+| Positive | $0^\circ\leq\theta<90^\circ$ | Positive power |
+| Zero | $\theta=90^\circ$ | Zero power |
+| Negative | $90^\circ<\theta\leq180^\circ$ | Negative power |
+
+For $\mathbf a=(2,1,2)$ and $\mathbf b=(1,-2,2)$, the component products sum to $2-2+4=4$. Both magnitudes are 3. Hence $\theta=\arccos(4/9)\approx63.6^\circ$. The positive dot product predicts an acute angle, consistent with the result.
+
+::: {.mistake}
+**Dividing by a zero magnitude.** The zero vector has zero dot product with every vector. There is no angle to compute in that case. Also, the inverse cosine gives an unsigned angle. It cannot distinguish clockwise from counterclockwise rotation.
+:::
 
 ### 5.1.3 Scalar and vector projections {#s5-1-3}
 
+Imagine measuring the force in a brace along its axis. First decide which end of the brace defines the positive direction. If a nonzero vector $\mathbf b$ runs along it, use the unit vector $\mathbf n=\mathbf b/\|\mathbf b\|$.
+
+::: {.concept}
+The **scalar projection** of $\mathbf a$ along $\mathbf n$ is a signed number.
+
+$$
+a_{\parallel}=\mathbf a\cdot\mathbf n.
+$$
+
+The **vector projection** onto the line through $\mathbf b$ is
+
+$$
+\mathbf a_{\parallel}=(\mathbf a\cdot\mathbf n)\mathbf n
+=\frac{\mathbf a\cdot\mathbf b}{\mathbf b\cdot\mathbf b}\,\mathbf b.
+$$
+:::
+
+#### Worked example · Resolving a force along a brace
+
+A brace runs 3 m right and 4 m up. A joint force is $\mathbf F=(10,-5)\,\mathrm{kN}$. The positive unit direction of the brace is $\mathbf n=(3/5,4/5)$. Therefore
+
+$$
+F_{\parallel}=10(3/5)-5(4/5)=2\,\mathrm{kN},
+$$
+$$
+\mathbf F_{\parallel}=(1.2,1.6)\,\mathrm{kN}.
+$$
+
+Reversing the reference direction changes the signed answer to $-2\,\mathrm{kN}$. It also reverses the unit vector, so the projected vector remains unchanged. This calculation resolves a given force. Determining the actual internal force in a brace requires the equilibrium of the joint and the rest of its connections.
+
+::: {.mistake}
+**Dotting with an unnormalized direction.** Here $\mathbf F\cdot(3,4)\,\mathrm m$ has units of force times length. Divide by the brace length to obtain a force component. Doubling the length of the reference arrow must leave that component unchanged.
+:::
+
 ### 5.1.4 Orthogonal decomposition {#s5-1-4}
 
+Once the parallel part is known, subtract it from the original vector.
+
+$$
+\mathbf a_\perp=\mathbf a-\mathbf a_{\parallel}.
+$$
+
+Since $\mathbf n\cdot\mathbf n=1$, taking the dot product with $\mathbf n$ gives $\mathbf a_\perp\cdot\mathbf n=0$. That is the algebraic check on perpendicularity.
+
+For the brace, $\mathbf F_\perp=(8.8,-6.6)\,\mathrm{kN}$. Its dot product with $\mathbf n$ is $5.28-5.28=0$. The original force is the sum of these two projections, and its squared magnitude is $2^2+11^2=125$ in squared kilonewtons.
+
+```{=html}
+<div class="lab" id="projection">
+<b>Explore · A signed projection</b>
+<p>Rotate a 10 N force relative to the positive horizontal direction. Predict what happens to the signed component as the angle passes 90°.</p>
+<svg viewBox="0 0 460 268" role="img" aria-label="Rotating force with its signed horizontal projection and perpendicular vertical component.">
+<path d="M20 221H440M230 12V244" stroke="#7a9593" stroke-width="1.5"/>
+<path d="M420 221A190 190 0 0 0 40 221" fill="none" stroke="#78928b" stroke-dasharray="5 5"/>
+<path id="pp5" stroke="#006f69" stroke-width="6" marker-end="url(#v5)"/>
+<path id="pv5" stroke="#17384c" stroke-dasharray="6 4" stroke-width="3"/>
+<path id="pf5" stroke="#b9481e" stroke-width="4" marker-end="url(#f5)"/>
+<circle cx="230" cy="221" r="4" fill="#15374c"/>
+<g font-family="Arial" font-size="16" fill="#15374c"><text x="15" y="252">−10 N</text><text x="225" y="252">0</text><text x="390" y="252">+10 N</text><text x="18" y="24" fill="#b9481e">Force</text><text x="344" y="24" fill="#006f69">Projection</text></g></svg>
+<label for="pa5">Angle · <b id="pt5"></b></label><input id="pa5" type="range" min="0" max="180" value="120">
+<output id="po5" for="pa5"></output><p id="pw5"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="p605">60°</button><button id="p905">90°</button><button id="p1205">120°</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById('p'+k+'5'),angle=g('a'),n=x=>Number(x.toFixed(2));
+function draw(){
+const t=+angle.value*Math.PI/180,u=10*Math.cos(t),v=10*Math.sin(t),x=230+19*u,y=221-19*v;
+g('p').setAttribute('d',Math.abs(u)<1e-8?'':'M230 221H'+x);
+g('v').setAttribute('d','M'+x+' 221V'+y);g('f').setAttribute('d','M230 221L'+x+' '+y);
+g('t').textContent=angle.value+'°';g('o').textContent='Horizontal '+n(u)+' N · Vertical '+n(v)+' N';
+g('w').textContent='Work for a 2 m move to the right: '+n(2*u)+' J.';
+}angle.oninput=draw;for(const d of [60,90,120])g(d).onclick=()=>{angle.value=d;draw()};draw();
+})();
+</script>
+```
+
+::: {.geometry}
+At $60^\circ$ and $120^\circ$ the vertical components agree. The horizontal projections point in opposite directions. A 2 m displacement to the right therefore gives equal amounts of work with opposite signs.
+:::
+
+::: {.mechanics}
+**Traction on a surface.** Let $\mathbf t$ be the force per unit area acting on a plane with unit normal $\mathbf n$. The normal stress is $\sigma_n=\mathbf t\cdot\mathbf n$. Subtracting $\sigma_n\mathbf n$ from $\mathbf t$ leaves the shear traction in the plane. In three dimensions that plane contains two independent tangential directions.
+:::
 
 ## 5.2 Oriented area and moments {#s5-2}
 
 ### 5.2.1 Cross product {#s5-2-1}
 
+A force applied along the wrench handle has a large component along the handle but produces no turning effect about the bolt. A second vector product captures the part that the dot product with the handle misses.
+
+::: {.concept}
+In three-dimensional space, the **cross product** $\mathbf a\times\mathbf b$ is a vector perpendicular to both factors when they are nonparallel. Its magnitude is
+
+$$
+\|\mathbf a\times\mathbf b\|
+=\|\mathbf a\|\,\|\mathbf b\|\sin\theta.
+$$
+
+The right-hand rule fixes its direction. Parallel or antiparallel vectors, or a zero factor, give the zero vector.
+:::
+
+In a right-handed orthonormal basis, write $\mathbf c=\mathbf a\times\mathbf b$. Use the following cyclic pattern.
+
+$$
+c_x=a_yb_z-a_zb_y,
+$$
+$$
+c_y=a_zb_x-a_xb_z,
+$$
+$$
+c_z=a_xb_y-a_yb_x.
+$$
+
+For $\mathbf a=(2,1,0)$ and $\mathbf b=(0,3,4)$, the result is $(4,-8,6)$. Check it against both original vectors. The dot products are $8-8=0$ and $-24+24=0$. These checks establish perpendicularity. They cannot tell you whether you reversed the order.
+
 ### 5.2.2 Right-hand rule {#s5-2-2}
+
+Place the two vectors tail to tail. Curl the fingers of your right hand from the first toward the second through the smaller angle. Your thumb points along their cross product.
+
+```{=html}
+<figure><svg viewBox="0 0 540 195" role="img" aria-label="East crossed with north points out of the page, indicated by a dot. North crossed with east points into the page, indicated by a cross.">
+<g stroke="#15374c" fill="none" stroke-width="3"><circle cx="69" cy="136" r="13"/><circle cx="332" cy="136" r="13"/><path d="M325 129L339 143M339 129L325 143"/></g><circle cx="69" cy="136" r="4" fill="#15374c"/>
+<g stroke="#006f69" stroke-width="4" marker-end="url(#v5)"><path d="M85 136H216"/><path d="M69 120V18"/><path d="M348 136H479"/><path d="M332 120V18"/></g>
+<g stroke="#b9481e" fill="none" stroke-width="3" marker-end="url(#f5)"><path d="M131 136A62 62 0 0 0 69 74"/><path d="M332 74A62 62 0 0 1 394 136"/></g>
+<g font-family="Arial" font-size="18" fill="#15374c"><text x="224" y="142">x</text><text x="487" y="142">x</text><text x="44" y="27">y</text><text x="307" y="27">y</text><text x="35" y="178">x × y · out of the page</text><text x="299" y="178">y × x · into the page</text></g></svg>
+<figcaption>Figure 5.2 The dot represents the tip of an arrow coming toward you. The cross represents its tail as it recedes. The orange arc shows the order of the factors.</figcaption></figure>
+```
+
+The positive cyclic products are $\mathbf e_x\times\mathbf e_y=\mathbf e_z$, $\mathbf e_y\times\mathbf e_z=\mathbf e_x$, and $\mathbf e_z\times\mathbf e_x=\mathbf e_y$. Reversing any pair changes the sign. Each basis vector crossed with itself gives zero.
+
+::: {.mistake}
+**Reversing the moment arm.** The moment of a force applied at A about O is $\mathbf M_O=\mathbf r_{OA}\times\mathbf F$. Start the position vector at O and end it at A. Using $\mathbf r_{AO}$ or writing $\mathbf F\times\mathbf r_{OA}$ reverses the answer.
+:::
 
 ### 5.2.3 Geometric interpretation of the cross product {#s5-2-3}
 
+Two vectors drawn from a common tail span a parallelogram. Choose $\mathbf a$ as its base. Its height is $\|\mathbf b\|\sin\theta$. Multiplying base by height gives exactly the magnitude of the cross product. The area of the triangle spanned by the same vectors is half as large.
+
+#### Worked example · A triangular panel in space
+
+Three corners of a panel are $A=(1,1,0)$, $B=(3,2,0)$, and $C=(1,4,4)$ in meters. Its two edges from A are $(2,1,0)$ and $(0,3,4)$ in meters. We already computed their cross product. Its components are $(4,-8,6)$ in square meters. The panel area is
+
+$$
+A_{\mathrm{panel}}=\tfrac12\sqrt{4^2+8^2+6^2}
+=\sqrt{29}\,\mathrm{m^2}.
+$$
+
+Interchanging B and C reverses the normal to the panel while leaving the area unchanged.
+
+#### Returning to the wrench
+
+For the opening problem, $\mathbf r_{OA}=(0.30,0,0)\,\mathrm m$. Only the upward component of the force contributes to the moment about the bolt. In the plane,
+
+$$
+M_z=xF_y-yF_x.
+$$
+
+Here $M_z=0.30(50)\sin60^\circ\approx12.99\,\mathrm{N\,m}$. The positive sign means counterclockwise as viewed from positive $z$. The axial component of 25 N contributes no moment because its line of action passes through O.
+
+```{=html}
+<div class="lab" id="wrench">
+<b>Explore · How much leverage?</b>
+<p>Slide the point of application along the handle. Try 30° and 150°, then reverse the sense of rotation with a negative angle.</p>
+<svg viewBox="0 0 540 300" role="img" aria-label="Adjustable force on a horizontal wrench. Dashed line shows the line of action and green segment the shortest distance from the bolt to that line.">
+<defs><clipPath id="wc5"><rect width="540" height="300"/></clipPath></defs>
+<g clip-path="url(#wc5)"><rect x="136" y="142" width="279" height="16" rx="7" fill="#b8d9d0" stroke="#15374c"/><circle cx="136" cy="150" r="19" stroke="#15374c" fill="#e4f0ee"/>
+<path id="wl5" fill="none" stroke="#596f7b" stroke-width="2" stroke-dasharray="7 5"/>
+<path id="wd5" fill="none" stroke="#006f69" stroke-width="4"/>
+<path id="wf5" stroke="#b9481e" stroke-width="5" marker-end="url(#f5)"/>
+<circle cx="136" cy="150" r="5" fill="#15374c"/><circle cy="150" id="wa5" r="5" fill="#953715"/></g>
+<g font-family="Arial" font-size="18"><text x="113" y="190" fill="#15374c">O</text><text x="15" y="25" fill="#b9481e">Force · 50 N</text><text x="15" y="288" fill="#006f69">Perpendicular distance</text></g></svg>
+<div class="grid"><div><label for="wr5">Radius · <b id="wrv5"></b></label><input id="wr5" type="range" min="0" max="40" value="30"></div><div><label for="wt5">Angle · <b id="wtv5"></b></label><input type="range" id="wt5" min="-180" max="180" value="60"></div></div>
+<output id="wo5" for="wr5 wt5"></output><p id="ws5"></p><button id="wreset5">Reset</button></div>
+<script>
+(()=>{
+const g=k=>document.getElementById('w'+k+'5'),n=x=>Number(x.toFixed(2));
+function draw(){
+let r=+g('r').value,t=+g('t').value*Math.PI/180,s=Math.sin(t),c=Math.cos(t),a=136+6.8*r,m=r*.5*s;
+g('a').setAttribute('cx',a);
+g('l').setAttribute('d','M'+(a-600*c)+' '+(150+600*s)+'L'+(a+600*c)+' '+(150-600*s));
+g('f').setAttribute('d','M'+a+' 150l'+(109*c)+' '+(-109*s));
+g('d').setAttribute('d','M136 150L'+(136+6.8*r*s*s)+' '+(150+6.8*r*c*s));
+g('rv').textContent=r+' cm';g('tv').textContent=g('t').value+'°';
+g('o').textContent='Moment '+n(m)+' N·m';
+g('s').textContent='Lever arm '+n(r*Math.abs(s))+' cm · '+(Math.abs(m)<1e-8?'No turning effect':m>0?'Counterclockwise':'Clockwise');
+}g('r').oninput=g('t').oninput=draw;g('reset').onclick=()=>{g('r').value=30;g('t').value=60;draw()};draw();
+})();
+</script>
+```
+
+::: {.mechanics}
+**Can a moment exist without work?** Yes. A fixed wrench can sustain a moment while its tip remains stationary. If the tip instead moves upward at $0.60\,\mathrm{m/s}$ at the instant shown, the applied power is $50\sin60^\circ(0.60)\approx26.0\,\mathrm W$. The angular speed is $0.60/0.30=2\,\mathrm{rad/s}$. The same power follows from $M_z\omega_z$. Moment and work share physical dimensions, but only work measures energy transfer.
+:::
 
 ## 5.3 Products of three vectors {#s5-3}
 
 ### 5.3.1 Scalar triple product {#s5-3-1}
 
+Suppose three edges of a skewed box meet at a corner. Two edges determine the base, while only the component of the third edge perpendicular to the base contributes to the height. This suggests taking a cross product followed by a dot product.
+
+::: {.concept}
+The **scalar triple product** is
+
+$$
+S=\mathbf a\cdot(\mathbf b\times\mathbf c).
+$$
+
+For three edge vectors with a common tail, $|S|$ is the volume of the parallelepiped they span. The sign records the orientation of the ordered triple. The volume vanishes exactly when the three vectors are linearly dependent.
+:::
+
+For a nondegenerate base, let $\mathbf n$ be the unit vector along $\mathbf b\times\mathbf c$. The signed height is $\mathbf a\cdot\mathbf n$. Multiplying it by the base area $\|\mathbf b\times\mathbf c\|$ gives $S$. Sliding the top face parallel to the base changes the slant of the third edge but preserves the volume.
+
+#### Worked example · Volume and orientation
+
+Take $\mathbf b=(3,0,0)$, $\mathbf c=(1,2,0)$, and $\mathbf a=(1,1,-4)$ in meters. The base area vector is $(0,0,6)\,\mathrm{m^2}$. The scalar triple product is $-24\,\mathrm{m^3}$. The volume is $24\,\mathrm{m^3}$. The negative sign tells us that the third edge extends below the base relative to the chosen upward normal.
+
+Cyclically permuting the three vectors leaves the product unchanged.
+
+$$
+\mathbf a\cdot(\mathbf b\times\mathbf c)
+=\mathbf b\cdot(\mathbf c\times\mathbf a).
+$$
+
+Interchanging just two vectors reverses the sign. If three nonzero direction vectors give a zero triple product, the directions lie in a common plane when drawn from a common origin. This test alone says nothing about the locations of their original lines of action.
+
+::: {.mechanics}
+**Moment about a specified axis.** Choose O anywhere on the axis and let $\mathbf u$ be its positive unit direction. For a force at A, the signed moment about the axis is
+
+$$
+M_{\mathrm{axis}}=\mathbf u\cdot(\mathbf r_{OA}\times\mathbf F).
+$$
+
+For $\mathbf r_{OA}=(2,0,1)\,\mathrm m$ and $\mathbf F=(0,3,0)\,\mathrm{kN}$, the moment about O is $(-3,0,6)\,\mathrm{kN\,m}$. Its component about the axis $\mathbf u=(1,0,1)/\sqrt2$ is $3/\sqrt2\approx2.12\,\mathrm{kN\,m}$.
+:::
+
+Why can we choose any point on the axis? Moving O a distance $s$ along the axis changes the moment vector by $-s(\mathbf u\times\mathbf F)$. That change is perpendicular to $\mathbf u$, so its component along the axis vanishes.
+
 ### 5.3.2 Vector triple product {#s5-3-2}
+
+Replacing the outer dot product by a cross product changes the result from a scalar to a vector. For the indicated grouping, the expansion is
+
+$$
+\mathbf a\times(\mathbf b\times\mathbf c)
+=\mathbf b(\mathbf a\cdot\mathbf c)
+-\mathbf c(\mathbf a\cdot\mathbf b).
+$$
+
+The right side is a combination of $\mathbf b$ and $\mathbf c$. This agrees with the geometry. When the inner cross product is nonzero, it is normal to the plane of those two vectors. Crossing with that normal produces a vector in the plane.
+
+#### A useful consequence · Extracting a perpendicular component
+
+Let $\mathbf n$ be a unit vector. Set $\mathbf a=\mathbf c=\mathbf n$ and $\mathbf b=\mathbf v$ in the identity. Since $\mathbf n\cdot\mathbf n=1$,
+
+$$
+\mathbf n\times(\mathbf v\times\mathbf n)
+=\mathbf v-(\mathbf v\cdot\mathbf n)\mathbf n.
+$$
+
+The right side is precisely the perpendicular part of $\mathbf v$ obtained by subtraction in Section 5.1.4. For $\mathbf n=\mathbf e_z$ and $\mathbf v=(2,3,4)$ it is $(2,3,0)$.
+
+::: {.mistake}
+**Dropping parentheses.** Cross products are not associative. Take $\mathbf a=\mathbf b=\mathbf e_x$ and $\mathbf c=\mathbf e_y$. The product $(\mathbf a\times\mathbf b)\times\mathbf c$ vanishes because the first two vectors are parallel. But $\mathbf a\times(\mathbf b\times\mathbf c)=\mathbf e_x\times\mathbf e_z=-\mathbf e_y$.
+:::
 
 ### 5.3.3 Common vector identities {#s5-3-3}
 
+Three checks are particularly useful when reducing a mechanics calculation.
+
+**1. Check the order.** Interchanging the factors preserves a dot product and reverses a cross product.
+
+$$
+\mathbf a\cdot\mathbf b=\mathbf b\cdot\mathbf a,\qquad
+\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a.
+$$
+
+**2. Distribute over sums.** With a common reference point, the moment of a sum of forces applied at the same point equals the sum of their moments.
+
+$$
+\mathbf r\times(\mathbf F_1+\mathbf F_2)
+=\mathbf r\times\mathbf F_1+\mathbf r\times\mathbf F_2.
+$$
+
+The dot product distributes in the same way. Forces applied at different locations generally have different moment arms, so keep each force paired with its own position vector.
+
+**3. Check the magnitudes.** Squaring the geometric formulas for the two products and adding them gives
+
+$$
+(\mathbf a\cdot\mathbf b)^2+
+\|\mathbf a\times\mathbf b\|^2
+=\|\mathbf a\|^2\|\mathbf b\|^2.
+$$
+
+This is the identity $\cos^2\theta+\sin^2\theta=1$ in vector form. For the panel edges in Section 5.2.3, the dot product is 3 and the squared cross product magnitude is 116 in the corresponding numerical units. The check is $3^2+116=5(25)=125$.
 
 ## 5.4 Distances in space {#s5-4}
 
 ### 5.4.1 Distance from a point to a line {#s5-4-1}
 
+A surveyor knows a point A on the centerline of a straight pipe and its nonzero direction $\mathbf d$. A nearby instrument is at P. Which part of the displacement $\mathbf w=\mathbf r_{AP}$ measures the clearance from P to the centerline?
+
+```{=html}
+<figure><svg viewBox="0 0 520 240" role="img" aria-label="Point P projects perpendicularly onto H on a horizontal line through A. The dashed parallelogram has base AH and height HP.">
+<path d="M66 180H262L458 48H262Z" fill="#dcefe8" stroke="#65857e" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M20 180H495" stroke="#15374c" stroke-width="2"/>
+<path d="M66 180H262" stroke="#006f69" stroke-width="4" marker-end="url(#v5)"/>
+<path d="M66 180L262 48" stroke="#15374c" stroke-width="3" marker-end="url(#nav5)"/>
+<path d="M262 48V180" stroke="#b9481e" stroke-width="4"/>
+<path d="M262 164H278V180" stroke="#15374c" fill="none" stroke-width="2"/>
+<g fill="#15374c"><circle cx="66" cy="180" r="5"/><circle cx="262" cy="48" r="5"/><circle cx="262" cy="180" r="5"/></g>
+<g font-family="Georgia" font-size="20" fill="#15374c" text-anchor="middle"><text x="64" y="208">A</text><text x="262" y="29">P</text><text x="262" y="208">H</text><text x="140" y="111">w</text><text x="161" y="205" fill="#006f69">Along line</text><text x="329" y="115" fill="#b9481e">Distance</text></g></svg>
+<figcaption>Figure 5.3 H is the foot of the perpendicular. The displacement from A to P has one part along the line and one part normal to it.</figcaption></figure>
+```
+
+::: {.geometry}
+The parallelogram formed by $\mathbf w$ and a nonzero segment $\mathbf d$ along the line has area $\|\mathbf w\times\mathbf d\|$. Dividing by the base length leaves the perpendicular height.
+
+$$
+d_{\mathrm{line}}=\frac{\|\mathbf w\times\mathbf d\|}{\|\mathbf d\|}.
+$$
+:::
+
+To find the closest point as well, write the line as $\mathbf r_A+t\mathbf d$. At the closest point H, $\mathbf w-t\mathbf d$ is perpendicular to $\mathbf d$. Taking their dot product and setting it to zero gives
+
+$$
+t_*=\frac{\mathbf w\cdot\mathbf d}{\mathbf d\cdot\mathbf d},
+\qquad \mathbf r_H=\mathbf r_A+t_*\mathbf d.
+$$
+
+#### Worked example · Locating the closest point
+
+In meters take $A=(1,1,0)$, $B=(4,5,0)$, and $P=(4,1,2)$. The line through A and B has direction $\mathbf d=(3,4,0)$ and $\mathbf w=(3,0,2)$. The cross product has numerical components $(-8,6,12)$. Thus
+
+$$
+d_{\mathrm{line}}=\frac{\sqrt{244}}{5}\,\mathrm m
+\approx3.12\,\mathrm m.
+$$
+
+The parameter is $t_*=9/25=0.36$, so $H=(2.08,2.44,0)$ in meters. Subtracting H from P gives $(1.92,-1.44,2)$. Its dot product with the line direction is $1.92(3)-1.44(4)=0$, as required.
+
+::: {.mistake}
+**Confusing a line with a finite segment.** When $\mathbf d=\mathbf r_{AB}$, only $0\leq t\leq1$ belongs to the segment AB. If $t_*<0$, use A as the closest point. If $t_*>1$, use B. For a force moment, however, the lever arm is measured to the entire line of action, even if the perpendicular lands beyond the physical handle.
+:::
+
+For the wrench, the lever arm is $0.30\sin60^\circ\approx0.260\,\mathrm m$. Multiplying by 50 N recovers the moment magnitude. Computing the moment from the perpendicular force component and computing it from the perpendicular distance are two ways of measuring the same parallelogram.
+
 ### 5.4.2 Distance from a point to a plane {#s5-4-2}
+
+A line is specified by a point and a direction along it. A plane is conveniently specified by a point A and a nonzero normal $\mathbf n$. The shortest route from P to the plane is parallel to that normal.
+
+::: {.concept}
+Let $\widehat{\mathbf n}=\mathbf n/\|\mathbf n\|$. The **signed distance** from P to the plane through A is
+
+$$
+s=(\mathbf r_P-\mathbf r_A)\cdot\widehat{\mathbf n}.
+$$
+
+The ordinary distance is $|s|$. The closest point H has position $\mathbf r_H=\mathbf r_P-s\widehat{\mathbf n}$. Reversing the chosen normal changes the sign of $s$ while leaving H unchanged.
+:::
+
+For a plane with numerical equation $ax+by+cz=d$, the triple $(a,b,c)$ is normal to the plane. At $P=(x_P,y_P,z_P)$ the distance is
+
+$$
+d_{\mathrm{plane}}=
+\frac{|ax_P+by_P+cz_P-d|}
+{\sqrt{a^2+b^2+c^2}}.
+$$
+
+#### Worked example · Normal clearance versus vertical clearance
+
+An inclined surface has equation $2x-y+2z=6$ with coordinates in meters. A sensor is located at $P=(3,1,2)$. The signed residual is $6-1+4-6=3$. The normal $(2,-1,2)$ has length 3, so the perpendicular clearance is **1 m**. Subtracting one unit normal gives the closest point
+
+$$
+H=\left(\frac73,\frac43,\frac43\right).
+$$
+
+Check H in the plane equation. By contrast, holding $x=3$ and $y=1$ fixed gives $z=0.5$ on the plane. The vertical clearance is **1.5 m**. A vertical measurement overstates the shortest distance in this example.
+
+## Check your readiness {#practice}
+
+Sketch the relevant directions before calculating. Decide whether your result should be a signed scalar, a nonnegative distance, or a vector. Then check the units.
+
+
+::: {.test-yourself}
+#### 1 · The angle between two braces
+
+Two braces run from a common joint along $(1,2,2)$ and $(2,-2,1)$. Find their included angle.
+
+<details>
+<summary>Show solution</summary>
+
+The dot product is $2-4+2=0$. Each direction has magnitude 3. The braces meet at $90^\circ$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · A signed component
+
+Resolve $\mathbf F=(-6,8)\,\mathrm{kN}$ along $\mathbf b=(4,-3)$. Find both the scalar and vector projections.
+
+<details>
+<summary>Show solution</summary>
+
+The unit direction is $(4,-3)/5$. The scalar projection is $(-24-24)/5=-9.6\,\mathrm{kN}$. Multiplying by the unit direction gives $(-7.68,5.76)\,\mathrm{kN}$. Its magnitude is 9.6 kN and it points opposite to $\mathbf b$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · Normal and shear traction
+
+A traction is $\mathbf t=(3,4,12)\,\mathrm{MPa}$ on a plane with outward unit normal $(0,0,1)$. Find the normal stress, shear traction vector, and shear magnitude.
+
+<details>
+<summary>Show solution</summary>
+
+The normal stress is 12 MPa. Subtract $(0,0,12)$ from the traction components to obtain $(3,4,0)\,\mathrm{MPa}$. Its magnitude is 5 MPa.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Work and power
+
+A constant force $(4,-3)\,\mathrm N$ acts on a slider moving at constant velocity $(2,1)\,\mathrm{m/s}$ for 5 s. Find the applied power and the work done by this force.
+
+<details>
+<summary>Show solution</summary>
+
+The power is $4(2)-3(1)=5\,\mathrm W$. The work is $5(5)=25\,\mathrm J$. Equivalently the displacement is $(10,5)\,\mathrm m$, and the dot product gives $40-15=25\,\mathrm J$. Constant velocity implies other forces balance this one.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · A clockwise moment
+
+A force $(30,-20,0)\,\mathrm N$ acts at $(0.4,0.2,0)\,\mathrm m$. Compute its moment about the origin and the perpendicular distance to its line of action.
+
+<details>
+<summary>Show solution</summary>
+
+Only the $z$ component is nonzero. In newton meters,
+
+$$
+M_z=0.4(-20)-0.2(30)=-14.
+$$
+
+This is clockwise as viewed from positive $z$. The distance is $14/\sqrt{1300}\approx0.388\,\mathrm m$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · A triangular plate
+
+Two edges from one corner are $(3,0,0)$ and $(0,4,3)$ in meters. Find the area and one unit normal.
+
+<details>
+<summary>Show solution</summary>
+
+The cross product is $(0,-9,12)$ in square meters. Half its magnitude gives $7.5\,\mathrm{m^2}$. A unit normal is $(0,-3/5,4/5)$. Its negative is also a valid normal.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · A moment about an inclined axis
+
+A force $(0,0,6)\,\mathrm{kN}$ acts at $(2,1,0)\,\mathrm m$. Find the signed moment about the axis through the origin directed along $(1,1,0)$.
+
+<details>
+<summary>Show solution</summary>
+
+The moment about the origin is $(6,-12,0)\,\mathrm{kN\,m}$. Dotting with $(1,1,0)/\sqrt2$ gives $-6/\sqrt2\approx-4.24\,\mathrm{kN\,m}$. Reversing the axis reverses this sign.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · A tetrahedron
+
+Three edges from a single vertex are $(2,0,0)$, $(1,3,0)$, and $(1,1,4)$ in meters. Find the tetrahedron volume.
+
+<details>
+<summary>Show solution</summary>
+
+The first two vectors span a parallelogram of area 6 square meters. Its triangular half is the base of the tetrahedron. The height is 4 m. A pyramid occupies one third of the corresponding prism, giving $(1/3)(3)(4)=4\,\mathrm{m^3}$. This is one sixth of the absolute scalar triple product.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · A repeated cross product
+
+For $\mathbf n=(0,1,0)$ and $\mathbf v=(2,5,-1)$, evaluate $\mathbf n\times(\mathbf v\times\mathbf n)$ without computing two cross products.
+
+<details>
+<summary>Show solution</summary>
+
+Because $\mathbf n$ is a unit vector, subtract the component along it. The answer is $(2,5,-1)-(0,5,0)=(2,0,-1)$. Its dot product with $\mathbf n$ vanishes.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · A line and a segment
+
+In meters let $A=(0,0)$, $B=(2,0)$, and $P=(5,4)$. Find the distance from P to the line AB and to the segment AB.
+
+<details>
+<summary>Show solution</summary>
+
+The foot on the infinite line is $(5,0)$, giving 4 m. The parameter $t_*=5/2$ exceeds 1. The nearest point of the segment is therefore B, giving $\sqrt{3^2+4^2}=5\,\mathrm m$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · A plane through three points
+
+The plane passes through $(0,0,0)$, $(1,0,1)$, and $(0,1,1)$. Find the distance from $(0,0,3)$ to the plane, with all positions in meters.
+
+<details>
+<summary>Show solution</summary>
+
+Cross the last two position vectors to obtain $(-1,-1,1)$. The plane is $-x-y+z=0$. The distance is $3/\sqrt3=\sqrt3\,\mathrm m$. The closest point is $(1,1,2)$, which satisfies the plane equation.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 12 · The moving wrench
+
+The wrench from Figure 5.1 is horizontal. A 50 N force acts at $150^\circ$ from positive $x$ at the 0.30 m tip. The wrench rotates counterclockwise at $4\,\mathrm{rad/s}$. Find the instantaneous moment about the bolt and power delivered by the force.
+
+<details>
+<summary>Show solution</summary>
+
+The upward force component is $50\sin150^\circ=25\,\mathrm N$. The moment is $+7.5\,\mathrm{N\,m}$. The tip moves upward at $0.30(4)=1.2\,\mathrm{m/s}$, giving power $25(1.2)=30\,\mathrm W$. The independent check is $M_z\omega_z=7.5(4)=30\,\mathrm W$.
+
+</details>
+
+:::
+
+**Choosing the product.** To measure how much lies along a direction, take a dot product with a unit vector. To measure a turning effect, cross the position vector with the force. To isolate the turning effect about one axis, project that moment onto the axis. In Chapter 6 we will organize several component equations into a matrix and ask when they determine a unique solution.
+
 
 
 
