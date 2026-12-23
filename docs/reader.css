@@ -4,6 +4,11 @@
 /* Center display equations. Chromium left-aligns the contents of a <math> element set to display:block, so shrink the block to its content and center it. */
 math[display=block]{width:fit-content;max-width:100%;margin-inline:auto}
 
+/* Matrices. Chromium ignores standard text-align values on MathML cells. Wrap an augmented matrix in ::: {.aug} to rule off its last column. */
+mtd[columnalign=right]{text-align:-webkit-right!important}
+mtd[columnalign=center]{text-align:-webkit-center!important}
+.aug mtd:last-child{border-left:1.5px solid currentColor}
+
 /* MathPill teaching boxes. Labels are inserted by mathpill-boxes.lua. */
 .mp-box.concept { --ink:#18549a; --tint:#eff6ff; --rule:#377bc3; --symbol:"∑"; }
 .mp-box.geometry { --ink:#14613d; --tint:#edf8ef; --rule:#288555; --symbol:"△"; }

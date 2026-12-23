@@ -34,7 +34,7 @@ caption{text-align:left;padding-bottom:12px;color:#455d6b}
 .formula{font:normal 22px Georgia;color:#006f69;margin:12px 0}
 .note{line-height:1.6}
 #map td,#map thead th:not(:first-child){text-align:center;vertical-align:middle}
-#map th:first-child{width:40%}
+#map th:first-child{width:40%;text-align:left}
 #map td{width:20%}
 #map th a{display:block}
 #map th span{display:block;font:normal 13px Arial;color:#536778;margin-top:5px}
