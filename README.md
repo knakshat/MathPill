@@ -2,6 +2,8 @@
 
 A short engineering math primer by Kalyana B. Nakshatrala. It reviews the mathematics behind forces, motion, and deformation for undergraduate students in Civil and Environmental Engineering and in Mechanical and Aerospace Engineering, before they take Statics, Dynamics, and Mechanics of Solids.
 
+This educational tool is dedicated to the undergraduate students of mechanics. It was developed using ChatGPT and Claude.
+
 **Read it at <https://knakshat.github.io/MathPill/>**
 
 ## What is here
