@@ -4,6 +4,7 @@ format:
   html:
     theme: none
     minimal: true
+    html-math-method: mathml
     css: reader.css
     section-divs: false
 ---
@@ -16,46 +17,585 @@ format:
 
 
 ```{=html}
-<article><small>Part II · Chapter 04</small><h1>Vectors and Their Representations</h1><p>How do two anchor coordinates determine the direction of a cable force?</p><div class="note"><b>Chapter outline</b><p>Lessons and exercises are in development.</p><p><b>Mechanics applications</b> · Forces, velocities, accelerations, and three-dimensional cable systems</p></div>
+<style>
+article h3{margin:32px 0 10px;padding:0;color:#006f69;font:bold 23px/1.3 Georgia}article p,article li{max-width:none;font-size:18px;line-height:1.65}article h4{font: bold 20px Georgia;margin:24px 0 0}article small{line-height:1.6}article math{font-size:1.09em}math[display=block]{display:block;text-align:center;overflow:auto;padding:12px 0}article details{padding:0 18px;margin:16px 0}article summary{font:bold 16px/1.5 Arial;padding:15px 0;color:var(--t)}article details div{padding:0}article .note p{margin:9px 0;font-size:17px}article figure{margin:22px 0;padding:15px;background:white;border:1px solid #d3dcd7;border-radius:10px}article svg{width:100%;display:block}article figcaption{font:15px/1.5 Arial;color:#465e6a}article .lab{background:#e3f0eb;border-radius:12px;padding:20px}article input{accent-color:#006f69;width:100%;padding:0}article output{font:bold 21px Georgia;color:#006f69}article .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}article table{width:100%;border-collapse:collapse}article td,article th{padding:8px;border-bottom:1px solid #bed0cb;text-align:left}article th{color:#006f69}article .warn{border-color:#c75b29;background:#fff0de}article .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:20px 0}article h1{font-size:clamp(35px,5vw,57px)}@media(max-width:520px){article p,article li{font-size:17px}article table{font-size:14px}article td,article th{padding:5px}article .grid{grid-template-columns:1fr}article .lab{padding:13px}article figure{padding:6px}}
+@media print{article details>*{display:block}article details::details-content{content-visibility:visible}nav,footer,.jump{display:none}article figure,.note{break-inside:avoid}}
+@media(max-width:520px){article math[display=block]{font-size:.92em}}
+</style>
+<article><small>Part II · Chapter 04</small><h1>Vectors and Their Representations</h1>
+<div class="jump"><a href="#s4-1">4.1 Describing a vector</a><a href="#s4-2">4.2 Combining vectors</a><a href="#s4-3">4.3 Direction</a><a href="#s4-4">4.4 Choosing a basis</a><a href="#practice">Practice ↓</a></div>
 ```
 
+A surveyor gives you the coordinates of the two ends of a straight, taut cable. A load cell reads **26 kN**. How much of that pull lifts the lower fitting? How much pulls it sideways?
+
+In Chapter 3 we found the direction of a cable in a plane. This time the upper anchor is offset in **two** horizontal directions. Take $x$ positive east, $y$ positive north, and $z$ positive upward. In meters, the lower fitting is at $A=(1,2,0)$ and the upper anchor is at $B=(4,-2,12)$.
+
+```{=html}
+<figure><svg viewBox="0 0 550 343" role="img" aria-label="Cable from A to B. The point directly below B is C, three meters east and four meters south of A. B is twelve meters above C.">
+<defs><marker id="pull4" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker></defs>
+<path d="M38 260L170 323 349 242 217 179Z" fill="#e2efe9" stroke="#a0bfb6"/>
+<path d="M100 265L160 292 240 256Z" fill="#b2dacf" stroke="#006f69" stroke-width="2"/>
+<path d="M100 265L240 256 240 52Z" fill="#c0dde5" opacity=".5"/>
+<path d="M100 265L240 256V52" stroke="#234b5a" fill="none" stroke-dasharray="6 4" stroke-width="2"/>
+<path d="M100 265L240 52" stroke="#15374c" stroke-width="4"/>
+<path d="M100 265L171 157" stroke="#b9481e" stroke-width="5" marker-end="url(#pull4)"/>
+<g fill="#15374c"><circle cx="100" cy="265" r="6"/><circle cx="240" cy="52" r="6"/><circle cx="240" cy="256" r="4"/></g>
+<g font-family="Arial" font-size="18" fill="#15374c"><text x="73" y="264">A</text><text x="253" y="49">B</text><text x="252" y="267">C</text><text x="263" y="153">12 m</text><text x="66" y="168" fill="#b9481e">26 kN</text><text x="14" y="310">3 m east</text><text x="218" y="307">4 m south</text><text x="372" y="210">C lies directly</text><text x="372" y="234">below B.</text></g>
+<path d="M100 302L130 279M224 288L200 274M364 227L265 253" stroke="#516775" fill="none"/>
+</svg><figcaption>Figure 4.1 The cable pulls the fitting at A toward B. The shaded triangle on the ground locates the horizontal projection AC. Distances are given by the coordinates, not by the perspective drawing.</figcaption></figure>
+```
+
+Before calculating, predict the signs. From A to B we move east, south, and up. The force components should therefore have signs $(+,-,+)$. We will use that prediction to check the answer.
 
 ## 4.1 Describing a vector {#s4-1}
 
 ### 4.1.1 Scalars and vectors {#s4-1-1}
 
+A car travels east at $15\,\mathrm{m/s}$, turns around, and travels west at the same speed. A speedometer gives identical readings on the two straight portions. A person tracking the car on a map needs to distinguish them.
+
+::: {.concept}
+A **scalar** is specified by a number and, when appropriate, a unit. A **vector** in ordinary physical space has a magnitude and, when nonzero, a direction. We use bold symbols such as $\mathbf v$ for vectors and write $v=\|\mathbf v\|$ for the magnitude.
+:::
+
+| Scalar | Related vector | What the direction tells us |
+|:--|:--|:--|
+| Speed | Velocity | Which way a particle moves |
+| Distance traveled | Displacement | Where the endpoint lies relative to the start |
+| Cable tension | Cable force on a fitting | Which way the cable pulls that fitting |
+
+Distance traveled can exceed the magnitude of displacement. A runner who completes a lap has covered a positive distance and has zero displacement. A zero vector has all components zero and no unique direction.
+
+::: {.mistake}
+**Using a sign to classify a quantity.** A temperature of $-5^\circ\mathrm{C}$ is a scalar. The number $-5\,\mathrm{m/s}$ could be the signed horizontal component of a velocity. The minus sign has a meaning only after we say what the number measures and what reference we chose.
+:::
+
 ### 4.1.2 Geometric and algebraic representations {#s4-1-2}
+
+Draw an arrow from a tail to a head. Its length, interpreted through a scale, gives the magnitude. Its orientation and arrowhead specify the direction. For example, at a scale of 1 cm per 2 kN, a 5 cm arrow represents a force of 10 kN.
+
+To record the same information algebraically, choose two mutually perpendicular unit arrows $\mathbf e_x$ and $\mathbf e_y$. In a plane we write
+
+$$
+\mathbf a=a_x\mathbf e_x+a_y\mathbf e_y.
+$$
+
+The pair $(a_x,a_y)$ lists the components in that order. Throughout this chapter a tuple representing a vector refers to the stated axes. A point such as $A=(1,2)$ specifies a location. An arrow with components $(1,2)$ describes a change that can start at many different locations.
+
+```{=html}
+<figure><svg viewBox="0 0 540 225" role="img" aria-label="A displacement arrow goes four meters right and three meters up. Three translated arrows show the same displacement.">
+<defs><marker id="vec4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<path d="M27 178H246M43 195V15" stroke="#16384c" stroke-width="2"/><path d="M43 178H203V58" fill="none" stroke="#b9481e" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g stroke="#006f69" stroke-width="4.5" marker-end="url(#vec4)"><path d="M43 178L203 58"/><path d="M295 143L455 23"/><path d="M320 178L480 58"/><path d="M345 213L505 93"/></g>
+<g font-size="18" fill="#14344a" font-family="Arial"><text x="107" y="203">4 m</text><text x="210" y="126">3 m</text><text x="93" y="102">5 m</text><text x="251" y="184">x</text><text x="25" y="22">y</text><text x="192" y="44">(4, 3)</text></g></svg>
+<figcaption>Figure 4.2 Left, a displacement and its signed components. Right, three arrows with the same length and direction. Translating a displacement arrow leaves the displacement unchanged.</figcaption></figure>
+```
+
+::: {.mechanics}
+**Where a force acts matters.** Push a door near its hinge and then near its handle with the same force perpendicular to the door. The turning effects differ. The force vector alone does not specify its point of application. Keep the line of action on the free-body diagram even when you copy arrows elsewhere to add them.
+:::
 
 ### 4.1.3 Magnitude and direction {#s4-1-3}
 
+In perpendicular Cartesian axes the Pythagorean theorem gives
+
+$$
+\|\mathbf a\|=\sqrt{a_x^2+a_y^2}.
+$$
+
+For a nonzero vector the direction angle from positive $x$ is $\theta=\operatorname{atan2}(a_y,a_x)$. Going in the opposite direction, from a magnitude $a$ and angle $\theta$ to components, gives
+
+$$
+a_x=a\cos\theta,\qquad a_y=a\sin\theta.
+$$
+
+For Figure 4.2, the displacement magnitude is 5 m and the direction is about $36.87^\circ$ above the positive horizontal axis. The arrow $(-4,3)\,\mathrm{m}$ has the same magnitude and a direction of $143.13^\circ$. Length alone cannot distinguish them.
+
 ### 4.1.4 Physical dimensions of vectors {#s4-1-4}
 
+The basis vectors describe directions and are dimensionless. Each component and the magnitude carry the dimensions of the physical vector. For example, every component of acceleration has dimensions of length divided by time squared.
+
+A proposed equation for displacement over a time interval $\Delta t$ is
+
+$$
+\Delta\mathbf r=\mathbf v_0\Delta t+
+\tfrac12\mathbf a(\Delta t)^2.
+$$
+
+The velocity term has units $(\mathrm{m/s})\mathrm{s}=\mathrm m$. The acceleration term has units $(\mathrm{m/s^2})\mathrm{s^2}=\mathrm m$. The dimensions agree. The formula applies when acceleration is constant during the interval.
+
+::: {.mistake}
+**Mixing units in a component list.** A displacement of 3 m east and 400 mm north has components $(3,0.4)\,\mathrm m$. Its length is about 3.03 m. Convert to a common unit before combining the numerical values.
+:::
 
 ## 4.2 Combining vectors {#s4-2}
 
 ### 4.2.1 Vector addition and subtraction {#s4-2-1}
 
+To add $\mathbf a$ and $\mathbf b$, place the tail of a copy of $\mathbf b$ at the head of $\mathbf a$. The arrow from the first tail to the final head is the sum. Algebraically, add corresponding components in the **same basis**.
+
+$$
+\mathbf a+\mathbf b=(a_x+b_x,\ a_y+b_y).
+$$
+
+Subtraction reverses the second arrow before adding it. The difference $\mathbf a-\mathbf b$ must satisfy $\mathbf b+(\mathbf a-\mathbf b)=\mathbf a$.
+
+::: {.geometry}
+Draw both arrows from a common tail. The diagonal of their parallelogram from that tail is $\mathbf a+\mathbf b$. The arrow **from the head of $\mathbf b$ to the head of $\mathbf a$** is $\mathbf a-\mathbf b$. Reversing the order reverses the difference.
+:::
+
+#### Worked example · A boat in a current
+
+Take east and north as positive. A boat moves due north at $4\,\mathrm{m/s}$ relative to the water. The water moves east at $3\,\mathrm{m/s}$ relative to the bank. The boat's velocity relative to the bank is
+
+$$
+\mathbf v_{B/G}=\mathbf v_{B/W}+\mathbf v_{W/G}.
+$$
+
+Here B, W, and G stand for boat, water, and ground. The components are $(0,4)+(3,0)=(3,4)$ in meters per second. A person on the bank sees a speed of $5\,\mathrm{m/s}$. Across a 40 m wide channel the boat takes 10 s and drifts 30 m downstream, assuming constant velocities.
+
+Now use the same geometry for two forces applied to a ring. Predict what happens to their sum as the angle between them approaches $180^\circ$.
+
+```{=html}
+<div class="lab" id="resultant">
+<b>Explore · Two pulls on a ring</b>
+<p>Force A is 4 kN to the right. Change the magnitude and direction of B. Switch to subtraction and watch where the orange arrow starts.</p>
+<svg viewBox="0 0 520 314" role="img" aria-label="Vector parallelogram with the selected sum or difference shown in orange.">
+<defs>
+<marker id="nav4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15374c"/></marker>
+<pattern id="grid4" width="31" height="31" x="12" y="16" patternUnits="userSpaceOnUse"><rect width="31" height="31" fill="#fffefa" stroke="#d7e7df"/></pattern></defs>
+<rect x="12" y="16" width="496" height="279" fill="url(#grid4)"/>
+<path d="M12 233H508M198 16V295" stroke="#99aaa9"/>
+<path id="para4" fill="#006f690a" stroke="#78938e" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M198 233H322" stroke="#15374c" stroke-width="5" marker-end="url(#nav4)"/>
+<path id="b4" stroke="#006f69" stroke-width="5" marker-end="url(#vec4)"/>
+<path id="r4" stroke="#b9481e" stroke-width="3.5" marker-end="url(#pull4)"/>
+<circle cx="198" cy="233" r="5" fill="#15374c"/>
+<g font-size="17" font-family="Arial"><text x="30" y="44" fill="#15374c">1 square = 1 kN</text><text x="246" y="258" fill="#15374c">A</text><text id="bl4" fill="#006f69">B</text><text x="26" y="285" fill="#ab401b" id="op4"></text></g>
+</svg>
+<div class="grid"><div><label for="mag4">B · <b id="mv4"></b></label><input type="range" min="0" max="5" step="0.5" value="3" id="mag4"></div>
+<div><label for="angle4">Angle from +x · <b id="av4"></b></label><input type="range" min="0" max="180" value="90" id="angle4"></div></div>
+<label style="display:block;margin:10px 0"><input type="checkbox" id="sub4" style="width:auto"> Show A − B</label>
+<output id="sum4" for="mag4 angle4 sub4"></output><p id="dir4"></p><button id="reset4">Reset</button></div>
+<script>
+(()=>{
+const g=id=>document.getElementById(id+'4'),n=x=>Number(x.toFixed(2));
+function draw(){
+const m=+g('mag').value,d=+g('angle').value,t=d*Math.PI/180,s=g('sub').checked?-1:1;
+const u=m*Math.cos(t),v=m*Math.sin(t),x=198+31*u,y=233-31*v,X=4+s*u,Y=s*v,r=Math.hypot(X,Y),zero=r<1e-9;
+g('para').setAttribute('d','M198 233H322L'+(x+124)+' '+y+'H'+x+'Z');
+g('b').setAttribute('d',m?'M198 233L'+x+' '+y:'');
+g('r').setAttribute('d',zero?'':s===1?'M198 233L'+(x+124)+' '+y:'M'+x+' '+y+'L322 233');
+g('bl').setAttribute('x',x-5);g('bl').setAttribute('y',y-10);g('bl').textContent=m?'B':'';
+g('op').textContent=zero?'Zero vector':s===1?'Orange: A + B':'Orange: A − B';
+g('mv').textContent=m+' kN';g('av').textContent=d+'°';
+g('sum').textContent='Components ('+n(X)+', '+n(Y)+') kN';
+g('dir').textContent='Magnitude '+n(r)+' kN · '+(zero?'Direction undefined':'Direction '+n(Math.atan2(Y,X)*180/Math.PI)+'° from +x');
+}
+for(const id of ['mag','angle','sub'])g(id).oninput=draw;
+g('reset').onclick=()=>{g('mag').value=3;g('angle').value=90;g('sub').checked=false;draw()};draw();
+})();
+</script>
+```
+
+At the initial setting the resultant is $(4,3)\,\mathrm{kN}$. Its magnitude is 5 kN. If B turns to point left, the magnitude drops to 1 kN. Set B to 4 kN in that direction to see complete cancellation. When arrows lie on the same line, parts of them overlap.
+
 ### 4.2.2 Scalar multiplication {#s4-2-2}
+
+Multiplying a vector by a real number $c$ multiplies every component by $c$. Its length changes by a factor of $|c|$.
+
+$$
+\|c\mathbf a\|=|c|\,\|\mathbf a\|.
+$$
+
+A positive factor preserves direction, a negative one reverses it, and zero gives the zero vector. For $\mathbf a=(4,3)\,\mathrm{kN}$, the vector $-\tfrac12\mathbf a=(-2,-1.5)\,\mathrm{kN}$ points in the opposite direction and has magnitude $2.5\,\mathrm{kN}$.
+
+A scalar can itself carry units. For a particle of mass $2\,\mathrm{kg}$ with acceleration $(3,-4)\,\mathrm{m/s^2}$ in an inertial frame, the net force is $m\mathbf a=(6,-8)\,\mathrm N$. Multiplication by mass changes the physical dimensions.
 
 ### 4.2.3 Position and displacement vectors {#s4-2-3}
 
+A position vector $\mathbf r_P$ runs from the chosen origin to point P. If the origin changes, so does the position vector. A displacement compares two positions.
+
+$$
+\Delta\mathbf r=\mathbf r_{\mathrm{final}}-\mathbf r_{\mathrm{initial}}.
+$$
+
+Suppose a sensor moves from $(2,1)$ to $(8,4)$ in meters. The displacement is $(6,3)\,\mathrm m$. Shift the origin to $(5,2)$ while keeping the axes parallel. The new positions are $(-3,-1)$ and $(3,2)$. Subtracting again gives $(6,3)\,\mathrm m$. The common shift cancels.
+
+::: {.mechanics}
+**A change in direction is a change in velocity.** A cart enters a bend at $(5,0)\,\mathrm{m/s}$ and leaves at $(0,5)\,\mathrm{m/s}$. Its speed is unchanged, yet $\Delta\mathbf v=(-5,5)\,\mathrm{m/s}$. If the turn takes 2 s, the average acceleration is $(-2.5,2.5)\,\mathrm{m/s^2}$. The acceleration at a particular instant can differ from this average.
+:::
+
 ### 4.2.4 Vectors connecting two points {#s4-2-4}
 
+For two fixed points we use the same subtraction even if nothing moves. The subscripts on $\mathbf r_{AB}$ say “start at A and end at B.”
+
+$$
+\mathbf r_{AB}=\mathbf r_B-\mathbf r_A.
+$$
+
+For the cable in Figure 4.1 the coordinate changes in meters are
+
+$$
+(4-1,\;-2-2,\;12-0)=(3,-4,12).
+$$
+
+The horizontal projection is $5\,\mathrm m$ long. The full length is $\sqrt{5^2+12^2}=13\,\mathrm m$. The vector $\mathbf r_{BA}$ has all three signs reversed. To check the order, add the proposed connecting vector to the starting position. You should recover the destination.
+
+::: {.mistake}
+**Using the anchor's position as the cable direction.** The vector $(4,-2,12)\,\mathrm m$ points to B from the origin. The fitting is at A. Using the anchor coordinates alone would give the wrong horizontal pull even though the height happens to be correct.
+:::
 
 ## 4.3 Specifying direction {#s4-3}
 
 ### 4.3.1 Unit vectors {#s4-3-1}
 
+A cable may carry a different tension tomorrow while its anchors remain in the same positions. We can calculate its direction once and reuse it for every tension.
+
+::: {.concept}
+A **unit vector** has magnitude one. For any nonzero vector $\mathbf a$, its unit direction is
+
+$$
+\widehat{\mathbf a}=\frac{\mathbf a}{\|\mathbf a\|}.
+$$
+
+This operation is called normalization. Dividing by a positive magnitude preserves direction. The units cancel, and the resulting vector is dimensionless.
+:::
+
+For the cable we obtain
+
+$$
+\mathbf e_{AB}=\frac{1}{13}(3,-4,12).
+$$
+
+A quick check gives $(9+16+144)/169=1$ for the squared magnitude. A common error is to divide by the squared length, 169, instead of the length, 13. The resulting components would fail both the unit check and the magnitude check.
+
+If A and B coincide, the connecting vector is zero. No unique cable direction can be inferred from those coordinates.
+
 ### 4.3.2 Cartesian components {#s4-3-2}
+
+Use an orthonormal basis, a set of mutually perpendicular unit vectors spanning the space. In three dimensions, the force is the sum of three vectors parallel to the axes.
+
+$$
+\mathbf F=F_x\mathbf e_x+F_y\mathbf e_y+F_z\mathbf e_z.
+$$
+
+The signed scalar $F_x$ and the vector $F_x\mathbf e_x$ carry different information. The first gives the signed amount along the chosen axis. The second includes the axis direction. You will also see $\mathbf i,\mathbf j,\mathbf k$ used for the three basis vectors.
+
+#### Resolving the opening question
+
+For a straight cable of negligible weight in static equilibrium, take the tension to be $T=26\,\mathrm{kN}$. The force exerted by the cable on fitting A points toward B.
+
+$$
+\mathbf F_A=T\mathbf e_{AB}
+=\frac{26}{13}(3,-4,12)\,\mathrm{kN}.
+$$
+
+Thus $\mathbf F_A=(6,-8,24)\,\mathrm{kN}$. The signs agree with the prediction. The force lifts the fitting with **24 kN upward**. Its horizontal part is $(6,-8,0)\,\mathrm{kN}$, a pull of **10 kN** directed about $53.13^\circ$ south of east. The two perpendicular parts recover the measured tension.
+
+$$
+\sqrt{10^2+24^2}=26.
+$$
+
+::: {.mechanics}
+**Which body are you isolating?** The same cable pulls on the upper anchor B with force $(-6,8,-24)\,\mathrm{kN}$ under the assumptions above. The two cable forces act on different fittings. Draw only the force on A when isolating A. The force paired with it by Newton's third law is the force that A exerts on the cable.
+:::
+
+#### Worked example · Balancing a ring
+
+A cable pulls a ring with $(6,-8,24)\,\mathrm{kN}$ while a vertical load applies $(0,0,-24)\,\mathrm{kN}$. The sum is $(6,-8,0)\,\mathrm{kN}$. Vertical forces balance, but the ring still has a horizontal resultant. One additional force of $(-6,8,0)\,\mathrm{kN}$ would bring the ring into equilibrium. For a particle, all three component sums must vanish.
 
 ### 4.3.3 Direction cosines {#s4-3-3}
 
+Let $\alpha,\beta,\gamma$ be the angles a nonzero vector makes with the positive $x,y,z$ axes, respectively. Each lies between $0^\circ$ and $180^\circ$. The cosines of these angles are the Cartesian components of the unit vector along the given direction.
+
+$$
+\cos\alpha=\frac{F_x}{F},\quad
+\cos\beta=\frac{F_y}{F},\quad
+\cos\gamma=\frac{F_z}{F},
+$$
+
+where $F=\|\mathbf F\|$. Squaring and adding gives
+
+$$
+\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1.
+$$
+
+For the cable at A the direction cosines are $3/13,-4/13,12/13$. Taking inverse cosines gives approximately $76.66^\circ$, $107.92^\circ$, and $22.62^\circ$. The angle with positive $y$ is obtuse because the anchor lies south of the fitting.
+
+::: {.geometry}
+**Two measurements can leave a choice.** Suppose you know only the first two direction cosines, $3/13$ and $-4/13$. The remaining one is either $12/13$ or $-12/13$. Reflecting the cable through the horizontal plane interchanges these possibilities. The statement “the anchor is above the fitting” selects the positive sign.
+:::
+
+The angle $\gamma$ is measured from the vertical. The elevation measured up from the horizontal plane is $90^\circ-\gamma\approx67.38^\circ$. Always name the reference for a three-dimensional angle.
 
 ## 4.4 Choosing a basis {#s4-4}
 
 ### 4.4.1 Two-dimensional and three-dimensional vectors {#s4-4-1}
 
+A two-dimensional calculation is appropriate when the relevant vectors lie in a common plane. The plane need not coincide with a coordinate plane. In the crane example of Chapter 3, the boom moved in a vertical plane. In the cable problem here, the vertical plane through A and B is oblique to both horizontal axes.
+
+Choose a horizontal unit vector from A toward C in Figure 4.1.
+
+$$
+\mathbf e_h=\tfrac35\mathbf e_x-\tfrac45\mathbf e_y.
+$$
+
+The cable force now has a simple description in the vertical plane spanned by $\mathbf e_h$ and $\mathbf e_z$.
+
+$$
+\mathbf F_A=(10\mathbf e_h+24\mathbf e_z)\,\mathrm{kN}.
+$$
+
+Substitute the formula for $\mathbf e_h$ and the original three components reappear. We reduced the number of components by aligning the axes with the geometry. Dropping the original $y$ component would have removed an 8 kN contribution.
+
+::: {.mistake}
+**Combining numbers from different bases.** The first entry of $(10,24)$ in the cable plane is directed southeast. The first entry of $(6,-8,24)$ in the original frame is directed east. Before adding forces from several cables, express them all in one common basis.
+:::
+
 ### 4.4.2 Change of orthonormal basis {#s4-4-2}
+
+Consider a fixed force in the plane. Rotate the coordinate axes counterclockwise by $\theta$ about the same origin. Use primes to denote the rotated axes. The new positive $x'$ axis makes angle $\theta$ with $x$. The $y'$ axis is a further quarter-turn counterclockwise.
+
+$$
+\mathbf e_{x'}=\cos\theta\,\mathbf e_x+\sin\theta\,\mathbf e_y,
+$$
+$$
+\mathbf e_{y'}=-\sin\theta\,\mathbf e_x+\cos\theta\,\mathbf e_y.
+$$
+
+How do we find the new components? Suppose the force has magnitude $F$ and makes angle $\phi$ with the original positive $x$ axis. Its angle from the new $x'$ axis is $\phi-\theta$. Expand $F\cos(\phi-\theta)$ and $F\sin(\phi-\theta)$ using the angle-difference identities. Recognizing $F_x=F\cos\phi$ and $F_y=F\sin\phi$ gives the two formulas below.
+
+::: {.concept}
+**Fixed vector, rotating axes.** For a counterclockwise rotation of the axes through $\theta$,
+
+$$
+F_{x'}=F_x\cos\theta+F_y\sin\theta,
+$$
+$$
+F_{y'}=-F_x\sin\theta+F_y\cos\theta.
+$$
+
+To convert back, replace $\theta$ by $-\theta$ and interchange the primed and unprimed roles. The magnitude is unchanged because both bases are orthonormal.
+:::
+
+Try this with the force $(4,3)\,\mathrm{kN}$. When the $x'$ axis points along the force, the entire 5 kN should appear in the first component. What do you expect after another quarter-turn?
+
+```{=html}
+<div class="lab" id="basis">
+<b>Explore · One force, two coordinate systems</b>
+<p>The orange force stays fixed. The dashed lines indicate its perpendicular projections onto the rotating axes.</p>
+<svg viewBox="0 0 420 340" role="img" aria-label="Fixed four by three kilonewton force resolved onto orthogonal axes that rotate together.">
+<circle cx="210" cy="170" r="115" fill="#ffffffa0" stroke="#b7d2c9" stroke-dasharray="3 4"/>
+<path d="M19 170H399M210 20V320" stroke="#91aaa7" stroke-width="1.5"/>
+<g fill="#465e6a" font-size="17" font-family="Georgia"><text x="401" y="176">x</text><text x="218" y="20">y</text></g>
+<g id="axes4"><path d="M80 170H345M210 300V35" stroke="#006f69" stroke-width="2" marker-end="url(#vec4)" fill="none"/></g>
+<path id="proj4" fill="none" stroke="#576c80" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path id="part4" fill="none" stroke="#006f69" stroke-width="5"/>
+<path d="M210 170L302 101" stroke="#b9481e" stroke-width="4.5" marker-end="url(#pull4)"/>
+<circle cx="210" cy="170" r="4" fill="#15374c"/>
+<g fill="#00655f" font-family="Georgia" text-anchor="middle" font-size="20"><text id="xp4">x′</text><text id="yp4">y′</text></g>
+<text x="258" y="110" fill="#a74519" font-family="Georgia" font-size="18">F</text></svg>
+<label for="theta4">Rotation of axes · <b id="tv4"></b></label><input type="range" id="theta4" min="0" max="360" step="0.01" value="25">
+<output id="pair4" for="theta4"></output><p id="norm4"></p>
+<div style="display:flex;flex-wrap:wrap;gap:7px"><button id="align4">Align x′ with F</button><button id="quarter4">Turn 90°</button><button id="zero4">Original axes</button></div></div>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'4'),slider=g('theta'),n=x=>Number(x.toFixed(2));
+function draw(){
+let d=+slider.value,t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t),u=4*c+3*s,v=-4*s+3*c;
+const p=(x,y)=>(210+23*x)+' '+(170-23*y),a=p(u*c,u*s),b=p(-v*s,v*c);
+g('axes').setAttribute('transform','rotate('+(-d)+' 210 170)');
+g('proj').setAttribute('d','M'+a+'L302 101L'+b);
+g('part').setAttribute('d','M'+a+'L210 170L'+b);
+for(let [id,x,y] of [['xp',c,s],['yp',-s,c]]){g(id).setAttribute('x',210+152*x);g(id).setAttribute('y',176-152*y)}
+g('tv').textContent=d+'°';g('pair').textContent='(Fₓ′, Fᵧ′) ≈ ('+n(u)+', '+n(v)+') kN';
+g('norm').textContent='Original components (4, 3) kN · Magnitude '+n(Math.hypot(u,v))+' kN';
+}
+slider.oninput=draw;g('align').onclick=()=>{slider.value=36.87;draw()};g('quarter').onclick=()=>{slider.value=(+slider.value+90)%360;draw()};g('zero').onclick=()=>{slider.value=0;draw()};draw();
+})();
+</script>
+```
+
+At $\theta=90^\circ$ the new positive $x'$ axis points up and the new positive $y'$ axis points left. The components must be $(3,-4)\,\mathrm{kN}$. This check also catches the common error of rotating the force counterclockwise while holding the axes fixed. That different operation would give $(-3,4)\,\mathrm{kN}$ in the original basis.
+
+#### Worked example · Weight on an incline
+
+A block weighs 600 N. The incline rises to the right at $30^\circ$ above horizontal. Take $x'$ uphill and $y'$ perpendicular to the surface pointing outward. Weight has original components $(0,-600)\,\mathrm N$. Apply the change of basis.
+
+$$
+W_{x'}=-600\sin30^\circ=-300\,\mathrm N,
+$$
+$$
+W_{y'}=-600\cos30^\circ\approx-520\,\mathrm N.
+$$
+
+Both signs have physical meaning. Gravity pulls downhill and into the surface. If we flatten the incline, the downhill component vanishes and the inward component approaches the full weight.
+
+::: {.mechanics}
+**Choosing convenient axes.** In statics, axes along and normal to a surface simplify contact forces. In dynamics, axes tangent and normal to a trajectory help separate changes in speed from changes in direction. In mechanics of solids, resolving a force along and across a member helps distinguish axial and transverse loading.
+:::
+
+## Check your readiness {#practice}
+
+State the directions of your axes and keep the units on each vector. Before opening a solution, check the signs and estimate the magnitude.
+
+
+::: {.test-yourself}
+#### 1 · A round trip
+
+A student walks 60 m east and then 80 m north in a total of 100 s. Find the distance traveled, displacement, average speed, and average velocity.
+
+<details>
+<summary>Show solution</summary>
+
+Take east and north as positive. Distance is 140 m. Displacement is $(60,80)\,\mathrm m$, of magnitude 100 m. Average speed is $1.4\,\mathrm{m/s}$. Average velocity is $(0.6,0.8)\,\mathrm{m/s}$, of magnitude $1.0\,\mathrm{m/s}$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 2 · Direction from components
+
+A force has components $(-5,12)\,\mathrm{kN}$. Determine its magnitude and direction measured counterclockwise from positive $x$.
+
+<details>
+<summary>Show solution</summary>
+
+The magnitude is $\sqrt{25+144}=13\,\mathrm{kN}$. The force points into quadrant II. The angle is $180^\circ-\arctan(12/5)\approx112.62^\circ$.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 3 · A balancing force
+
+Two forces $(6,-2)$ and $(-1,7)$ in newtons act at a joint. Find the third force needed for equilibrium and its magnitude.
+
+<details>
+<summary>Show solution</summary>
+
+The sum of the first two is $(5,5)\,\mathrm N$. The balancing force is $(-5,-5)\,\mathrm N$, with magnitude $5\sqrt{2}\,\mathrm N$. All three forces sum to zero.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 4 · Relative velocity
+
+Two aircraft have ground velocities $(180,40)$ and $(150,-20)$ in meters per second, in the same east–north axes. What velocity does the first aircraft have relative to the second?
+
+<details>
+<summary>Show solution</summary>
+
+Subtract the observer's velocity. The result is $(30,60)\,\mathrm{m/s}$ with magnitude $30\sqrt{5}\approx67.1\,\mathrm{m/s}$. Adding the second aircraft's ground velocity recovers the first.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 5 · Finding a point on a member
+
+A member runs from $P=(1,-2,3)$ to $Q=(7,4,0)$ in meters. Find the point one third of the way from P to Q.
+
+<details>
+<summary>Show solution</summary>
+
+The connecting vector is $(6,6,-3)\,\mathrm m$. One third of it is $(2,2,-1)\,\mathrm m$. Add this increment to the starting position to obtain $(3,0,2)$ in meters.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 6 · A unit direction
+
+A line follows the direction $(2,-1,2)$. Find both unit vectors parallel to the line. Which one points downward if $z$ is positive upward?
+
+<details>
+<summary>Show solution</summary>
+
+The length of the given triple is 3. The two unit vectors are $\pm(2,-1,2)/3$. The downward one is $(-2,1,-2)/3$, with negative third component.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 7 · A cable force in space
+
+A cable connects $P=(2,1,6)$ to $Q=(-1,5,-6)$ in meters. Its tension is 39 kN. Find the force on P and the magnitude of its horizontal projection.
+
+<details>
+<summary>Show solution</summary>
+
+The change from P to Q is $(-3,4,-12)\,\mathrm m$ with length 13 m. Multiplying its unit vector by 39 kN gives $(-9,12,-36)\,\mathrm{kN}$. The horizontal magnitude is $\sqrt{81+144}=15\,\mathrm{kN}$. The downward sign agrees with Q lying below P.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · Are these direction cosines possible?
+
+Can $(0.6,0.8,0.2)$ be the direction cosines of a nonzero vector? If the first two values are correct, determine the third.
+
+<details>
+<summary>Show solution</summary>
+
+The squares sum to $0.36+0.64+0.04=1.04$, so the proposed triple is impossible. The first two squares already sum to one, forcing the third component to be zero. The vector lies in the horizontal plane.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 9 · A rotated frame
+
+A displacement is $(8,6)\,\mathrm m$. Rotate the axes counterclockwise by $90^\circ$ without moving the displacement arrow. Find its new components and check the length.
+
+<details>
+<summary>Show solution</summary>
+
+The new axes point along positive $y$ and negative $x$, respectively. The pair becomes $(6,-8)\,\mathrm m$. Its magnitude is 10 m in either basis.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 10 · A force along a ramp
+
+A horizontal force of 200 N acts to the right on a block on a ramp that rises to the right at $30^\circ$. Find its components along the uphill and outward normal directions.
+
+<details>
+<summary>Show solution</summary>
+
+The uphill component is $200\cos30^\circ\approx173.2\,\mathrm N$. The outward normal component is $-200\sin30^\circ=-100\,\mathrm N$. The negative sign means the horizontal push presses the block into the ramp.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 11 · Two cables and a suspended load
+
+A ring at the origin supports a downward force of 24 kN. Two straight cables run to $A=(-3,0,4)$ and $B=(3,0,4)$ in meters. Find each tension for equilibrium. Assume positive $z$ points upward.
+
+<details>
+<summary>Show solution</summary>
+
+The two directions are $(-3,0,4)/5$ and $(3,0,4)/5$. Horizontal equilibrium requires equal tensions $T$. Vertical equilibrium gives $2(4/5)T=24\,\mathrm{kN}$, so each tension is 15 kN. The horizontal components are $-9$ and $+9$ kN and the vertical components are 12 kN each.
+
+</details>
+
+:::
+
+**Before you combine vectors**, name the object, identify the direction of each arrow, and express all components in the same basis and units. Check that a change of orthonormal basis preserves the magnitude. Chapter 5 develops a direct way to find how much of a vector lies along any chosen line.
+
 
 
 
