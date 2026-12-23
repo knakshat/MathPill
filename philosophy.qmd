@@ -1,0 +1,44 @@
+---
+pagetitle: "The philosophy behind MathPill · MathPill"
+format:
+  html:
+    theme: none
+    minimal: true
+    css: [reader.css, guides.css]
+---
+
+```{=html}
+<nav><a href="index.html"><strong><svg viewBox="0 0 44 40"><path d="M3 34L21 4 40 34Z M12 19H31L21 34Z" stroke="#006f69" stroke-width="3" fill="none"/><circle cx="21" cy="5" r="5" fill="#d55727"/></svg>MathPill</strong></a><div class="links"><a href="philosophy.html" aria-current="page">Philosophy</a><a href="contents.html">Contents</a><a href="readiness.html">Readiness map</a><a href="index.html#courses">Course guides</a></div></nav>
+<main>
+<div class="prose"><small>Mathematics Before Mechanics</small>
+<h1>Thinking mathematically about <em>mechanics</em></h1>
+<p class="intro">You know how to take a derivative. A cart rolls down a track, and you know its speed at each position. What should you differentiate to find its acceleration?</p>
+<p>That moment of choice is why MathPill exists. A mathematics course may ask you to apply the chain rule. A mechanics problem asks you to recognize that velocity depends on position, which in turn depends on time. Where velocity is a differentiable function of position, the chain rule gives</p>
+<div class="formula">a = dv/dt = (dv/dx)(dx/dt) = v dv/dx.</div>
+<p>The factor <em>v</em> has a physical meaning. It tells you how quickly the cart moves through the positions at which velocity changes. The units tell the same story. A change in velocity per meter, multiplied by meters per second, gives acceleration.</p>
+<h2>Why MathPill?</h2>
+<p>Each section is a short review of one mathematical idea you can use in engineering. You can follow a sequence before a semester or return to a single topic while working on a problem. The aim is to help you choose a mathematical operation, carry it out, and explain what the result says about the physical system.</p>
+<h2>How to use a lesson</h2>
+<h3>1. Begin with a physical question</h3>
+<p>Sketch the system. Draw the axes and identify the unknown. If you are turning a wrench, does moving your hand toward the bolt increase or decrease the moment? Make a prediction before writing an equation.</p>
+<h3>2. Look for the geometry</h3>
+<p>Draw the line of action and the perpendicular distance to the pivot. This makes it easier to see why a force along the handle produces zero moment. Use the blue concept boxes for definitions and the green boxes to connect them to a sketch.</p>
+<h3>3. Explain a formula in words</h3>
+<p>State what each factor measures, what stays fixed, and when the relationship applies. Then use an orange mechanics example to see how a familiar operation answers a new engineering question.</p>
+<h3>4. Change one thing at a time</h3>
+<p>Try the <a href="ch05.html#wrench">wrench experiment</a>. Hold the radius fixed and compare 30° with 150°. The perpendicular force components agree even though the components along the handle point in opposite directions. Explain why the moments agree.</p>
+<h3>5. Learn from an incorrect result</h3>
+<p>Compare your prediction with the result. If they differ, find the first step at which the reasoning changed. Did you reverse a vector, use the wrong angle, or mix units? The red boxes highlight mistakes worth watching for.</p>
+<h3>6. Work independently</h3>
+<p>Try a purple exercise before opening the solution. Use a calculator, code, or AI to check your work. Then close the tool and explain the result. Can you catch a wrong sign, distinguish a plausible magnitude from an impossible one, or construct a simpler case with a known answer?</p></div>
+<h2>One operation, three applications</h2>
+<p>The dot product measures alignment. The choice of the second vector determines which physical question you answer.</p>
+<div class="trio">
+<section><span>ENGR 2301</span><h3>Statics</h3><div class="formula">Fₙ = F · n</div><p>How much force acts along a brace? Use a unit vector n along its axis. Reversing n changes the sign of the component.</p><a href="ch05.html#s5-1-3">Resolve a force →</a></section>
+<section><span>MECE 3336</span><h3>Dynamics</h3><div class="formula">P = F · v</div><p>How quickly does a force transfer energy? Use the velocity v of the point of application. A force perpendicular to v delivers zero power.</p><a href="ch05.html#s5-1-1">Examine power →</a></section>
+<section><span>CIVE 2332</span><h3>Mechanics of Solids</h3><div class="formula">σₙ = t · n</div><p>How much traction acts across a cut? Project the traction t onto the unit normal n to find normal stress.</p><a href="ch05.html#s5-1-4">Separate traction →</a></section>
+</div><h2>Choose a way to study</h2>
+<p><b>Prepare</b> before class using your course guide. <b>Revisit</b> a specific section when a calculation stalls. <b>Reinforce</b> what you learned by solving a fresh problem before an exam. The <a href="readiness.html">readiness map</a> compares the topics across courses.</p><div class="routes"><a href="statics.html">ENGR 2301 · Statics</a><a href="dynamics.html">MECE 3336 · Dynamics</a><a href="solids.html">CIVE 2332 · Mechanics of Solids</a></div>
+</main>
+<footer><span>Kalyana B. Nakshatrala · University of Houston</span><a href="index.html">MathPill home →</a></footer>
+```

@@ -4,6 +4,11 @@ project:
   render:
     - index.qmd
     - contents.qmd
+    - philosophy.qmd
+    - readiness.qmd
+    - statics.qmd
+    - dynamics.qmd
+    - solids.qmd
     - ch*.qmd
 
 filters:
