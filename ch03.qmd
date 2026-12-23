@@ -468,7 +468,7 @@ path('arc3',u?'M'+a+' 129A220 220 0 0 0 '+pt:'');path('chord3',u?'M'+a+' 129L'+p
 el('end3').setAttribute('cx',x);el('end3').setAttribute('cy',y);el('lbl3').setAttribute('x',x+9);el('lbl3').setAttribute('y',y-3);
 el('deg3').textContent=slider.value+'°  (rotation '+(slider.value-30)+'°)';
 el('dist3').textContent='Arc '+s.toFixed(3)+' m  ·  Chord '+c.toFixed(3)+' m';
-el('other3').textContent='Loss of reach '+((a-x)/22).toFixed(3)+' m  ·  Rise '+((129-y)/22).toFixed(3)+' m  ·  Arc minus chord '+((s-c)*1000).toFixed(2)+' mm';
+el('other3').textContent='Loss of reach '+Math.max(0,(a-x)/22).toFixed(3)+' m  ·  Rise '+((129-y)/22).toFixed(3)+' m  ·  Arc minus chord '+((s-c)*1000).toFixed(2)+' mm';
 }
 slider.oninput=update;el('home3').onclick=()=>{slider.value=60;update()};update();
 })();

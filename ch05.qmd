@@ -30,7 +30,7 @@ A wrench extends 0.30 m to the right of a bolt. You pull on its end with a force
 
 ```{=html}
 <figure><svg viewBox="0 0 540 252" role="img" aria-label="Wrench from O to A with a force at 60 degrees above the handle, resolved into a horizontal component of 25 newtons and vertical component of 43.3 newtons.">
-<defs><marker id="f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker><marker id="v5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker></defs>
+<defs><marker id="f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b9481e"/></marker><marker id="v5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f69"/></marker><marker id="nav5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15374c"/></marker></defs>
 <g stroke="#18394e" stroke-width="2" fill="#c1dfd9"><rect x="64" y="169" width="260" height="22" rx="10"/><circle cx="64" cy="180" r="28"/><path d="M48 180L56 166H72L80 180L72 194H56Z" fill="white"/><path d="M64 213V236M312 202V236M64 228H312" fill="none"/></g>
 <path d="M312 32.78H397V180" stroke="#78928b" stroke-dasharray="5 4" fill="none"/>
 <g fill="none" stroke="#006f69" stroke-width="3" marker-end="url(#v5)"><path d="M312 180H397"/><path d="M312 180V32.78"/></g>
@@ -668,8 +668,9 @@ The upward force component is $50\sin150^\circ=25\,\mathrm N$. The moment is $+7
 
 :::
 
+::: {.note}
 **Choosing the product.** To measure how much lies along a direction, take a dot product with a unit vector. To measure a turning effect, cross the position vector with the force. To isolate the turning effect about one axis, project that moment onto the axis. In Chapter 6 we will organize several component equations into a matrix and ask when they determine a unique solution.
-
+:::
 
 
 
