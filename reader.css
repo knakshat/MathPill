@@ -67,3 +67,10 @@ mtd[columnalign=center]{text-align:-webkit-center!important}
   .mp-box details::details-content {content-visibility:visible}
   .mp-box summary::after {display:none}
 }
+
+/* Top menu, the same on every page. */
+nav{flex-wrap:wrap}
+nav .links{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;font-size:15px}
+nav [aria-current]{color:#a6421d}
+@media(max-width:760px){nav .links{gap:9px 16px;font-size:14px}}
+@media print{nav .links{display:none}}

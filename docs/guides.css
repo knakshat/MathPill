@@ -1,7 +1,4 @@
-nav .links,.filters,.routes{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
-nav .links{font-size:15px}
-nav{flex-wrap:wrap}
-nav [aria-current]{color:#a6421d}
+.filters,.routes{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
 main h1{max-width:910px}
 main h2{font:normal 34px/1.18 Georgia;letter-spacing:-.03em;margin:42px 0 15px}
 main h3{font:normal 23px/1.25 Georgia;margin:0 0 10px}
@@ -55,7 +52,7 @@ caption{text-align:left;padding-bottom:12px;color:#455d6b}
 .prose h3{margin-top:26px}
 :focus-visible{outline:3px solid #b24a20;outline-offset:3px}
 @media(max-width:760px){
-.trio{grid-template-columns:1fr}nav .links{gap:9px 16px;font-size:14px}
+.trio{grid-template-columns:1fr}
 main h2{font-size:28px}.intro{font-size:20px}td,th{font-size:14px;padding:10px 5px}
 .review td,.review th{display:block;border:0;padding:3px 0}.review tr{display:block;padding:14px 0;border-bottom:1px solid #ccd6d0}.review thead{display:none}
 .review th{font-size:17px}.review td{font-size:16px}
