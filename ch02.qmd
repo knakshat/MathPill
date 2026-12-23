@@ -265,7 +265,7 @@ $$
 
 The pairs $(9,9)$ and $(12,6)$ both satisfy this equation when the forces are in kilonewtons. How can we distinguish them?
 
-Imagine the platform turning about A. The force at A has no lever arm about A. The downward load tends to turn the platform clockwise. The upward force at B tends to turn it counterclockwise. For these tendencies to balance, the force multiplied by its perpendicular distance from A must be the same for each.
+Imagine the platform turning about A. The force at A acts at the turning point, so it has no tendency to turn the platform. The downward load tends to turn the platform clockwise. The upward force at B tends to turn it counterclockwise. For these tendencies to balance, the force multiplied by its perpendicular distance from A must be the same for each. This product measures the turning effect of the force and is called its **moment** about A. The perpendicular distance is called the **lever arm**.
 
 $$
 (6\,\mathrm{m})R_B=(2\,\mathrm{m})(18\,\mathrm{kN}).
@@ -274,7 +274,7 @@ $$
 We have chosen the point A to eliminate one unknown from the second equation. It gives $R_B=6\,\mathrm{kN}$. Substitution into vertical force balance gives $R_A=12\,\mathrm{kN}$. The nearer rod carries twice the force.
 
 ::: {.mechanics}
-**Independent check.** Take moments about B instead. The force at A gives $(12)(6)=72\,\mathrm{kN\,m}$. The downward load gives $(18)(4)=72\,\mathrm{kN\,m}$ in the opposite sense.
+**Independent check.** Balance the moments about B instead, as if the platform could turn about that point. The force at A gives $(12)(6)=72\,\mathrm{kN\,m}$. The downward load gives $(18)(4)=72\,\mathrm{kN\,m}$ in the opposite sense.
 :::
 
 

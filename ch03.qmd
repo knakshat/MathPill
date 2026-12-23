@@ -377,7 +377,7 @@ $$
 =\frac{\sigma}{2}(1+\cos 2\theta).
 $$
 
-For $\sigma=80\,\mathrm{MPa}$ and $\theta=60^\circ$, the normal stress is $20\,\mathrm{MPa}$. At $45^\circ$ it is $40\,\mathrm{MPa}$. This double-angle dependence helps explain why a physical rotation through $\theta$ corresponds to an angular change of magnitude $2\theta$ on Mohr's circle.
+For $\sigma=80\,\mathrm{MPa}$ and $\theta=60^\circ$, the normal stress is $20\,\mathrm{MPa}$. At $45^\circ$ it is $40\,\mathrm{MPa}$. The formula repeats after every half turn of the cut, which is why $2\theta$ appears. In Mechanics of Solids you will draw this relationship as a circle, called Mohr's circle, on which angles are doubled.
 :::
 
 ### 3.4.2 Small-angle approximations {#s3-4-2}

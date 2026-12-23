@@ -91,7 +91,7 @@ The pair $(a_x,a_y)$ lists the components in that order. Throughout this chapter
 ```
 
 ::: {.mechanics}
-**Where a force acts matters.** Push a door near its hinge and then near its handle with the same force perpendicular to the door. The turning effects differ. The force vector alone does not specify its point of application. Keep the line of action on the free-body diagram even when you copy arrows elsewhere to add them.
+**Where a force acts matters.** Push a door near its hinge and then near its handle with the same force perpendicular to the door. The turning effects differ. The force vector alone does not specify its point of application. The line through that point along the force is its **line of action**. In Statics you will draw a **free-body diagram**, a sketch of one object by itself with every force that acts on it. Keep each force on its line of action in that sketch, even when you copy the arrows elsewhere to add them.
 :::
 
 ### 4.1.3 Magnitude and direction {#s4-1-3}
@@ -209,7 +209,7 @@ $$
 
 A positive factor preserves direction, a negative one reverses it, and zero gives the zero vector. For $\mathbf a=(4,3)\,\mathrm{kN}$, the vector $-\tfrac12\mathbf a=(-2,-1.5)\,\mathrm{kN}$ points in the opposite direction and has magnitude $2.5\,\mathrm{kN}$.
 
-A scalar can itself carry units. For a particle of mass $2\,\mathrm{kg}$ with acceleration $(3,-4)\,\mathrm{m/s^2}$ in an inertial frame, the net force is $m\mathbf a=(6,-8)\,\mathrm N$. Multiplication by mass changes the physical dimensions.
+A scalar can itself carry units. For a particle of mass $2\,\mathrm{kg}$ with acceleration $(3,-4)\,\mathrm{m/s^2}$ the net force, the sum of all the forces on it, is $m\mathbf a=(6,-8)\,\mathrm N$. Multiplication by mass changes the physical dimensions. This rule is Newton's second law. It holds when the acceleration is measured by an observer who is not accelerating, called an **inertial frame**. For most problems, someone standing on the ground is close enough.
 
 ### 4.2.3 Position and displacement vectors {#s4-2-3}
 

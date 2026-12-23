@@ -232,7 +232,7 @@ Could dimensional reasoning alone supply the factor $1/2$? Any pure number would
 
 
 ::: {.mistake}
-**Assuming matching dimensions prove an equation.** Work and moment of a force both have dimensions of force times length. Work depends on the force component along a displacement. A moment depends on a perpendicular lever arm. Matching dimensions alone cannot tell you which quantity you calculated.
+**Assuming matching dimensions prove an equation.** Work and moment of a force both have dimensions of force times length. Work measures the energy a force transfers as something moves, so it depends on the part of the force along the motion. A moment measures the turning effect of a force, as when you push on a wrench. It depends on the perpendicular distance from the turning point to the line along which the force acts. Matching dimensions alone cannot tell you which quantity you calculated.
 :::
 
 
