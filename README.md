@@ -15,7 +15,7 @@ MathPill is by Kalyana B. Nakshatrala. It is dedicated to the students of mechan
 | Have a course coming up | The guide for [Statics](https://knakshat.github.io/MathPill/statics.html), [Dynamics](https://knakshat.github.io/MathPill/dynamics.html), or [Mechanics of Solids](https://knakshat.github.io/MathPill/solids.html) |
 | Need one topic | The searchable [contents](https://knakshat.github.io/MathPill/contents.html) |
 | Are not sure what you have forgotten | [What to review](https://knakshat.github.io/MathPill/readiness.html) |
-| Want to know why MathPill exists | The [philosophy](https://knakshat.github.io/MathPill/philosophy.html) |
+| Wonder why the math comes first | [Why math first?](https://knakshat.github.io/MathPill/philosophy.html) |
 
 ## Chapters
 
@@ -75,9 +75,9 @@ The pages are written to `docs`. Open `docs/index.html` in a browser to view the
 | `contents.qmd` | The searchable contents |
 | `statics.qmd`, `dynamics.qmd`, `solids.qmd` | The course guides for ENGR 2301, MECE 3336, and CIVE 2332 |
 | `readiness.qmd` | What to review |
-| `philosophy.qmd` | The philosophy page |
+| `philosophy.qmd` | Why math first? |
 | `reader.css` | The styles for the chapters, the teaching boxes, and the top menu |
-| `guides.css` | Extra styles for the course guides, What to review, and the philosophy page |
+| `guides.css` | Extra styles for the course guides, What to review, and Why math first? |
 | `mathpill-boxes.lua` | The labels on the teaching boxes |
 | `authoring.md` | How to write a chapter, with examples to copy |
 
