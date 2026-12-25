@@ -214,7 +214,7 @@ $$
 W=mg=(12.0)(9.81)\,\mathrm{N}\approx118\,\mathrm{N}.
 $$
 
-A spring scale senses a force. Move the box to a place with a smaller gravitational acceleration and the scale reading decreases, even though the box contains the same mass. In US customary calculations, distinguish the pound-force ($\mathrm{lbf}$) from the pound-mass ($\mathrm{lbm}$). The slug is the mass that accelerates at $1\,\mathrm{ft/s^2}$ under a net force of $1\,\mathrm{lbf}$.
+A spring scale senses a force. Move the box to a place with a smaller gravitational acceleration and the scale reading decreases, even though the box contains the same mass. US units treat mass and weight in a different way. [Section 1.3.4](#s1-3-4) explains how.
 
 ### 1.3.2 Dimensional homogeneity {#s1-3-2}
 
@@ -338,6 +338,99 @@ $$
 $$
 
 The numerical value increases. Each cubic meter contains a million cubic centimeters, while each kilogram contains only a thousand grams.
+
+### 1.3.4 The foot-pound-second (FPS) system {#s1-3-4}
+
+Many drawings and data sheets in the United States give lengths in feet and loads in pounds. These units belong to the **foot-pound-second system**, or **FPS**, named after its units of length, force, and time. You will also hear them called US customary units. The other chapters use SI units. The mathematics is the same in both systems.
+
+::: {.concept}
+**The two systems start from different places.** SI starts from **mass**, in kilograms. Force follows from $F=ma$, which says that force is mass times acceleration, so $1\,\mathrm{N}=1\,\mathrm{kg\,m/s^2}$. FPS starts from **force**, in pounds. Mass follows from $m=F/a$. Its unit is the **slug**, and $1\,\mathrm{slug}=1\,\mathrm{lbf\,s^2/ft}$.
+:::
+
+| Quantity | FPS unit | The same amount in SI |
+|:------|:---------|:---------|
+| Length | foot, ft | 0.3048 m |
+| | inch, in, where 12 in = 1 ft | 25.4 mm |
+| Force | pound, lbf | 4.448 N |
+| | kip, where 1 kip = 1000 lbf | 4.448 kN |
+| Mass | slug | 14.59 kg |
+| Stress | psi, which is lbf/in² | 6.895 kPa |
+| | ksi, which is kip/in² | 6.895 MPa |
+| Time | second, s | 1 s |
+
+Many books write lb for the pound of force. We write lbf, so that the f reminds you of force. If a medium apple weighs about $1\,\mathrm{N}$, then a pound is about four and a half apples.
+
+#### Worked example · From weight to mass
+
+A crate weighs $161\,\mathrm{lbf}$. What is its mass? Near the ground, $g\approx32.2\,\mathrm{ft/s^2}$, which is $9.81\,\mathrm{m/s^2}$ written in feet. Rearrange $W=mg$.
+
+$$
+m=\frac{W}{g}=\frac{161\,\mathrm{lbf}}{32.2\,\mathrm{ft/s^2}}=5.00\,\mathrm{slug}
+$$
+
+How large a total force gives the crate an acceleration of $4\,\mathrm{ft/s^2}$?
+
+$$
+F=ma=(5.00)(4)=20.0\,\mathrm{lbf}
+$$
+
+In SI you usually know the mass and multiply by $g$ to find the weight. In FPS you usually know the weight and divide by $g$ to find the mass.
+
+::: {.mistake}
+**Using the weight as the mass.** Put $161$ in place of $m$ and the force becomes $161(4)=644\,\mathrm{lbf}$. That is $32.2$ times too large. Before you use $F=ma$ in FPS, divide the weight by $32.2$.
+:::
+
+```{=html}
+<div class="lab" id="twosystems">
+<b>Explore · Weigh it on the Moon</b>
+<p>Set the mass so that the crate weighs 161 lbf on Earth. Then predict which numbers will change on the Moon, and press the button.</p>
+<div class="grid"><div>
+<label for="mfps">Mass <b id="mvfps"></b></label><input type="range" id="mfps" min="1" max="10" step="0.5" value="2">
+<div class="placefps" role="group" aria-label="Where is the crate?"><button type="button" data-g="earth" aria-pressed="true">Earth</button><button type="button" data-g="moon" aria-pressed="false">Moon</button></div>
+<p id="gfps"></p></div>
+<div><svg viewBox="0 28 260 162" role="img" aria-label="A crate with an arrow pointing down. The arrow shows the weight, and the size of the crate shows the mass."><path d="M10 92H250" stroke="#a3bfb8" stroke-width="2"/><rect id="boxfps" fill="#87c6b8" stroke="#006f69" stroke-width="2"/><path id="armfps" stroke="#b9481e" stroke-width="4" fill="none"/><path id="tipfps" fill="#b9481e"/><text id="wtfps" x="148" y="122" font-family="Arial" font-size="16" fill="#a03c15">Weight</text></svg></div></div>
+<div class="unitsfps"><span></span><b>FPS</b><b>SI</b><b>Mass</b><span id="mafps"></span><span id="mbfps"></span><b>Weight</b><span id="wafps"></span><span id="wbfps"></span></div>
+<output id="sayfps" for="mfps" aria-live="polite"></output></div>
+<style>
+.placefps{display:flex;gap:9px;margin:14px 0 8px}.placefps button{background:#fffefa;color:#006f69;border:1px solid #97b6b0;border-radius:6px;padding:10px 18px;font:bold 15px Arial;cursor:pointer}.placefps button[aria-pressed=true]{background:#006f69;color:white}
+.unitsfps{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 16px;background:#fffefa;border-radius:8px;padding:14px 16px;margin:14px 0;font:16px/1.4 Arial;color:#17364a}#sayfps{display:block;font:bold 18px/1.4 Georgia;color:#006f69}
+</style>
+<script>
+(()=>{
+const g=k=>document.getElementById(k+'fps'),B=[...document.querySelectorAll('.placefps button')],G={earth:[32.2,9.81],moon:[5.31,1.62]};
+let at='earth';
+const f=x=>String(+x.toPrecision(3));
+function draw(){
+const m=+g('m').value,[a,b]=G[at],w=m*a,kg=m*14.5939,s=34*Math.cbrt(m/2),L=Math.max(5,w*.25);
+g('mv').textContent=m+(m===1?' slug':' slugs');
+g('g').textContent=at==='earth'?'g = 32.2 ft/s² = 9.81 m/s²':'g = 5.31 ft/s² = 1.62 m/s²';
+g('ma').textContent=m+(m===1?' slug':' slugs');g('mb').textContent=f(kg)+' kg';g('wa').textContent=f(w)+' lbf';g('wb').textContent=f(kg*b)+' N';
+for(const [k,v] of Object.entries({x:130-s/2,y:92-s,width:s,height:s}))g('box').setAttribute(k,v);
+g('arm').setAttribute('d','M130 92V'+(92+L));g('tip').setAttribute('d','M122 '+(92+L)+'H138L130 '+(105+L)+'Z');
+g('say').textContent=at==='moon'?'The mass is the same. The weight is about one sixth.':m===5?'That is the crate from the example, 161 lbf.':'On Earth, each slug weighs 32.2 lbf.';
+}
+g('m').oninput=draw;B.forEach(b=>b.onclick=()=>{at=b.dataset.g;B.forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});draw();
+})();
+</script>
+```
+
+#### Worked example · One stress in two systems
+
+The bar in the opening question carries $100\,\mathrm{MPa}$. What would an engineer working in FPS write? The table says that $1\,\mathrm{ksi}=6.895\,\mathrm{MPa}$. Arrange the conversion factor so that MPa cancels.
+
+$$
+100\,\mathrm{MPa}\times\frac{1\,\mathrm{ksi}}{6.895\,\mathrm{MPa}}\approx14.5\,\mathrm{ksi}
+$$
+
+This is $14\,500\,\mathrm{psi}$. The number and the unit have changed. The stress has not.
+
+::: {.geometry}
+**Feet and inches in an area.** A square with sides of $1\,\mathrm{ft}$ holds 12 rows of 12 square inches, so $1\,\mathrm{ft^2}=144\,\mathrm{in^2}$. A load of $144\,\mathrm{lbf}$ spread over one square foot is therefore only $1\,\mathrm{psi}$. Dividing by 12 instead of 144 is a common slip.
+:::
+
+::: {.note}
+**If you see lbm.** Some data sheets give mass in **pounds-mass**, lbm. One lbm is the mass that weighs $1\,\mathrm{lbf}$ on Earth, about $0.4536\,\mathrm{kg}$. One slug is about $32.2\,\mathrm{lbm}$. Divide a mass in lbm by $32.2$ to get slugs before you use $F=ma$.
+:::
 
 ## 1.4 Checking a result {#s1-4}
 
@@ -485,7 +578,21 @@ The quotient is $4.0\,\mathrm{kip/in^2}=4.0\,\mathrm{ksi}$. Multiplying by $1000
 :::
 
 ::: {.test-yourself}
-#### 7 · Error in stiffness
+#### 7 · Weight and mass in FPS
+
+A toolbox weighs $64.4\,\mathrm{lbf}$ on Earth. Find its mass in slugs. How large a total force gives it an acceleration of $3\,\mathrm{ft/s^2}$? What does it weigh in newtons? Use $g=32.2\,\mathrm{ft/s^2}$ and $1\,\mathrm{lbf}=4.448\,\mathrm{N}$.
+
+<details>
+<summary>Show solution</summary>
+
+The mass is $64.4/32.2=2.00\,\mathrm{slug}$. The force is $F=ma=2.00(3)=6.00\,\mathrm{lbf}$. The weight is $64.4(4.448)\approx286\,\mathrm{N}$. Check the last answer. A newton is smaller than a pound, so the number of newtons must be larger.
+
+</details>
+
+:::
+
+::: {.test-yourself}
+#### 8 · Error in stiffness
 
 A reference spring stiffness is $25.0\,\mathrm{N/mm}$. A test gives $24.5\,\mathrm{N/mm}$. Calculate the signed error, absolute error, and relative error.
 
@@ -499,7 +606,7 @@ The signed error is $-0.5\,\mathrm{N/mm}$, the absolute error is $0.5\,\mathrm{N
 :::
 
 ::: {.test-yourself}
-#### 8 · A suspended test mass
+#### 9 · A suspended test mass
 
 A $250\,\mathrm{kg}$ mass hangs at rest from a light vertical rod with a rectangular cross section of $25\,\mathrm{mm}$ by $5.0\,\mathrm{mm}$. Estimate the average tensile stress, then calculate it using $g=9.81\,\mathrm{m/s^2}$. A classmate reports $2.0\,\mathrm{MPa}$. Can you identify a likely mistake?
 

@@ -19,7 +19,7 @@ MathPill is by Kalyana B. Nakshatrala. It is dedicated to the students of mechan
 
 ## Chapters
 
-The eleven chapters contain 20 interactive experiments and 131 exercises with solutions.
+The eleven chapters contain 21 interactive experiments and 132 exercises with solutions.
 
 **Part I · Mathematical fundamentals**
 
