@@ -117,7 +117,7 @@ For a rectangular bar of width $b$ and thickness $h$, the area is $A=bh$. Compar
 
 $$
 \frac{\sigma_2}{\sigma_1}
-=\frac{P_2}{P_1}\frac{b_1}{b_2}\frac{h_1}{h_2}.
+=\frac{P_2}{P_1}\times\frac{b_1}{b_2}\times\frac{h_1}{h_2}.
 $$
 
 At fixed load, doubling the width halves the stress. Doubling **both** transverse dimensions quarters it. The next experiment lets you test this prediction.
@@ -258,12 +258,34 @@ A conversion factor is a ratio of two representations of the same quantity. Its 
 
 $$
 72\,\frac{\mathrm{km}}{\mathrm{h}}
-\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}
-\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}
+\times\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}
+\times\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}
 =20\,\frac{\mathrm{m}}{\mathrm{s}}.
 $$
 
-The prefixes most useful here are micro ($\mu$, $10^{-6}$), milli ($\mathrm{m}$, $10^{-3}$), kilo ($\mathrm{k}$, $10^3$), mega ($\mathrm{M}$, $10^6$), and giga ($\mathrm{G}$, $10^9$). Case matters. A millimeter and a megameter differ by nine orders of magnitude.
+A **prefix** in front of a unit stands for a power of ten. It saves you from writing long strings of zeros.
+
+| Prefix | Multiply by | Where you meet it |
+|:------|:--------|:-------------|
+| tera, T | $10^{12}$, a trillion | A 1 TB drive stores a trillion bytes. |
+| giga, G | $10^{9}$, a billion | A 2.4 GHz Wi-Fi signal repeats 2.4 billion times each second. |
+| mega, M | $10^{6}$, a million | The second student reported a stress of 100 MPa. |
+| kilo, k | $10^{3}$, a thousand | A 100 kg mass weighs about 1 kN. |
+| *no prefix* | $1$ | A medium apple weighs about 1 N. |
+| milli, m | $10^{-3}$, a thousandth | The smallest marks on most metric rulers are 1 mm apart. |
+| micro, μ | $10^{-6}$, a millionth | A human hair is very roughly 100 μm thick. |
+
+Each row is $1000$ times the row below it. To move down one row, multiply the number by $1000$. To move up one row, divide it by $1000$. Thus
+
+$$
+1\,\mathrm{GPa}=1000\,\mathrm{MPa}=10^{9}\,\mathrm{Pa}.
+$$
+
+Case matters. A lowercase m means milli, and a capital M means mega. A millimeter and a megameter differ by nine orders of magnitude.
+
+::: {.note}
+**Try it.** Steel has a stiffness, called Young's modulus, of about $200\,\mathrm{GPa}$. Write it in $\mathrm{MPa}$. Mega is one row below giga, so multiply by $1000$ to get $200\,000\,\mathrm{MPa}$. The unit is smaller, so you need more of them.
+:::
 
 ::: {.geometry}
 **Area and volume.** Picture a square with sides of $1\,\mathrm{cm}$. There are ten millimeters along each side. How many square millimeters cover the entire square?

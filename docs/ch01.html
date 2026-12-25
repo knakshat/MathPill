@@ -104,9 +104,9 @@ T_A=6\,\mathrm{kN},\qquad T_B=9\,\mathrm{kN}.
 <p>For <strong>direct proportionality</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=kx</annotation></semantics></math>, the ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y/x</annotation></semantics></math> stays constant for nonzero <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. For <strong>inverse proportionality</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=k/x</annotation></semantics></math>, the product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> stays constant. In both cases, identify what you are holding fixed.</p>
 </div>
 <p>For a rectangular bar of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and thickness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, the area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>b</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">A=bh</annotation></semantics></math>. Comparing two loading conditions gives</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac><mfrac><msub><mi>b</mi><mn>1</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mfrac><mfrac><msub><mi>h</mi><mn>1</mn></msub><msub><mi>h</mi><mn>2</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>σ</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac><mo>×</mo><mfrac><msub><mi>b</mi><mn>1</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mfrac><mo>×</mo><mfrac><msub><mi>h</mi><mn>1</mn></msub><msub><mi>h</mi><mn>2</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \frac{\sigma_2}{\sigma_1}
-=\frac{P_2}{P_1}\frac{b_1}{b_2}\frac{h_1}{h_2}.
+=\frac{P_2}{P_1}\times\frac{b_1}{b_2}\times\frac{h_1}{h_2}.
 </annotation></semantics></math></p>
 <p>At fixed load, doubling the width halves the stress. Doubling <strong>both</strong> transverse dimensions quarters it. The next experiment lets you test this prediction.</p>
 <div class="lab">
@@ -255,13 +255,72 @@ x=x_0+v_0t+\tfrac12 at^2.
 <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> is dimensionless. You can already predict that quadrupling the mass doubles the period. Determining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> requires more information about the motion.</p>
 <h3 id="s1-3-3">1.3.3 Unit conversions</h3>
 <p>A conversion factor is a ratio of two representations of the same quantity. Its value is one. Choose its orientation so that the unwanted unit cancels. For instance,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mspace width="0.167em"></mspace><mfrac><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow><mi mathvariant="normal">h</mi></mfrac><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></mrow></mfrac><mfrac><mrow><mn>1</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">h</mi></mrow><mrow><mn>3600</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></mfrac><mo>=</mo><mn>20</mn><mspace width="0.167em"></mspace><mfrac><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mspace width="0.167em"></mspace><mfrac><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow><mi mathvariant="normal">h</mi></mfrac><mo>×</mo><mfrac><mrow><mn>1000</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>1</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">h</mi></mrow><mrow><mn>3600</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow></mfrac><mo>=</mo><mn>20</mn><mspace width="0.167em"></mspace><mfrac><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 72\,\frac{\mathrm{km}}{\mathrm{h}}
-\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}
-\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}
+\times\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}
+\times\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}
 =20\,\frac{\mathrm{m}}{\mathrm{s}}.
 </annotation></semantics></math></p>
-<p>The prefixes most useful here are micro (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>), milli (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">m</mi><annotation encoding="application/x-tex">\mathrm{m}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math>), kilo (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">k</mi><annotation encoding="application/x-tex">\mathrm{k}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>3</mn></msup><annotation encoding="application/x-tex">10^3</annotation></semantics></math>), mega (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">M</mi><annotation encoding="application/x-tex">\mathrm{M}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>), and giga (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">G</mi><annotation encoding="application/x-tex">\mathrm{G}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^9</annotation></semantics></math>). Case matters. A millimeter and a megameter differ by nine orders of magnitude.</p>
+<p>A <strong>prefix</strong> in front of a unit stands for a power of ten. It saves you from writing long strings of zeros.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prefix</th>
+<th style="text-align: left;">Multiply by</th>
+<th style="text-align: left;">Where you meet it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">tera, T</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>12</mn></msup><annotation encoding="application/x-tex">10^{12}</annotation></semantics></math>, a trillion</td>
+<td style="text-align: left;">A 1&nbsp;TB drive stores a trillion bytes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">giga, G</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>9</mn></msup><annotation encoding="application/x-tex">10^{9}</annotation></semantics></math>, a billion</td>
+<td style="text-align: left;">A 2.4&nbsp;GHz Wi-Fi signal repeats 2.4 billion times each second.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mega, M</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^{6}</annotation></semantics></math>, a million</td>
+<td style="text-align: left;">The second student reported a stress of 100&nbsp;MPa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kilo, k</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>3</mn></msup><annotation encoding="application/x-tex">10^{3}</annotation></semantics></math>, a thousand</td>
+<td style="text-align: left;">A 100&nbsp;kg mass weighs about 1&nbsp;kN.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><em>no prefix</em></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: left;">A medium apple weighs about 1&nbsp;N.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">milli, m</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">10^{-3}</annotation></semantics></math>, a thousandth</td>
+<td style="text-align: left;">The smallest marks on most metric rulers are 1&nbsp;mm apart.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">micro, μ</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math>, a millionth</td>
+<td style="text-align: left;">A human hair is very roughly 100&nbsp;μm thick.</td>
+</tr>
+</tbody>
+</table>
+<p>Each row is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1000</mn><annotation encoding="application/x-tex">1000</annotation></semantics></math> times the row below it. To move down one row, multiply the number by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1000</mn><annotation encoding="application/x-tex">1000</annotation></semantics></math>. To move up one row, divide it by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1000</mn><annotation encoding="application/x-tex">1000</annotation></semantics></math>. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>=</mo><mn>1000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mo>=</mo><msup><mn>10</mn><mn>9</mn></msup><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1\,\mathrm{GPa}=1000\,\mathrm{MPa}=10^{9}\,\mathrm{Pa}.
+</annotation></semantics></math></p>
+<p>Case matters. A lowercase m means milli, and a capital M means mega. A millimeter and a megameter differ by nine orders of magnitude.</p>
+<div class="note">
+<p><strong>Try it.</strong> Steel has a stiffness, called Young’s modulus, of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow></mrow><annotation encoding="application/x-tex">200\,\mathrm{GPa}</annotation></semantics></math>. Write it in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow><annotation encoding="application/x-tex">\mathrm{MPa}</annotation></semantics></math>. Mega is one row below giga, so multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1000</mn><annotation encoding="application/x-tex">1000</annotation></semantics></math> to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow></mrow><annotation encoding="application/x-tex">200\,000\,\mathrm{MPa}</annotation></semantics></math>. The unit is smaller, so you need more of them.</p>
+</div>
 <div class="geometry mp-box">
 <div class="mp-label">
 <strong>Geometric interpretation</strong>
